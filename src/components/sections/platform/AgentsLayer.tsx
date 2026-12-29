@@ -75,7 +75,7 @@ export function AgentsLayer() {
               Digital employees, not chatbots.
             </span>
           }
-          subtitle="Orgofin agents don’t wait to be asked. They work. No agent works alone either — an Orchestrator Agent breaks a request into sub-tasks, delegates them, and synthesises the results, with human approval checkpoints for high-stakes actions like payroll runs above ₹10L."
+          subtitle="None of these agents is released yet. They’re being designed to work without waiting to be asked, and never alone: an Orchestrator Agent will break a request into sub-tasks, delegate them, and synthesise the results, with human approval checkpoints for high-stakes actions like payroll runs above ₹10L."
         />
         <Stagger className="grid gap-4 md:grid-cols-2">
           {NAMED_AGENTS.map((agent) => (

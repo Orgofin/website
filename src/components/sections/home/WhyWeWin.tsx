@@ -14,10 +14,9 @@ import { Button } from "@/components/ui/Button";
 
 /** Condensed teardown from copy.md §6 (Why We Win). */
 const TEARDOWN: readonly CompetitorRow[] = [
-  { competitor: "Zoho", gap: "No unified graph, no real agent layer." },
+  { competitor: "Zoho", gap: "Dozens of apps, with agents added on top." },
   { competitor: "Salesforce", gap: "10x the cost, CRM-only AI." },
   { competitor: "SAP / Oracle", gap: "₹50L+ implementations, SMB-hostile." },
-  { competitor: "Rippling", gap: "No India compliance, US-only." },
 ];
 
 /** The six moats from copy.md §6. */
@@ -27,7 +26,7 @@ const SIX_MOATS: readonly string[] = [
   "India compliance depth competitors won't easily replicate.",
   "Lock-in earned through value, not contracts.",
   "Agents that learn from every task they execute.",
-  "A 350,000-strong Chartered Accountant network as a distribution channel.",
+  "India’s 350,000 Chartered Accountants as a potential distribution channel.",
 ];
 
 /**
@@ -46,7 +45,7 @@ export function WhyWeWin() {
         <Reveal className="flex flex-col gap-8">
           <SectionHeading
             title="Everyone else connects tools. We started with the brain."
-            subtitle="Zoho has 45+ products and no shared graph. Salesforce costs $150–300 a user and only sees your CRM. SAP takes ₹50L and a year to implement. Orgofin was never built that way."
+            subtitle="Zoho, Salesforce and SAP began with products and connected them later. Orgofin is being designed the other way round."
           />
           <CompetitorTeardownTable
             variant="teaser"

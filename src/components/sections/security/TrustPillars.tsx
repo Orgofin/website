@@ -23,19 +23,20 @@ type Pillar = {
 const PILLARS: readonly Pillar[] = [
   {
     eyebrow: "Data residency",
-    headline: "Your data stays where your business operates.",
-    body: "Dedicated infrastructure across India, UK, and US — because “the cloud” isn’t a good enough answer for a payroll system.",
+    headline: "Your data should stay where your business operates.",
+    body: "We plan to host customer data in the region each customer operates in: India, UK, and US. We think “the cloud” isn’t a good enough answer for a payroll system.",
     regions: ["India", "United Kingdom", "United States"],
   },
   {
     eyebrow: "Regulatory posture",
-    headline: "Built for DPDP. Ready for GDPR and CCPA.",
-    body: "India’s Digital Personal Data Protection Act shaped Company Brain’s architecture from day one — not retrofitted after a legal review.",
+    headline: "Designed around DPDP, with GDPR and CCPA in view.",
+    body: "India’s Digital Personal Data Protection Act is a starting requirement for Company Brain’s design, not something to retrofit after a legal review.",
   },
   {
     eyebrow: "Access & audit",
-    headline: "Every access, logged. Every action, attributable.",
-    body: "Full audit trails on every approval, every agent action, every document — because “who approved this and why” should never require a Slack search.",
+    headline:
+      "Every access logged. Every action attributable. That’s the standard we’re building to.",
+    body: "The product is designed to keep an audit trail for every approval, agent action, and document, because “who approved this and why” should never require a Slack search.",
   },
 ];
 

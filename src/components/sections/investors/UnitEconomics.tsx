@@ -17,7 +17,7 @@ type UnitEconomicsRow = {
 const ROWS: readonly UnitEconomicsRow[] = [
   { metric: "ACV", year1: "$4,800", year3: "$12,000", year5: "$36,000" },
   { metric: "Gross margin", year1: "65%", year3: "72%", year5: "78%" },
-  { metric: "Payback period", year1: "18mo", year3: "12mo", year5: "8mo" },
+
   { metric: "NRR", year1: "105%", year3: "115%", year5: "125%" },
   {
     metric: "CAC (blended)",

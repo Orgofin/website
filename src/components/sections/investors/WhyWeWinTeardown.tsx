@@ -15,7 +15,7 @@ import {
 const TEARDOWN: readonly CompetitorRow[] = [
   {
     competitor: "Zoho",
-    gap: "45+ tools, no unified data graph, no real agent layer, weak compliance.",
+    gap: "Dozens of apps, with agents added on top.",
   },
   {
     competitor: "Salesforce",
@@ -35,12 +35,9 @@ const TEARDOWN: readonly CompetitorRow[] = [
   },
   {
     competitor: "Darwinbox / Keka",
-    gap: "HRMS-only — no agent layer, no Company Brain.",
+    gap: "HR-first suites; finance, sales and support live elsewhere.",
   },
-  {
-    competitor: "Rippling",
-    gap: "US-only, expensive, no India compliance.",
-  },
+
   {
     competitor: "HubSpot",
     gap: "CRM-only, no unified brain, no India compliance.",

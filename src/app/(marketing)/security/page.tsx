@@ -14,7 +14,7 @@ import { createMetadata } from "@/lib/seo/metadata";
 export const metadata = createMetadata({
   title: "Security & Compliance — Data Residency, DPDP, and GDPR-Ready",
   description:
-    "Orgofin is built for India-first compliance — DPDP Act, GST e-invoicing, and data residency in India, UK, and US — with the same rigor we sell, applied to how we handle your data.",
+    "How Orgofin is being designed for India-first compliance: the DPDP Act, GST e-invoicing, and data residency in India, UK, and US. Pre-launch, and clear about what is planned.",
   path: "/security",
 });
 

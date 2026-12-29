@@ -6,7 +6,10 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { Text } from "@/components/ui/Text";
 
-/** Cost breakdown from copy.md §1 Ch.2 — label + per-year range (mono figures). */
+/**
+ * Cost breakdown from copy.md §1 Ch.2 — label + per-year range (mono figures).
+ * The headline range is the sum of these rows; change one and re-add the other.
+ */
 const COST_LINES: ReadonlyArray<{ label: string; range: string }> = [
   { label: "HR & Payroll", range: "$8,000–$24,000/yr" },
   { label: "Finance", range: "$2,400–$12,000/yr" },
@@ -28,14 +31,14 @@ export function HiddenCost() {
         <SectionHeading
           title={"Fragmentation isn’t an inconvenience. It’s a line item."}
           subtitle={
-            "A 200-person company spends $52,000–$220,000 a year — ₹1.5 crore or more — keeping tools that don’t talk to each other."
+            "By our estimate, a 200-person company spends $48,400–$202,000 a year on tools that don’t talk to each other."
           }
         />
 
         <Reveal>
           <StatCallout
-            value="$52K–$220K"
-            label="wasted every year on tools that don’t talk to each other"
+            value="$48K–$202K"
+            label="estimated yearly spend across the six categories below"
             gradient
           />
         </Reveal>
