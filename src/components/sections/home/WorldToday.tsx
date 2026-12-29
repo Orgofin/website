@@ -2,6 +2,7 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
+import { Badge } from "@/components/ui/Badge";
 import { Text } from "@/components/ui/Text";
 
 /**
@@ -18,6 +19,7 @@ export function WorldToday() {
         className="flex flex-col items-center gap-6 py-8 text-center"
       >
         <Reveal className="flex flex-col items-center gap-6">
+          <Badge variant="accent">Pre-launch · HRMS in development</Badge>
           <SectionHeading
             align="center"
             level={1}

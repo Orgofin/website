@@ -11,7 +11,7 @@ type ComplianceItem = {
 };
 
 /**
- * The India compliance surface Orgofin has engineered. This is *not* copy from
+ * The India compliance surface Orgofin is being designed to cover — planned scope, not shipped capability. This is *not* copy from
  * the deck — every item is a documented business fact from
  * `docs/product/company.md` (moat #3, "India Compliance Depth") corroborated by
  * `.claude/knowledge/hrms.md`'s hire-to-retire compliance table. It is
@@ -24,23 +24,23 @@ type ComplianceItem = {
 const COMPLIANCE_SURFACE: readonly ComplianceItem[] = [
   {
     title: "GST e-invoicing",
-    body: "Direct IRP e-invoicing API integration — invoices reported to the government portal, not exported and re-keyed.",
+    body: "Planned as a direct IRP integration, so invoices are reported to the government portal, not exported and re-keyed.",
   },
   {
     title: "PF & ESI",
-    body: "Provident Fund and ESI challans generated from payroll, with Form 11 and ESI registration handled at onboarding.",
+    body: "Designed to generate Provident Fund and ESI challans from payroll, with Form 11 and ESI registration handled at onboarding.",
   },
   {
     title: "TDS & Form 16",
-    body: "Automated TDS on payroll, with Form 16 and 24Q generation built in — not a year-end scramble.",
+    body: "Designed to calculate TDS on payroll and generate Form 16 and 24Q, so year end isn’t a scramble.",
   },
   {
     title: "Aadhaar e-KYC",
-    body: "Digital onboarding with Aadhaar e-KYC, so identity verification is part of hire, not a separate manual step.",
+    body: "Planned as part of digital onboarding, so identity verification isn’t a separate manual step.",
   },
   {
     title: "DPDP consent",
-    body: "Consent management and audit trails designed for the Digital Personal Data Protection Act from the start.",
+    body: "Consent management and audit trails, designed for the Digital Personal Data Protection Act from the start.",
   },
 ];
 
@@ -59,7 +59,7 @@ export function ComplianceDepth() {
               India compliance, engineered in — not bolted on.
             </span>
           }
-          subtitle="The specific, painful regulatory work most software leaves to you. Months of regulatory engineering, so compliance is a property of the system rather than a quarterly fire drill."
+          subtitle="The specific, painful regulatory work most software leaves to you. This is the scope we’re building toward, not a list of released features."
         />
         <Stagger className="grid gap-4 md:grid-cols-2">
           {COMPLIANCE_SURFACE.map((item) => (

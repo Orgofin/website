@@ -28,7 +28,7 @@ export function SecurityHero() {
                 Compliance isn’t a feature we sell. It’s how we operate.
               </span>
             }
-            subtitle="If we’re asking you to trust us with your company’s data, we should show you exactly how we handle it."
+            subtitle="Orgofin is pre-launch. This is how the product is being designed to handle your company’s data."
           />
         </Reveal>
       </Container>

@@ -112,6 +112,8 @@ Directionally safe figures (consistent across both tables):
 | LTV (5-yr)     | $22,000 | $64,000 | $180,000 |
 | LTV:CAC        | 18x     | 27x     | 50x      |
 
+> **[CONFLICT — found 2026-12-29]** The payback row contradicts the rows around it: CAC ÷ (ACV × gross margin ÷ 12) gives about 5, 3 and 2 months, not 18, 12 and 8. The row is withheld from `/investors` until the founders reconcile it.
+
 ### 3.5 Competitive Teardown (completely absent from the current landing-page story)
 
 | Competitor              | Fatal weakness vs. Orgofin                                                |

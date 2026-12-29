@@ -25,7 +25,7 @@ export function SecurityLayer() {
                 Compliance isn’t a feature we sell. It’s how we operate.
               </span>
             }
-            subtitle="Data residency across India, UK, and US; an architecture built for DPDP from day one; and a full audit trail on every access. If we’re asking you to trust us with your company’s data, we should show you exactly how we handle it."
+            subtitle="We’re designing for data residency in India, UK, and US, for DPDP from the first release, and for an audit trail on every access. None of it is released yet; here is the plan."
           />
           <div>
             <Button asChild variant="secondary">

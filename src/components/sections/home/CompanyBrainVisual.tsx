@@ -36,7 +36,7 @@ export function CompanyBrainVisual() {
         <SectionHeading
           title="Everything connected. Nothing lost."
           subtitle={
-            "“Employee A approved Invoice B for Project C, billed to Customer D.” One line most software can’t draw. Company Brain draws it automatically."
+            "“Employee A approved Invoice B for Project C, billed to Customer D.” One line most software can’t draw. Company Brain is being designed to draw it automatically."
           }
         />
 

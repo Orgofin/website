@@ -11,7 +11,7 @@ const SIX_MOATS: readonly string[] = [
   "India compliance depth competitors won't easily replicate.",
   "Lock-in earned through value, not contracts.",
   "Agents that learn from every task they execute.",
-  "A 350,000-strong Chartered Accountant network as a distribution channel.",
+  "India’s 350,000 Chartered Accountants as a potential distribution channel.",
 ];
 
 /**

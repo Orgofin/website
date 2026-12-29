@@ -6,7 +6,7 @@ import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { AgentOrchestrationDiagram } from "@/components/sections/home/AgentOrchestrationDiagram";
 import { Text } from "@/components/ui/Text";
 
-/** The CEO Intelligence Agent's overnight work, verbatim from copy.md §1 Ch.6. */
+/** The CEO Intelligence Agent's intended overnight work, verbatim from copy.md §1 Ch.6. A future agent (V3 on `/platform`), so the surrounding copy must stay conditional. */
 const VIGNETTE: readonly string[] = [
   "Flagged that payroll in Hyderabad rose 11%, traced to three hires approved last Tuesday",
   "Noticed a key customer has gone quiet for six weeks, and drafted an outreach email",
@@ -28,20 +28,20 @@ export function AgentsVignette() {
       <Container size="content" className="flex flex-col gap-8">
         <SectionHeading
           title="Digital employees, not chatbots."
-          subtitle="Orgofin agents don’t wait to be asked. They work."
+          subtitle="Orgofin’s agents aren’t released yet. They’re being built to work without waiting to be asked."
         />
 
         <Reveal>
           <Text size="body-lg" tone="muted">
-            Every morning, before you’ve opened your laptop, your CEO
-            Intelligence Agent has already —
+            This is the morning we’re building toward. Before you open your
+            laptop, a CEO Intelligence Agent would have —
           </Text>
         </Reveal>
 
         <Stagger
           className="flex flex-col gap-3"
           role="list"
-          aria-label="What your CEO Intelligence Agent did overnight"
+          aria-label="What a CEO Intelligence Agent is being designed to do overnight"
         >
           {VIGNETTE.map((item) => (
             <StaggerItem key={item} role="listitem">
@@ -64,7 +64,8 @@ export function AgentsVignette() {
 
         <Reveal>
           <Text size="body-lg" className="text-fg font-medium">
-            This isn’t automation. It’s a company that runs on intelligence.
+            That’s the goal: not automation, but a company that runs on
+            intelligence.
           </Text>
         </Reveal>
       </Container>

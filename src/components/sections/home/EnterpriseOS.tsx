@@ -18,8 +18,8 @@ export function EnterpriseOS() {
             subtitle="Old way: Tally + Zoho + Keka + Slack + Jira, none of them speaking the same language. New way: Orgofin."
           />
           <Text size="body-lg" tone="muted" balance className="max-w-prose">
-            Enterprise software was built tool by tool. Orgofin was built brain
-            first — the products came after.
+            Enterprise software was built tool by tool. Orgofin is being built
+            brain first, with the products following from it.
           </Text>
         </Reveal>
       </Container>

@@ -8,7 +8,7 @@ import { Text } from "@/components/ui/Text";
 const FORCES: readonly string[] = [
   "AI has crossed the threshold for reliable multi-step business automation.",
   "India’s GST, DPDP, and e-invoicing mandates are forcing 60M+ SMEs to replace legacy tools.",
-  "The average mid-market company spends $3,500 per employee per year on fragmented SaaS.",
+
   "Foundation models made context-aware agents affordable for the first time.",
   "No India-born company has attempted this since Zoho.",
 ];

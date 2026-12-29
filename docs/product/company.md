@@ -46,17 +46,17 @@ A typical Indian SME with 200 employees uses 7+ vendors and 15+ tools, spending 
 
 ## Competitive Landscape
 
-| Competitor              | Fatal Weakness vs. Orgofin                                                |
-| ----------------------- | ------------------------------------------------------------------------- |
-| Zoho (45+ tools)        | No unified data graph; siloed tools; no real AGaaS layer; weak compliance |
-| Salesforce              | $150–300/user; poor India SMB fit; AI is CRM-only                         |
-| SAP / Oracle            | ₹50L+ implementation; SMB-hostile; monolithic                             |
-| Microsoft 365 + Copilot | Collaboration-only; Copilot is document-centric, not process-aware        |
-| Freshworks              | Not truly unified; no Company Brain; no Finance/compliance                |
-| Darwinbox / Keka        | HRMS-only; no AGaaS; no Company Brain                                     |
-| Rippling                | US-only; expensive; no India compliance                                   |
-| Notion / Glean          | Knowledge/search only; no transactional modules                           |
-| HubSpot                 | CRM-only; no unified brain; no India compliance                           |
+| Competitor              | Fatal Weakness vs. Orgofin                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| Zoho (45+ tools)        | No unified data graph; siloed tools; no real AGaaS layer; weak compliance                            |
+| Salesforce              | $150–300/user; poor India SMB fit; AI is CRM-only                                                    |
+| SAP / Oracle            | ₹50L+ implementation; SMB-hostile; monolithic                                                        |
+| Microsoft 365 + Copilot | Collaboration-only; Copilot is document-centric, not process-aware                                   |
+| Freshworks              | Not truly unified; no Company Brain; no Finance/compliance                                           |
+| Darwinbox / Keka        | HRMS-only; no AGaaS; no Company Brain                                                                |
+| Rippling                | Expensive. _(Corrected 2026-12-29: it does offer hiring, payroll and statutory compliance in India)_ |
+| Notion / Glean          | Knowledge/search only; no transactional modules                                                      |
+| HubSpot                 | CRM-only; no unified brain; no India compliance                                                      |
 
 **The stated fundamental difference:** "Every competitor builds products and then tries to connect them. Orgofin builds the brain first, and the products emerge from it."
 

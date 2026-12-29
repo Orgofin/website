@@ -30,7 +30,7 @@ Flagged as missing in [`prd.md`](./prd.md) §20.4 — a short working version so
 ### Chapter 2 — The Hidden Cost
 
 **Headline:** Fragmentation isn't an inconvenience. It's a line item.
-**Sub-headline:** A 200-person company spends $52,000–$220,000 a year — ₹1.5 crore or more — keeping tools that don't talk to each other.
+**Sub-headline:** By our estimate, a 200-person company spends $48,400–$202,000 a year on tools that don't talk to each other. _(corrected 2026-12-29: the range is the sum of the six rows below)_
 **Section copy (cost breakdown, condensed for visual treatment):**
 
 - HR & Payroll — $8,000–$24,000/yr
@@ -55,15 +55,15 @@ Flagged as missing in [`prd.md`](./prd.md) §20.4 — a short working version so
 ### Chapter 5 — Visualize the Company Brain
 
 **Headline:** Everything connected. Nothing lost.
-**Sub-headline:** "Employee A approved Invoice B for Project C, billed to Customer D." One line most software can't draw. Company Brain draws it automatically.
+**Sub-headline:** "Employee A approved Invoice B for Project C, billed to Customer D." One line most software can't draw. Company Brain is being designed to draw it automatically.
 **Microcopy (interactive graph):** Click a node to see how it connects.
 
 ### Chapter 6 — AI Agents
 
 **Headline:** Digital employees, not chatbots.
-**Sub-headline:** Orgofin agents don't wait to be asked. They work.
+**Sub-headline:** Orgofin’s agents aren’t released yet. They're being built to work without waiting to be asked.
 **Section copy (the vignette):**
-Every morning, before you've opened your laptop, your CEO Intelligence Agent has already —
+This is the morning we're building toward. Before you open your laptop, a CEO Intelligence Agent would have —
 
 - Flagged that payroll in Hyderabad rose 11%, traced to three hires approved last Tuesday
 - Noticed a key customer has gone quiet for six weeks, and drafted an outreach email
@@ -71,7 +71,7 @@ Every morning, before you've opened your laptop, your CEO Intelligence Agent has
 - Prepared Thursday's board deck — from real numbers, not a template
 - Reminded an employee about overdue compliance training, before it became a problem
 
-This isn't automation. It's a company that runs on intelligence.
+That's the goal: not automation, but a company that runs on intelligence.
 
 **Orchestration diagram** _(added 2026-07-16; microcopy synthesized for the `AgentOrchestrationDiagram` (E9.3.4) — no diagram copy existed in the source PDF; agent names verbatim and functions near-verbatim from `.claude/knowledge/ai-agents.md` (source PDF §4.3), including the ₹10L human-in-the-loop example)_
 
@@ -83,12 +83,12 @@ This isn't automation. It's a company that runs on intelligence.
 
 **Headline:** Stop paying for twenty apps. Start running on one brain.
 **Sub-headline:** Old way: Tally + Zoho + Keka + Slack + Jira, none of them speaking the same language. New way: Orgofin.
-**Closing line:** Enterprise software was built tool by tool. Orgofin was built brain first — the products came after.
+**Closing line:** Enterprise software was built tool by tool. Orgofin is being built brain first, with the products following from it.
 
 ### Chapter 7.5 — Why We Win _(new chapter, per Strategy §5.1)_
 
 **Headline:** Everyone else connects tools. We started with the brain.
-**Sub-headline:** Zoho has 45+ products and no shared graph. Salesforce costs $150–300 a user and only sees your CRM. SAP takes ₹50L and a year to implement. Orgofin was never built that way.
+**Sub-headline:** Zoho, Salesforce and SAP began with products and connected them later. Orgofin is being designed the other way round.
 **Callout copy:** The fundamental difference: every competitor builds products, then tries to connect them. Orgofin builds the brain first — the products emerge from it.
 
 ### Chapter 8 — Roadmap
@@ -104,7 +104,7 @@ This isn't automation. It's a company that runs on intelligence.
 
 - AI can finally run multi-step business work, not just answer questions.
 - India's GST, DPDP, and e-invoicing mandates are forcing 60 million SMEs to modernize.
-- The average company spends $3,500 per employee, per year, on tools that don't talk to each other.
+
 - No India-born company has tried to build the full stack since Zoho.
   **Closing line:** The fragmented SaaS era is ending. We intend to be what replaces it.
 
@@ -208,22 +208,22 @@ The four body sections deliberately carry **no new copy** — each is the overvi
 **Built with:** hero + the three trust pillars below (verbatim), plus a "compliance surface" section whose items are **not** from this deck — they are documented business facts from [`company.md`](./company.md) moat #3 (GST e-invoicing via IRP API, PF/ESI challans, TDS/Form 16 & 24Q, Aadhaar e-KYC, DPDP consent), corroborated by [`../../.claude/knowledge/hrms.md`](../../.claude/knowledge/hrms.md). **No security certifications (SOC 2, ISO 27001) are claimed** — none exist in the source material. The §4 CTAs below ("Read our Privacy Policy", "Talk to our team") are **deferred** until `/privacy` and `/contact` exist; the page closes on the shared waitlist CTA instead.
 
 **SEO title:** Security & Compliance — Data Residency, DPDP, and GDPR-Ready | Orgofin
-**Meta description:** Orgofin is built for India-first compliance — DPDP Act, GST e-invoicing, and data residency in India, UK, and US — with the same rigor we sell, applied to how we handle your data.
+**Meta description:** How Orgofin is being designed for India-first compliance: the DPDP Act, GST e-invoicing, and data residency in India, UK, and US. Pre-launch, and clear about what is planned.
 
 **Hero headline:** Compliance isn't a feature we sell. It's how we operate.
-**Hero sub-headline:** If we're asking you to trust us with your company's data, we should show you exactly how we handle it.
+**Hero sub-headline:** Orgofin is pre-launch. This is how the product is being designed to handle your company’s data.
 
 **Section — Data Residency**
-**Headline:** Your data stays where your business operates.
-**Body:** Dedicated infrastructure across India, UK, and US — because "the cloud" isn't a good enough answer for a payroll system.
+**Headline:** Your data should stay where your business operates.
+**Body:** We plan to host customer data in the region each customer operates in: India, UK, and US. We think "the cloud" isn't a good enough answer for a payroll system.
 
 **Section — Regulatory approach**
-**Headline:** Built for DPDP. Ready for GDPR and CCPA.
-**Body:** India's Digital Personal Data Protection Act shaped Company Brain's architecture from day one — not retrofitted after a legal review.
+**Headline:** Designed around DPDP, with GDPR and CCPA in view.
+**Body:** India's Digital Personal Data Protection Act is a starting requirement for Company Brain's design, not something to retrofit after a legal review.
 
 **Section — Access & audit**
-**Headline:** Every access, logged. Every action, attributable.
-**Body:** Full audit trails on every approval, every agent action, every document — because "who approved this and why" should never require a Slack search.
+**Headline:** Every access logged. Every action attributable. That's the standard we're building to.
+**Body:** The product is designed to keep an audit trail for every approval, agent action, and document, because "who approved this and why" should never require a Slack search.
 
 **CTA:** Read our Privacy Policy · Talk to our team about your compliance requirements →
 
@@ -262,7 +262,7 @@ And eventually, Orgofin becomes what every mid-market company runs on, by defaul
 
 **Section — Why Now**
 **Headline:** The timing isn't a slide. It's the whole argument.
-**Body:** AI has crossed the threshold for reliable multi-step business automation. India's GST, DPDP, and e-invoicing mandates are forcing 60M+ SMEs to replace legacy tools. The average mid-market company spends $3,500 per employee per year on fragmented SaaS. Foundation models made context-aware agents affordable for the first time. No India-born company has attempted this since Zoho.
+**Body:** AI has crossed the threshold for reliable multi-step business automation. India's GST, DPDP, and e-invoicing mandates are forcing 60M+ SMEs to replace legacy tools. Foundation models made context-aware agents affordable for the first time. No India-born company has attempted this since Zoho.
 
 **Section — Market**
 **Headline:** $500B+ today. Nearly $1T by 2030.
@@ -272,7 +272,7 @@ And eventually, Orgofin becomes what every mid-market company runs on, by defaul
 
 **Section — Why We Win**
 **Headline:** Every competitor connects tools. We started with the brain.
-**Body (condensed teardown):** Zoho — no unified graph, no real agent layer. Salesforce — 10x the cost, CRM-only AI. SAP/Oracle — ₹50L+ implementations, SMB-hostile. Rippling — no India compliance, US-only.
+**Body (condensed teardown):** Zoho — dozens of apps, with agents added on top. Salesforce — 10x the cost, CRM-only AI. SAP/Oracle — ₹50L+ implementations, SMB-hostile. _(Rippling removed 2026-12-29: it offers hiring and statutory compliance in India.)_
 
 **Section — The Six Moats**
 **Headline:** Why this gets harder to copy, not easier, over time.
@@ -283,7 +283,7 @@ And eventually, Orgofin becomes what every mid-market company runs on, by defaul
 3. India compliance depth competitors won't easily replicate.
 4. Lock-in earned through value, not contracts.
 5. Agents that learn from every task they execute.
-6. A 350,000-strong Chartered Accountant network as a distribution channel.
+6. India's 350,000 Chartered Accountants as a potential distribution channel.
 
 **Section — Roadmap & Targets**
 **Headline:** The path from HRMS wedge to Enterprise OS.
@@ -292,7 +292,7 @@ And eventually, Orgofin becomes what every mid-market company runs on, by defaul
 **Section — Unit Economics** _(added 2026-07-14; headline + sub-headline synthesized — no unit-economics copy existed in the source PDF; table figures verbatim from [`prd.md`](./prd.md) §3.4, founder-approved for publication)_
 **Headline:** Unit economics built to compound.
 **Sub-headline:** The projected trajectory from wedge to platform. Forward-looking targets, not audited results.
-**Body:** the PRD §3.4 trajectory table (ACV, Gross margin, Payback period, NRR, CAC, LTV, LTV:CAC × Year 1/3/5), published as-is.
+**Body:** the PRD §3.4 trajectory table (ACV, Gross margin, NRR, CAC, LTV, LTV:CAC × Year 1/3/5). **Payback period withheld 2026-12-29:** the published 18/12/8 months contradict the table's own CAC, ACV and margin, which imply about 5/3/2 months. Founders to reconcile.
 
 **CTA:** Access the Investor Data Room →
 

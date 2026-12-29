@@ -28,10 +28,10 @@ export function WhatWereBuilding() {
             subtitle="A unified Company Brain — where every employee, process, document, transaction, and decision lives in one interconnected graph — and AI agents that work autonomously on top of it."
           />
           <Text size="body-lg" balance>
-            Enterprise software was built tool by tool. Orgofin was built brain
-            first — the products came after. It launches with an India-first
-            HRMS and expands from there into Finance, CRM, Support, and
-            Collaboration.
+            Enterprise software was built tool by tool. Orgofin is being built
+            brain first, with the products following from it. It will launch
+            with an India-first HRMS and expand from there into Finance, CRM,
+            Support, and Collaboration.
           </Text>
           <div>
             <Button asChild variant="secondary">

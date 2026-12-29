@@ -19,9 +19,9 @@ export function CompanyBrainIntro() {
             subtitle="One living map of your company — every employee, every invoice, every customer, every decision — connected, not siloed."
           />
           <CalloutBox variant="insight" label="The core insight">
-            Not a dashboard. Not a data warehouse. A real-time graph that
-            updates the moment anything happens in your business — so every
-            question has an answer, instantly.
+            Not a dashboard. Not a data warehouse. We’re designing a real-time
+            graph that updates the moment anything happens in your business, so
+            questions can be answered from one place.
           </CalloutBox>
         </Reveal>
       </Container>
