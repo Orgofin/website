@@ -1,26 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Occlusion invariants for the site chrome (design-system.md §2, §7).
+ * Occlusion invariants for the site chrome (design-system.md §7).
  *
  * This file exists because of a real production defect (2026-08-01): the sticky
- * header and the nav dropdowns were built from `glass-surface`, a decorative
- * 4%-white tint that cannot occlude, and page content read straight through
- * them. Unit tests could not see it — the components emitted exactly the
- * classes they were asked to. The failure was in what the browser painted.
+ * header was a translucent tint and page content read straight through it. The
+ * header and menu are solid now. These tests read computed style in a real
+ * engine, so they catch any future surface that is translucent without a blur.
  *
- * Every assertion below is written to fail on a specific way that can recur,
- * not to describe the current implementation. In particular, `backdrop-filter`
- * is read from *computed style in a real engine*, which is the only place the
- * `-webkit-`-only regression is observable at all.
- *
- * Navigation strategy differs per test, deliberately. Tests that only read
- * computed style or hit-test wait for `domcontentloaded`: stylesheets are
- * render-blocking in `<head>`, so the cascade is fully applied by then, and
- * waiting for `load` means waiting for fonts, images and the code-split graph
- * chunk — which made the first Firefox navigation in CI exceed its timeout and
- * land as flake. Tests that *interact* (hover, click) wait for `load`, because
- * they need React to have hydrated and `domcontentloaded` fires before that.
+ * Tests that only read style wait for `domcontentloaded`; tests that click wait
+ * for `load`, because they need React to have hydrated.
  */
 
 type Surface = { alpha: number; backdropFilter: string; zIndex: string };
@@ -68,121 +57,60 @@ function assertOccludes(s: Surface, name: string, minAlphaWithBlur: number) {
   ).toBeGreaterThanOrEqual(minAlphaWithBlur);
 }
 
-for (const scheme of ["light", "dark"] as const) {
-  test.describe(`site chrome — ${scheme}`, () => {
-    test.use({ colorScheme: scheme });
+test.describe("site chrome", () => {
+  test("the header occludes content at every scroll position", async ({
+    page,
+  }) => {
+    await page.goto("/company-brain", { waitUntil: "domcontentloaded" });
+    const header = "header";
+    await expect(page.locator(header)).toBeVisible();
 
-    test("the header occludes content at every scroll position", async ({
-      page,
-    }) => {
-      await page.goto("/platform", { waitUntil: "domcontentloaded" });
-      const header = "header";
-      await expect(page.locator(header)).toBeVisible();
-
-      // At rest, and again scrolled — the header must never pass through a
-      // transparent state. It previously swapped material on scroll, so the
-      // top-of-page state and the scrolled state were genuinely different.
-      for (const y of [0, 900]) {
-        await page.evaluate((yy) => window.scrollTo(0, yy), y);
-        await page.waitForTimeout(400);
-        const s = await surfaceOf(page, header);
-        assertOccludes(s, `header at scrollY=${y}`, 0.7);
-      }
-    });
-
-    test("the header hit-tests above page content", async ({ page }) => {
-      await page.goto("/platform", { waitUntil: "domcontentloaded" });
-      await page.evaluate(() => window.scrollTo(0, 900));
-      await page.waitForTimeout(300);
-
-      const covered = await page.evaluate(() => {
-        const h = document.querySelector("header");
-        if (!h) return false;
-        const r = h.getBoundingClientRect();
-        const hit = document.elementFromPoint(r.width / 2, r.height / 2);
-        return !!hit && h.contains(hit);
-      });
-      expect(
-        covered,
-        "a point inside the header resolved to page content behind it — the " +
-          "header is not on top of the scroll layer",
-      ).toBe(true);
-    });
-
-    test("an open dropdown is near-opaque and above the header", async ({
-      page,
-    }) => {
-      // Full `load` here, unlike the style-only tests above: this one hovers a
-      // control and waits on the state React sets, so it needs hydration to
-      // have happened. `domcontentloaded` fires before that, and the hover then
-      // lands on an element with no handler attached yet.
-      await page.goto("/platform");
-      await page.setViewportSize({ width: 1440, height: 900 });
-
-      // Scope every lookup to the banner. Page content legitimately contains
-      // its own lists and links with the same names — `/platform` has a
-      // "Company Brain" link in its body — so an unscoped locator matches two
-      // elements and fails on strict mode rather than on the thing under test.
-      const nav = page.getByRole("banner");
-      const trigger = nav.getByRole("button", { name: /^Platform/ });
-      await trigger.hover();
-      await expect(trigger).toHaveAttribute("aria-expanded", "true");
-
-      const panel = nav
-        .getByRole("link", { name: "Company Brain" })
-        .locator("xpath=ancestor::ul[1]");
-      await expect(panel).toBeVisible();
-
-      const s = await page.evaluate(() => {
-        const link = [...document.querySelectorAll("header a")].find(
-          (a) => a.textContent?.trim() === "Company Brain",
-        );
-        const ul = link?.closest("ul");
-        if (!ul) throw new Error("dropdown panel not found");
-        const cs = getComputedStyle(ul);
-        const m = cs.backgroundColor.match(/rgba?\(([^)]+)\)/);
-        const parts = m?.[1] ? m[1].split(",").map((x) => parseFloat(x)) : [];
-        const r = ul.getBoundingClientRect();
-        const hit = document.elementFromPoint(
-          r.x + r.width / 2,
-          r.y + r.height / 2,
-        );
-        return {
-          alpha: parts.length > 3 ? (parts[3] ?? 1) : 1,
-          backdropFilter: cs.backdropFilter,
-          zIndex: getComputedStyle(ul.parentElement as Element).zIndex,
-          onTop: ul.contains(hit),
-        };
-      });
-
-      // A menu is stricter than chrome: nobody should ever have to read a menu
-      // item against a scrolling paragraph, so blur does not buy it leniency.
-      assertOccludes(s, "dropdown panel", 0.95);
-      expect(s.onTop, "dropdown did not hit-test on top").toBe(true);
-      expect(
-        s.zIndex,
-        "the dropdown positioner has no z-index of its own — it is relying on " +
-          "stacking-context luck, which is what it did before the --z-* ladder",
-      ).not.toBe("auto");
-    });
-
-    test("the mobile drawer is opaque enough to read over content", async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width: 375, height: 780 });
-      // Full `load` — clicking the menu trigger requires hydration (see above).
-      await page.goto("/platform");
-      await page.evaluate(() => window.scrollTo(0, 900));
-
-      await page.getByRole("button", { name: "Open menu" }).click();
-      const drawer = page.locator('[role="dialog"][data-state="open"]');
-      await expect(drawer).toBeVisible();
-
-      const s = await surfaceOf(page, '[role="dialog"][data-state="open"]');
-      assertOccludes(s, "mobile nav drawer", 0.95);
-    });
+    // At rest, and again scrolled — the header must never pass through a
+    // transparent state. It previously swapped material on scroll, so the
+    // top-of-page state and the scrolled state were genuinely different.
+    for (const y of [0, 900]) {
+      await page.evaluate((yy) => window.scrollTo(0, yy), y);
+      await page.waitForTimeout(400);
+      const s = await surfaceOf(page, header);
+      assertOccludes(s, `header at scrollY=${y}`, 0.7);
+    }
   });
-}
+
+  test("the header hit-tests above page content", async ({ page }) => {
+    await page.goto("/company-brain", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await page.waitForTimeout(300);
+
+    const covered = await page.evaluate(() => {
+      const h = document.querySelector("header");
+      if (!h) return false;
+      const r = h.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.width / 2, r.height / 2);
+      return !!hit && h.contains(hit);
+    });
+    expect(
+      covered,
+      "a point inside the header resolved to page content behind it — the " +
+        "header is not on top of the scroll layer",
+    ).toBe(true);
+  });
+
+  test("the mobile drawer is opaque enough to read over content", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 780 });
+    // Full `load` — clicking the menu trigger requires hydration (see above).
+    await page.goto("/company-brain");
+    await page.evaluate(() => window.scrollTo(0, 900));
+
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const drawer = page.locator('[role="dialog"][data-state="open"]');
+    await expect(drawer).toBeVisible();
+
+    const s = await surfaceOf(page, '[role="dialog"][data-state="open"]');
+    assertOccludes(s, "mobile nav drawer", 0.95);
+  });
+});
 
 test("the layering ladder is fully defined and strictly ordered", async ({
   page,
@@ -193,8 +121,6 @@ test("the layering ladder is fully defined and strictly ordered", async ({
     const cs = getComputedStyle(document.documentElement);
     const names = [
       "header",
-      "progress",
-      "dropdown",
       "banner",
       "overlay",
       "modal",
@@ -211,8 +137,7 @@ test("the layering ladder is fully defined and strictly ordered", async ({
   }
 
   const n = (k: string) => Number(z[k]);
-  expect(n("header")).toBeLessThan(n("dropdown"));
-  expect(n("dropdown")).toBeLessThan(n("banner"));
+  expect(n("header")).toBeLessThan(n("banner"));
   expect(n("banner")).toBeLessThan(n("overlay"));
   expect(n("overlay")).toBeLessThan(n("modal"));
   expect(n("modal")).toBeLessThan(n("blocker"));

@@ -21,8 +21,7 @@ Signature-motion check: does this section already have one animated idea? If yes
 
 ## Notes
 
-- The Company Brain graph is the one exception to "use a shared Framer Motion primitive" — it's a physics/data visualization, not a UI transition (see `frontend.md` §10).
-- If a genuinely new motion primitive seems needed, propose adding it to `components/motion/` and documenting it in `frontend.md` §10 — don't write one-off Framer Motion code inline in a section component.
+- Read `animations.md` first: the thread is the only signature motion, and there is no animation library. A new kind of movement needs a reason a still image can't give, and an update to that document.
 
 ## Current Status
 

@@ -16,7 +16,7 @@ export function Input({ invalid, className, ...rest }: InputProps) {
     <input
       aria-invalid={invalid || undefined}
       className={cn(
-        "text-body-md text-fg bg-surface-raised border-border h-11 w-full rounded-sm border px-3",
+        "text-body-md text-fg bg-surface-raised border-fg h-12 w-full border px-3",
         "placeholder:text-fg-subtle",
         "aria-invalid:border-danger",
         "disabled:cursor-not-allowed disabled:opacity-50",

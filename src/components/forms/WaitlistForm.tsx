@@ -97,7 +97,7 @@ export function WaitlistForm({
       <FormField
         label="Work email"
         htmlFor={`${fieldId}-email`}
-        hint="No spam. Just early access, beta invitations, and founder updates."
+        hint="You join our waitlist: early access, beta invitations and founder updates. Nothing else."
         error={errors.email?.message}
       >
         {(control) => (
@@ -112,7 +112,7 @@ export function WaitlistForm({
       </FormField>
 
       <Button type="submit" loading={isSubmitting}>
-        Join the Waitlist
+        Get early access
       </Button>
 
       {/* Form-level status (server/network errors). Field errors live inline in

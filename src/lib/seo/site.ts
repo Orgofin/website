@@ -19,23 +19,22 @@ export const siteConfig = {
   name: "Orgofin",
   url: env.NEXT_PUBLIC_SITE_URL ?? FALLBACK_URL,
   title: {
-    default: "Orgofin — The Operating System for Every Company",
+    default: "Orgofin: tell your company once",
     template: "%s — Orgofin",
   },
   description:
-    "Orgofin is the unified Company Brain and Agent-as-a-Service platform that replaces the fragmented SaaS stack with a single intelligence layer.",
+    "Connected HR, payroll and, next, CRM software for Indian companies. Change one record and everything that depends on it follows. In development; early access is open.",
   locale: "en_US",
   /** Default social share image (a static asset until the dynamic OG route exists). */
   ogImage: "/og/default.png",
   twitterHandle: "@orgofin",
   keywords: [
     "Orgofin",
-    "Enterprise OS",
+    "HR software India",
+    "payroll software India",
+    "PF ESI TDS payroll",
+    "CRM India",
     "Company Brain",
-    "AI agents",
-    "AGaaS",
-    "HRMS",
-    "India payroll",
   ],
 } as const;
 

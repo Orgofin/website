@@ -32,11 +32,11 @@ const defaultSizeForLevel: Record<HeadingLevel, HeadingSize> = {
 };
 
 const sizeClass: Record<HeadingSize, string> = {
-  "display-2xl": "text-display-2xl",
-  "display-xl": "text-display-xl",
-  "display-lg": "text-display-lg",
-  "heading-lg": "text-heading-lg",
-  "heading-md": "text-heading-md",
+  "display-2xl": "text-display-2xl width-poster",
+  "display-xl": "text-display-xl width-poster",
+  "display-lg": "text-display-lg width-poster",
+  "heading-lg": "text-heading-lg width-heading",
+  "heading-md": "text-heading-md width-heading",
   "heading-sm": "text-heading-sm",
 };
 
@@ -45,8 +45,6 @@ export type HeadingProps = React.HTMLAttributes<HTMLHeadingElement> & {
   level?: HeadingLevel;
   /** Visual size token; defaults to a sensible size for the level. */
   size?: HeadingSize;
-  /** Apply the brand gradient to the text (use sparingly — hero accents only). */
-  gradient?: boolean;
   /** Prevent orphan/widow line breaks in headlines. */
   balance?: boolean;
 };
@@ -59,7 +57,6 @@ export type HeadingProps = React.HTMLAttributes<HTMLHeadingElement> & {
 export function Heading({
   level = 2,
   size,
-  gradient = false,
   balance = false,
   className,
   ...rest
@@ -71,7 +68,6 @@ export function Heading({
       className={cn(
         "text-fg font-semibold",
         sizeClass[resolvedSize],
-        gradient && "text-gradient-brand",
         balance && "text-balance",
         className,
       )}

@@ -20,8 +20,7 @@ export const metadata = createMetadata({
 /**
  * Investors — the full investor thesis (`docs/product/copy.md` §6, IA §3):
  * Why Now → Market → Why We Win → Six Moats → Roadmap & Targets → Unit
- * Economics → Data Room CTA. Home Ch.7.5's "full competitive picture" link and
- * /vision's "Investor Overview" link both land here (E11.1.2). The single
+ * Economics → Data Room CTA. /vision's "Investor Overview" link lands here (E11.1.2). The single
  * `<h1>` lives in `InvestorsHero`; the page closes on the shared waitlist
  * `CTABand`.
  */

@@ -37,13 +37,15 @@ describe("trackEvent", () => {
     grantConsent();
     const trackEvent = await loadTrackEvent("G-TEST123");
 
-    trackEvent({ name: "theme_change", params: { theme: "dark" } });
+    trackEvent({
+      name: "cta_click",
+      params: { cta: "early-access", location: "nav" },
+    });
 
-    expect(sendGAEvent).toHaveBeenCalledExactlyOnceWith(
-      "event",
-      "theme_change",
-      { theme: "dark" },
-    );
+    expect(sendGAEvent).toHaveBeenCalledExactlyOnceWith("event", "cta_click", {
+      cta: "early-access",
+      location: "nav",
+    });
   });
 
   it("sends conversion events with their attribution params", async () => {
@@ -66,7 +68,10 @@ describe("trackEvent", () => {
     grantConsent();
     const trackEvent = await loadTrackEvent(undefined);
 
-    trackEvent({ name: "theme_change", params: { theme: "light" } });
+    trackEvent({
+      name: "cta_click",
+      params: { cta: "early-access", location: "nav" },
+    });
 
     expect(sendGAEvent).not.toHaveBeenCalled();
   });
@@ -74,7 +79,10 @@ describe("trackEvent", () => {
   it("no-ops while consent is undecided", async () => {
     const trackEvent = await loadTrackEvent("G-TEST123");
 
-    trackEvent({ name: "theme_change", params: { theme: "light" } });
+    trackEvent({
+      name: "cta_click",
+      params: { cta: "early-access", location: "nav" },
+    });
 
     expect(sendGAEvent).not.toHaveBeenCalled();
   });
@@ -99,7 +107,10 @@ describe("trackEvent", () => {
     });
 
     expect(() =>
-      trackEvent({ name: "theme_change", params: { theme: "system" } }),
+      trackEvent({
+        name: "cta_click",
+        params: { cta: "early-access", location: "nav" },
+      }),
     ).not.toThrow();
   });
 });

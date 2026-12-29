@@ -56,6 +56,8 @@ The advisory patches three lines (`2.4.4`, `3.1.5`, `4.1.2`), so 4.x is availabl
 
 `ip-address` has a single installed instance and both consumers (`express-rate-limit@^10.2.0`, `socks@^10.1.1`) accept the fix, so a plain `^10.4.0` floor is safe. **`undici` is the interesting one: it is pinned as `"undici@7"`, not `"undici"`.** The tree holds two independent copies — `shadcn`/`@dotenvx/dotenvx` on 7.x, and **`jsdom@30` on `^8.9.0`** — and the advisory only covers the 7.x line. A blanket `"undici": "^7.29.0"` would have forced jsdom's `8.9.0` **down a major**, breaking the entire Vitest suite in the name of fixing a vulnerability jsdom never had. The `@version` selector patches the affected line and leaves the unaffected one alone. **Before adding any override, check whether the package is installed more than once and whether every consumer's declared range accepts the floor** — this is the same failure mode the `@hono/node-server` note describes, reached from the opposite direction.
 
+**`next@16.5.3` (2026-12-29).** Upgraded with refreshed transitives to clear a new wave of high-severity advisories in the production tree (PR #232). Five moderate findings remain; the CI gate fails on high and above.
+
 **The `next@16.3.0` upgrade, and the production tree reaching zero (2026-08-06).** `postcss` GHSA-fxqj-rqcc-2cmp (moderate — attacker-controlled `sourceMappingURL` reads arbitrary `.map` files when `from` is unset) was the production tree's last remaining finding, and it was **not fixable by an override**: the advisory covers `<=8.5.22`, while `next@16.2.12` pins `postcss@8.4.31` exactly. `next@16.3.0` pins `postcss@8.5.23`, so upgrading both clears the advisory **and** satisfies the documented removal condition for the `overrides.next.postcss` entry, which is now deleted.
 
 Done as a deliberate upgrade rather than via `npm audit fix --force`, which would have taken the same bump as an unreviewed side effect. 16.2 → 16.3 is a **minor** release with no breaking-changes section; its deprecations (middleware, edge runtime, `experimental.useCache`/`dynamicIO`, TS `baseUrl`/`moduleResolution: "node"`/`downlevelIteration`) were each checked against this repo and **none apply** — there is no middleware, no edge runtime, no `experimental.*` flag in [`next.config.ts`](../../next.config.ts), and `tsconfig.json` already uses `moduleResolution: "bundler"`. `eslint-config-next` and `@next/third-parties` moved in lockstep, as they must.
@@ -140,5 +142,5 @@ Wire the remaining pipeline steps (Playwright/axe, Lighthouse gate) into `ci.yml
 
 ---
 
-**Last Updated:** 2026-08-06 (`next@16.3.0` — production tree reaches zero findings, `postcss` override retired; `undici`/`ip-address` overrides + version-scoped selector rule; Dependabot security-PR base-branch warning)
+**Last Updated:** 2026-12-29 (`next@16.5.3`)
 **Owner:** Orgofin Engineering (TODO: assign a DRI)

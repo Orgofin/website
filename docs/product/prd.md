@@ -232,6 +232,8 @@ The palette should become identity, the way Claude's warm tones, ChatGPT's green
 
 ## 9. Animation Philosophy
 
+> **Superseded 2026-12-29 by [ADR-0002](../adr/0002-one-record-redesign.md):** one motion, the thread, and no animation library.
+
 Animations must feel meaningful — no random floating elements. Use Framer Motion, smooth scrolling, staggered reveals, parallax, 3D transforms, scroll storytelling, section transitions, page transitions. Everything intentional.
 
 (See Section 6's flagged tension with the 95+ performance target.)

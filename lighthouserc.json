@@ -4,7 +4,7 @@
       "startServerCommand": "npm run start",
       "startServerReadyPattern": "Ready in",
       "startServerReadyTimeout": 120000,
-      "url": ["http://127.0.0.1:3000/", "http://127.0.0.1:3000/platform"],
+      "url": ["http://127.0.0.1:3000/", "http://127.0.0.1:3000/hr-payroll"],
       "numberOfRuns": 3,
       "settings": {
         "skipAudits": ["uses-http2", "canonical"]

@@ -4,14 +4,13 @@ export type SectionSpacing = "none" | "sm" | "md" | "lg";
 
 /**
  * Vertical rhythm scales down at smaller breakpoints rather than staying fixed
- * (design-system.md §3): a cinematic gap on desktop is just empty scrolling on
- * a tablet.
+ * (design-system.md §3). Vary it down a page: equal gaps make equal sections.
  */
 const spacingClass: Record<SectionSpacing, string> = {
   none: "",
-  sm: "py-12 md:py-16",
-  md: "py-16 md:py-24",
-  lg: "py-24 md:py-32",
+  sm: "py-12 md:py-18",
+  md: "py-18 md:py-28",
+  lg: "py-24 md:py-36",
 };
 
 export type SectionProps = React.ComponentProps<"section"> & {

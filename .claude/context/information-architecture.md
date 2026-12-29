@@ -13,140 +13,81 @@ Owns: the full route list, per-page section breakdown, header/footer nav structu
 
 ---
 
-## 1. Sitemap Tree
+## 1. Sitemap
 
-```
-Home (/)
-│
-├── Platform                  (/platform)              [overview hub]
-│   ├── Company Brain         (/company-brain)
-│   ├── AI Agents / AGaaS     (/agents)
-│   ├── Products              (/products)
-│   └── Security & Compliance (/security)          [NEW — see note below]
-│
-├── Vision                    (/vision)
-│
-├── Investors                 (/investors)
-│   └── Data Room             (/investors/data-room)   [gated]
-│
-├── Partners                  (/partners)              [NEW — see note below]
-│
-├── Company
-│   ├── About                 (/about)
-│   ├── Team                  (/team)                  [NEW — see note below]
-│   ├── Careers               (/careers)
-│   └── Blog                  (/blog, /blog/[slug])
-│
-├── Contact / Request a Demo  (/contact)
-│
-├── Waitlist confirmation     (/waitlist/thank-you)
-│
-└── Legal
-    ├── Privacy Policy        (/privacy)
-    └── Terms                 (/terms)
-```
+| Route                  | Page                                  | Status                     |
+| ---------------------- | ------------------------------------- | -------------------------- |
+| `/`                    | Home                                  | Live                       |
+| `/hr-payroll`          | HR & Payroll, then the planned CRM    | Live (new 2026-12-29)      |
+| `/company-brain`       | Company Brain, and what agents may do | Live, absorbed `/platform` |
+| `/security`            | Security                              | Live                       |
+| `/vision`              | Vision, with all eight products       | Live, absorbed `/products` |
+| `/about`               | About, with `#careers`                | Live, absorbed `/careers`  |
+| `/contact`             | Contact                               | Live                       |
+| `/investors`           | Investor overview                     | Live                       |
+| `/investors/data-room` | Data room                             | Live, gated, `noindex`     |
+| `/waitlist/thank-you`  | Confirmation                          | Live, `noindex`            |
+| `/privacy`, `/terms`   | Legal                                 | Live                       |
+| `/team`                | Founders                              | Blocked on founder input   |
+| `/partners`, `/blog`   | Partner channel, compliance writing   | Planned                    |
 
-Three pages beyond the founder's original page list and beyond `docs/product/prd.md`'s original page list — each closes a gap flagged in the PRD:
-
-- **`/security`** — no page previously made the compliance-rigor claim concrete; highest-leverage page for the CFO/HR Head persona.
-- **`/team`** — absent from both the website spec and the source business PDF; investor trust depends on visible founders (see `docs/product/prd.md` §18.1 and §22.5 — still open, no founder bios exist yet).
-- **`/partners`** — the CA/CS channel is a named moat (350,000 Chartered Accountants) with no page or CTA anywhere in the original plan.
+**Redirects (308, in `next.config.ts`):** `/platform` → `/company-brain`, `/products` → `/hr-payroll`, `/careers` → `/about#careers`. Permanent: never reuse those paths for something else. `e2e/smoke.spec.ts` tests them.
 
 ## 2. Navigation (Header)
 
 ```
-[Logo]   Platform ▾    Vision    Investors    Company ▾        [Join Waitlist]  [☾/☀]
-              │                                    │
-    Overview                                   About
-    Company Brain                              Team
-    AI Agents                                  Careers
-    Products                                   Blog
-    Security                                   Contact
+[Logo]        HR & Payroll    Company Brain    Security    About    [Get early access]
 ```
 
-- **Platform** and **Company** are dropdown clusters; everything else is a flat top-level link.
-- **Platform → Overview** (`/platform`) is the cluster's hub — added 2026-07-20 so the Platform menu leads to a real page before the four deep-dives ship. It carries the overview cut of each layer (Brain → agents → suites → security) and links out to each deep-dive as that page ships; the deep-dives stay canonical for their own narratives (§7).
-- **Investors** stays top-level, un-nested — treated as a distinct, high-value audience per `docs/product/website-strategy.md`, not buried in a dropdown.
-- **Join Waitlist** is a persistent button, visually distinct from nav links — the one CTA that matters (see §6).
-- **Partners** is deliberately _not_ in the primary nav — reached via footer/direct outreach links, not casual discovery.
+Four links and one button, no dropdowns. The mobile menu adds Vision and Contact. A page earns a header link when a buyer needs it to decide; investors and candidates have the footer.
 
 ## 3. Pages & Sections
 
-| Page                                          | Sections                                                                                                                                                                                                                                         |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Home** `/`                                  | Ch.1 World Today → Ch.2 Hidden Cost → Ch.3 Better Way → Ch.4 Company Brain intro → Ch.5 The Graph → Ch.6 AI Agents (CEO vignette) → Ch.7 Enterprise OS → Ch.7.5 Why We Win → Ch.8 Roadmap → Ch.8.5 Why Now → Ch.9 Vision teaser → Ch.10 Waitlist |
-| **Platform Overview** `/platform` _(new)_     | Hero → Layer 1 Company Brain (what it knows, real-time) → Layer 2 the named agents + orchestration → Layer 3 the eight suites with Available/Roadmap status → Security & compliance → CTA                                                        |
-| **Company Brain** `/company-brain`            | Plain-English hero → Entity graph deep-dive → Context Engine → Decision Intelligence → worked example ("why did Bangalore payroll rise 12%?") → CTA                                                                                              |
-| **Products** `/products`                      | Suite grid (8 suites) → per-suite anchors, each module tagged **Available** vs **Roadmap** (resolves the MVP-vs-roadmap conflict in `docs/product/prd.md` §19.4) → CTA                                                                           |
-| **Security** `/security` _(new)_              | Data residency (India/UK/US) → DPDP/GDPR/CCPA approach → encryption/access model                                                                                                                                                                 |
-| **Vision** `/vision`                          | Full 10-year narrative, Windows/iOS analogy, "Enduring Promise"                                                                                                                                                                                  |
-| **Investors** `/investors`                    | Why Now → TAM/SAM/SOM → Why We Win/competitors → Six Moats → Roadmap horizons + revenue targets → unit economics → CTA to Data Room                                                                                                              |
-| **Investor Data Room** `/investors/data-room` | Gated email capture → deck/one-pager download → optional founder follow-up                                                                                                                                                                       |
-| **Team** `/team` _(new)_                      | Founder bios, advisors, "we're hiring" tie-in                                                                                                                                                                                                    |
-| **Partners** `/partners` _(new)_              | CA/CS channel pitch, referral commission structure, apply CTA                                                                                                                                                                                    |
-| **About** `/about`                            | Origin story, links to Vision + Team                                                                                                                                                                                                             |
-| **Careers** `/careers`                        | Premium "coming soon" state, culture teaser, register-interest form                                                                                                                                                                              |
-| **Blog** `/blog`                              | Compliance-content SEO engine (PF calculator, TDS calculator, Form 16 generator) — category taxonomy from day one                                                                                                                                |
-| **Contact** `/contact`                        | Hero → six routed enquiry channels (product, investors, partnerships, careers, press, privacy) → the address itself + response promise → waitlist band. **No form and no demo request** — see §7                                                 |
-| **Privacy** `/privacy`                        | Trust-building intro → numbered clauses with a contents list: who we are, scope, what we collect / deliberately don't, purposes, processors + cross-border, protection, retention, DPDP rights, cookies, children, changes, contact              |
-| **Terms** `/terms`                            | Trust-building intro → the short version, then: scope, acceptable use, forward-looking statements, investor materials (not an offer of securities), waitlist, IP, links, availability, liability, governing law, changes, contact                |
+| Page              | Sections                                                                                                                                                                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home**          | Tell it once (choose an event, five papers change) → the same person typed six times → Asha's Monday (stops until the reader approves) → ask why → HR and payroll first → CRM next → the drawer → what is true today → early access |
+| **HR & Payroll**  | A payslip that explains itself → seven stages → the compliance nobody wants to get wrong → CRM next → early access                                                                                                                  |
+| **Company Brain** | A handover note → ask why → what it is designed to remember → what agents may do, and where they stop → early access                                                                                                                |
+| **Security**      | A redacted record → true of this website today → designed into the product → links to privacy and contact → early access                                                                                                            |
+| **Vision**        | The order of work → the whole drawer → early access                                                                                                                                                                                 |
+| **About**         | Four tools → why → why India first → hiring → early access                                                                                                                                                                          |
+| **Contact**       | Six routed `mailto:` channels, no form (see Design Decisions)                                                                                                                                                                       |
+| **Investors**     | Why now → market → competitors → moats → roadmap → unit economics → data room                                                                                                                                                       |
+
+HR leads and CRM follows on every page that lists products (founder decision, 2026-12-29). The wider set of products is always the ending, never the opening.
 
 ## 4. Footer
 
-```
-[Logo + one-line mission + social icons]
-
-Platform            Company            Investors           Legal
-Company Brain        About              Investors            Privacy Policy
-AI Agents            Team               Data Room            Terms
-Products             Careers
-Security             Blog
-                      Contact
-                      Vision
-
-──────────────────────────────────────────────────────
-© Orgofin   ·   India → UK → USA   ·   [theme toggle]   ·   [Join Waitlist]
-```
-
-Exists mainly for crawlability (no orphan pages — every page reachable within one click of the footer) and as the last low-friction shot at the primary CTA. `/partners` is included here even though it's absent from the header nav. `/vision` sits under Company (added 2026-07-15 — the copy deck's column list predated the page and omitted it; the no-orphan rule wins). **Population rule:** the implemented footer renders only links whose routes exist — a column appears once its first page ships — so the footer never links a 404 while the site grows into this target structure.
+Three columns: Product, Company, Legal. It links every indexable page, so nothing is an orphan. The data room is reached from `/investors`. **Population rule:** a link appears when its page exists, so the footer never links a 404.
 
 ## 5. User Journeys
 
-| Persona             | Path                                                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Cold investor       | Home (full scroll) → Ch.7.5/Ch.8.5 → `/investors` → `/team` → `/investors/data-room`                         |
-| Founder/CEO in pain | Google "Keka alternative" → `/blog/[compliance-article]` → `/products` (HRMS) → Home → Ch.2 → Ch.10 waitlist |
-| CFO/HR Head         | Sent link → skims Home → `/security` (compliance trust check) → `/products` → `/contact` (Request Demo)      |
-| Engineer/candidate  | Home (notices build quality) → `/company-brain` → `/careers` → `/team`                                       |
-| CA/CS partner       | Outreach email → `/partners` → `/contact` (partner inquiry)                                                  |
-| Press/cold visitor  | `/about` → `/vision` → `/team`                                                                               |
-
-Each journey branches off the shared Home spine — never a separate landing experience, per `docs/product/website-strategy.md`'s "one story, not three pitches" principle.
+| Persona               | Path                                                           |
+| --------------------- | -------------------------------------------------------------- |
+| Founder or CEO        | Home → early access                                            |
+| HR or finance head    | Home or a sent link → `/hr-payroll` → `/security` → `/contact` |
+| Investor              | Home → footer → `/investors` → `/investors/data-room`          |
+| Engineer or candidate | Home → `/company-brain` → `/about#careers`                     |
+| Press                 | `/about` → `/vision` → `/contact`                              |
 
 ## 6. Internal Linking
 
-- Home Ch.9 (Vision teaser) → deep-links to `/vision` with unique summarized copy, not duplicated text (avoids the SEO duplicate-content issue in §7).
-- Home Ch.7.5 (Why We Win) → links to `/investors` for full competitive/moat detail.
-- Home Ch.8 (Roadmap) → links to `/products` for full module detail.
-- `/products` cross-links to `/company-brain` and `/security`.
-- Blog posts link back to the relevant `/products` module and to the Home waitlist CTA — the literal SEO→PLG funnel from the GTM plan, not a generic blog.
-- `/investors` links to `/team` and `/investors/data-room`.
-- Every page except legal ends on the same waitlist `CTABand` component (see `frontend.md` §3) — one consistent CTA, not a unique one per page.
-- Footer links every page to every other page, keeping crawl depth ≤ 2 clicks from Home.
+- Home links to `/company-brain`, `/hr-payroll` and `/vision` from the section that introduces each.
+- Every page except legal, contact and the data room ends on `CTABand`. The header button goes to `/#waitlist`.
+- `e2e/smoke.spec.ts` follows every internal link and anchor.
 
 ## 7. SEO Hierarchy
 
 - One H1 per page, matching primary intent.
-- Flat URLs; exceptions are `/blog/[slug]`, `/investors/data-room`, and (future) `/products/[suite]` once individual suites graduate from anchor-section to full page.
-- **Canonical:** `/vision` is canonical for the Vision narrative — Home's Ch.9 must render unique summary copy, not a duplicate block, or it splits the ranking signal.
-- Sitemap priority: Home 1.0 → Platform/Products/Company Brain/Vision 0.8 → Investors/Blog 0.7 → Team/About/Security 0.6 → Careers/Contact 0.5 → legal 0.3.
-- **Canonical:** `/platform` is an overview hub, not a second home for the deep-dive narratives — it must never reuse `/company-brain`'s or Home Ch.6's headline copy verbatim. Its Company Brain section summarises; its agents section shows the named-agent roster (additive) rather than repeating Home's CEO vignette. **`/security` is canonical for the compliance narrative** and **`/products` is canonical for the eight-suite grid** — `/platform`'s `SecurityLayer` and `SuitesLayer` are teasers that render a one-line summary and deep-link out (the same teaser→canonical pattern as Home's `VisionTeaser` → `/vision`), never the pillars or the suite grid verbatim. On `/products`, only HRMS gets a per-module breakdown (the one suite with a documented module list in `.claude/knowledge/hrms.md`); the other seven stay at suite level, and availability is asserted only at the suite level pending founder confirmation of module-level MVP status (`hrms.md` open question).
-- Structured data: `Organization` (Home), `Article` (Blog), `BreadcrumbList` (Blog/Products), `JobPosting` (Careers, once real roles exist).
+- Flat URLs; exceptions are `/blog/[slug]`, `/investors/data-room`, and future product pages (`/crm`) once a second product is in development.
+- **Canonical homes:** product scope on `/hr-payroll`, shared memory and agents on `/company-brain`, compliance and data on `/security`, order of work and the full product list on `/vision`. Home shows each one briefly and links to it.
+- Sitemap priority lives in `src/app/sitemap.ts`.
+- Structured data: `Organization` (Home), `Article` (Blog), `BreadcrumbList` (Blog), `JobPosting` (`/about#careers`, once real roles exist).
 - Blog is the primary long-tail SEO growth engine (PF/TDS/GST calculators) — category taxonomy needs to exist from the first post, not be retrofitted later.
 
 ## 8. Future Scalability
 
-- **Products** splits into standalone pages (`/products/hrms`, `/products/books`, `/products/crm`…) as suites move from "Future" to "MVP" status.
+- **`/crm`** gets its own page when CRM moves from planned to in development, and joins the header then.
 - **Developers / Docs** (`/docs`) — reserved nav slot for when the Agent Marketplace opens to third parties (H3 horizon, 36–60mo per the roadmap). Not needed at launch.
 - **Marketplace** (`/marketplace`) — aligns with the H3/H4 roadmap horizons.
 - **Locale routing** (`/uk`, `/us`) — plan the routing convention now; Phase 3 GTM (Months 18–36) explicitly targets UK/US.
@@ -159,32 +100,28 @@ Each journey branches off the shared Home spine — never a separate landing exp
 
 ## Design Decisions
 
-The `variant="teaser"|"full"` reuse pattern (see `frontend.md` §3) exists specifically to keep §5's "one story" principle true in code, not just in this document — any future page that duplicates Home content instead of parametrizing a shared component is a violation of this IA, not a stylistic choice.
+**Fewer pages, 2026-12-29 ([ADR-0002](../../docs/adr/0002-one-record-redesign.md)).** `/platform` and `/products` described the same unreleased software twice, and `/careers` was a page announcing no jobs. Each is now a section where a reader would look for it.
 
 **`/contact` routes rather than collects (2026-07-25).** The copy deck §13 specified a five-field form ending in "Request a Demo". Neither shipped, and both departures are deliberate:
 
 - **No form.** It would have been a third PII collection point — a table, a migration, an API route, rate limiting, plus `/privacy` and inventory updates — and it would have sat broken in production until someone applied that migration. Six cards with pre-filled `mailto:` subjects do the routing a form's "enquiry type" dropdown would have done, work on deploy, and add nothing to what we store. Revisit when inbound volume makes a plain inbox unmanageable; the copy deck's field list is still there when it does.
-- **No demo request.** Nothing is publicly available (founder statement 2026-07-22 — the fact that removed "available now" from `/products`). The page offers a conversation, which is deliverable. This applies to `/products`' CTA too.
+- **No demo request.** Nothing is publicly available (founder statement 2026-07-22 — the fact that removed "available now" from the site). The page offers a conversation, which is deliverable.
 - **The `/partners` card is the only one with no page to link.** It takes the email route rather than linking a 404 — the never-link-a-404 rule (§4) is what lets an unbuilt page still receive enquiries.
 
 ## Current Status
 
-Implemented routes: `/` (the full Home narrative spine), `/platform` (Platform overview hub), `/products` (canonical eight-suite grid + HRMS lifecycle), `/security` (canonical Security & Compliance narrative), `/vision` (canonical vision narrative, E11.1.1), `/investors` (full investor thesis, E11.1.2), `/about` (origin story), `/careers`, `/privacy` and `/terms` (2026-07-24), `/contact` (2026-07-25), and `/waitlist/thank-you` (noindex confirmation). **The header nav no longer contains any `#` placeholders** — every visible nav and footer link resolves to a real page (2026-07-20). Everything else in the §1 tree is planned, not built; new nav entries appear only when their page ships.
-
-The footer's **Legal** column rendered for the first time on 2026-07-24 under the §4 population rule — it had been withheld while both its targets 404'd.
+Everything marked Live in §1 is built. No visible link is a placeholder.
 
 ## Future Improvements
 
-Once `/products` graduates to per-suite pages, this document's §1 tree and §7 URL rules need updating in the same PR — do not let the sitemap drift from the actual `app/` folder structure.
+- `/team` as soon as founder names, roles and photos arrive. It is the largest trust gap on the site.
 
 ## TODO
 
-- [ ] Decide whether `/agents` is a real standalone route or folds into `/company-brain` — currently listed in the tree (§1) but not detailed in §3's page table. Resolve before implementation.
-- [ ] Confirm gating mechanism for `/investors/data-room` (see `docs/product/prd.md` §22.6).
-- [x] ~~**Wire `/security`'s remaining deferred §4 CTA:** "Talk to our team about your compliance requirements" → `/contact`~~ — **done 2026-07-25** when `/contact` shipped. It renders as a line between `ComplianceDepth` and the waitlist band, alongside the "Read our Privacy Policy" CTA that shipped 2026-07-24 — deliberately not inside `CTABand`, which is shared by every non-legal page.
-- [x] ~~**Wire `/products`'s deferred "Request a Demo" CTA (§3) to `/contact`**~~ — **done 2026-07-25, but not as a demo request.** Nothing is publicly available (founder statement 2026-07-22), so the link offers a conversation rather than a demo of software that doesn't exist; wording it the deck's way would have undone the accuracy correction `/products` exists to carry.
-- [ ] **Resolve the HRMS module-level MVP status** (`.claude/knowledge/hrms.md` open question, `docs/product/prd.md` §19.4/§22.4) — until then `/products` asserts Available/Roadmap only at suite level and the HRMS lifecycle is framed as designed scope, not per-module availability.
-- [ ] **`/about` is held short pending founder-supplied business facts.** Three sections ship today (hero, what we're building, where we're starting); nothing is fabricated to fill the gap and no empty section is rendered. Blocked on, and what each unblocks: - Founder bios + photos → the `/team` page, and the copy deck §10's "Meet the Team" CTA on `/about`. - Founding year + registered legal entity name → an origin dateline in `AboutHero`, and the Footer © line (already flagged there). - Any real traction (customers, LOIs, pilots) → an optional "where we are" section; absent from the source PDF entirely (`docs/product/company.md` TODO).
+- [ ] **Founders:** names, roles and photos, for `/team` and `/about`.
+- [ ] **Founders:** which HR modules work today ([`hrms.md`](../knowledge/hrms.md) open question). Until then every stage is "in development".
+- [ ] **Founders:** should investor projections move behind the data room? They are public on `/investors` today.
+- [ ] Confirm the gating mechanism for `/investors/data-room` (`docs/product/prd.md` §22.6).
 
 ## References
 
@@ -199,5 +136,5 @@ Once `/products` graduates to per-suite pages, this document's §1 tree and §7 
 
 ---
 
-**Last Updated:** 2026-07-24
+**Last Updated:** 2026-12-29 (rewritten for ADR-0002: fewer pages, flat navigation)
 **Owner:** Orgofin Product/Engineering (TODO: assign a DRI)

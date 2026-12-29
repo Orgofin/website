@@ -6,7 +6,6 @@ import { useForm } from "react-hook-form";
 
 import { HoneypotField, readHoneypot } from "@/components/forms/HoneypotField";
 import { FormField } from "@/components/molecules/FormField";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { trackEvent } from "@/lib/analytics";
@@ -99,7 +98,7 @@ export function DataRoomGate({ className }: DataRoomGateProps) {
           {documents.map((doc) => (
             <li
               key={doc.slug}
-              className="border-border bg-surface flex flex-col gap-3 rounded-md border p-6 sm:flex-row sm:items-center sm:justify-between"
+              className="sheet flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex flex-col gap-1">
                 <p className="text-heading-md text-fg">{doc.title}</p>
@@ -121,9 +120,9 @@ export function DataRoomGate({ className }: DataRoomGateProps) {
                   </a>
                 </Button>
               ) : (
-                <Badge variant="neutral" className="shrink-0 whitespace-nowrap">
+                <span className="text-body-sm text-fg-muted shrink-0">
                   In preparation
-                </Badge>
+                </span>
               )}
             </li>
           ))}

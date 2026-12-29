@@ -8,9 +8,8 @@ import type { NextConfig } from "next";
  *  - We keep the site statically generated (Lighthouse 95+ is a hard target),
  *    so the CSP is a STATIC policy set here rather than a per-request nonce
  *    (a nonce forces dynamic rendering — see the doc's "Trade-offs").
- *  - `script-src` therefore allows `'unsafe-inline'`: the app ships two inline
- *    scripts we control (the pre-paint ThemeScript and the escaped JSON-LD
- *    blob) plus GA4's bootstrap via @next/third-parties. Nonce/hash-based
+ *  - `script-src` therefore allows `'unsafe-inline'`: the app ships inline
+ *    scripts (Next's own bootstrap and the escaped JSON-LD blob) plus GA4's bootstrap via @next/third-parties. Nonce/hash-based
  *    tightening is the documented future improvement.
  *  - Every other directive is locked down to `'self'` + the exact third-party
  *    origins the app actually talks to (Supabase, Google Analytics).
@@ -18,14 +17,13 @@ import type { NextConfig } from "next";
 const CONTENT_SECURITY_POLICY = [
   // Deny-by-default: anything not explicitly allowed below is blocked.
   "default-src 'self'",
-  // Scripts: our own bundle + inline theme/JSON-LD scripts + GA4 loader.
+  // Scripts: our own bundle + inline JSON-LD + GA4 loader.
   "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com",
-  // Styles: Tailwind's stylesheet + inline styles set by Framer Motion and
-  // React (style attributes are governed by style-src).
+  // Styles: Tailwind's stylesheet + inline styles set by React (style attributes are governed by style-src).
   "style-src 'self' 'unsafe-inline'",
   // Images: self, data/blob URIs (inline SVG/canvas), and GA's tracking pixel.
   "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
-  // Fonts: Geist is self-hosted by next/font — no external font origin needed.
+  // Fonts: self-hosted by next/font — no external font origin needed.
   "font-src 'self' data:",
   // XHR/fetch/websocket: our API + Supabase (REST + storage) + GA collect.
   "connect-src 'self' https://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com",
@@ -91,6 +89,15 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Never advertise the framework version in the response.
   poweredByHeader: false,
+  // Pages merged in the 2026-12 redesign (docs/adr/0002). Permanent, so links
+  // and search ranking carry over.
+  async redirects() {
+    return [
+      { source: "/platform", destination: "/company-brain", permanent: true },
+      { source: "/products", destination: "/hr-payroll", permanent: true },
+      { source: "/careers", destination: "/about#careers", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

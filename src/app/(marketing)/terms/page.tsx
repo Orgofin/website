@@ -184,17 +184,11 @@ const sections: LegalDocumentSection[] = [
           What it does mean is that we will email you — about launch, and
           occasionally about the build. You can ask us to stop and to delete
           your record at any time, at{" "}
-          <Link
-            href={mailto}
-            className="text-accent hover:text-accent-hover underline underline-offset-4"
-          >
+          <Link href={mailto} className="link">
             {LEGAL_CONTACT_EMAIL}
           </Link>
           . How we handle that data is set out in our{" "}
-          <Link
-            href="/privacy"
-            className="text-accent hover:text-accent-hover underline underline-offset-4"
-          >
+          <Link href="/privacy" className="link">
             privacy policy
           </Link>
           .
@@ -307,10 +301,7 @@ const sections: LegalDocumentSection[] = [
           for:
         </LegalParagraph>
         <LegalParagraph>
-          <Link
-            href={mailto}
-            className="text-accent hover:text-accent-hover underline underline-offset-4"
-          >
+          <Link href={mailto} className="link">
             {LEGAL_CONTACT_EMAIL}
           </Link>
         </LegalParagraph>

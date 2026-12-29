@@ -27,7 +27,7 @@ describe("WaitlistForm", () => {
     render(<WaitlistForm />);
     await userEvent.type(screen.getByLabelText("Work email"), "not-an-email");
     await userEvent.click(
-      screen.getByRole("button", { name: "Join the Waitlist" }),
+      screen.getByRole("button", { name: "Get early access" }),
     );
 
     expect(
@@ -50,7 +50,7 @@ describe("WaitlistForm", () => {
       "founder@orgofin.com",
     );
     await userEvent.click(
-      screen.getByRole("button", { name: "Join the Waitlist" }),
+      screen.getByRole("button", { name: "Get early access" }),
     );
 
     await waitFor(() =>
@@ -85,7 +85,7 @@ describe("WaitlistForm", () => {
     render(<WaitlistForm />);
     await userEvent.type(screen.getByLabelText("Work email"), "a@b.com");
     await userEvent.click(
-      screen.getByRole("button", { name: "Join the Waitlist" }),
+      screen.getByRole("button", { name: "Get early access" }),
     );
 
     expect(
@@ -105,7 +105,7 @@ describe("WaitlistForm", () => {
     render(<WaitlistForm />);
     await userEvent.type(screen.getByLabelText("Work email"), "a@b.com");
     await userEvent.click(
-      screen.getByRole("button", { name: "Join the Waitlist" }),
+      screen.getByRole("button", { name: "Get early access" }),
     );
 
     expect(await screen.findByText(/couldn't reach the server/i)).toBeVisible();

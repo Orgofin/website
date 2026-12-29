@@ -4,8 +4,8 @@ import { absoluteUrl, siteConfig } from "@/lib/seo/site";
 
 /**
  * Programmatic sitemap. As pages ship, add them here with the priority tiers
- * from information-architecture.md §7 (Home 1.0 → Products/Company Brain/Vision
- * 0.8 → …). Keep this in lockstep with the actual `app/` routes — a drifting
+ * from information-architecture.md §7 (Home 1.0 → HR & Payroll 0.9 →
+ * Company Brain/Vision 0.8 → …). Keep this in lockstep with the actual `app/` routes — a drifting
  * sitemap is a documentation/SEO bug. (`/waitlist/thank-you` is deliberately
  * absent: it's a noindex confirmation page.)
  */
@@ -19,10 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: absoluteUrl("/platform"),
+      url: absoluteUrl("/hr-payroll"),
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.9,
     },
     {
       url: absoluteUrl("/company-brain"),
@@ -43,12 +43,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: absoluteUrl("/products"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
       url: absoluteUrl("/security"),
       lastModified,
       changeFrequency: "monthly",
@@ -59,12 +53,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.6,
-    },
-    {
-      url: absoluteUrl("/careers"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.5,
     },
     {
       url: absoluteUrl("/contact"),

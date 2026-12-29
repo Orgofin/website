@@ -1,148 +1,87 @@
 # Frontend Infrastructure Catalog
 
-> **Purpose:** The catalog of the shared frontend foundation built in Phase 10 (Core Infrastructure) — what exists, where it lives, and how to consume it. Every future page/section builds on these; none should re-implement them.
-> **Applies to:** anyone (human or Claude) building UI on top of the foundation.
-
-**Status:** Implemented and verified (`tsc --noEmit`, `eslint`, `next build`, `prettier --check` all clean). This is a record/reference (a `docs/` artifact); the standing _rules_ these pieces satisfy live in [`.claude/context/`](../../.claude/context/) — this catalogs the implementation, it doesn't restate the rules.
+> **Purpose:** What shared frontend code exists, where it lives, and when to use it.
+> **Applies to:** anyone (human or Claude) building UI in this repository.
 
 ---
 
 ## Responsibilities
 
-Owns: the inventory of implemented infrastructure and usage notes. Does **not** own the conventions behind it — tokens ([`design-system.md`](../../.claude/context/design-system.md)), architecture/tiers ([`frontend.md`](../../.claude/context/frontend.md)), motion philosophy ([`animations.md`](../../.claude/context/animations.md)), a11y ([`accessibility.md`](../../.claude/context/accessibility.md)), SEO ([`seo.md`](../../.claude/context/seo.md)).
+Owns the inventory. The rules behind it live in [`.claude/context/`](../../.claude/context/): tokens in [`design-system.md`](../../.claude/context/design-system.md), structure in [`frontend.md`](../../.claude/context/frontend.md).
 
----
+## The record system: `components/record/`
 
-## Folder Structure (implemented)
+| Piece            | Use                                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `ThreadField`    | A page section the thread runs through. Use it instead of `<section>` on marketing pages               |
+| `Knot`           | Put inside anything the thread should tie to. `bare` ties without drawing a dot                        |
+| `Sheet`, `Boxed` | A business paper drawn from data: letter, form, payslip, ledger, brain. Set `level` to fit the outline |
+| `route.ts`       | Pure routing: knots and boxes in, path out. Unit-tested                                                |
+| `samples.ts`     | The sample company's papers for each event. Its sums are unit-tested                                   |
 
-```
-src/
-├── app/
-│   ├── layout.tsx          # root: fonts, ThemeScript, ThemeProvider, LazyMotion, skip link, JSON-LD, metadata/viewport
-│   ├── page.tsx            # placeholder home (NOT the real landing page)
-│   ├── globals.css         # design tokens (source of truth)
-│   ├── loading.tsx         # route loading UI  → LoadingScreen
-│   ├── error.tsx           # route error boundary (client) → ErrorState
-│   ├── global-error.tsx    # root error boundary (client, own <html>)
-│   ├── not-found.tsx       # 404 → EmptyState
-│   ├── sitemap.ts          # programmatic sitemap
-│   └── robots.ts           # robots policy
-├── components/
-│   ├── ui/                 # Button, Card(+parts), Spinner, Image, Heading, Text, Caption, Label, Code, Quote
-│   ├── layout/             # Container, Section, PageShell, Grid, Stack, Navbar, Footer (+ spacing.ts)
-│   ├── motion/             # LazyMotionProvider, FadeIn, Slide, Scale, Reveal, Stagger, PageTransition, Hoverable, variants.ts
-│   ├── theme/              # ThemeProvider, ThemeScript, ThemeToggle
-│   ├── seo/                # StructuredData
-│   ├── feedback/           # EmptyState, ErrorState, LoadingScreen
-│   ├── sections|graph|forms|icons/   # .gitkeep — later phases
-├── hooks/                  # useTheme, useMounted, useMediaQuery, useBreakpoint, useIsMobile, useReducedMotion, useScrollPosition
-├── lib/
-│   ├── seo/                # site.ts (config), metadata.ts (createMetadata), structured-data.ts
-│   ├── theme/              # config.ts (storage key + Theme types)
-│   ├── motion/             # tokens.ts (durations/easings/springs for Framer)
-│   ├── utils.ts            # cn()
-│   └── supabase|api|analytics/       # .gitkeep — later phases
-└── env.ts                  # typed env (+ NEXT_PUBLIC_SITE_URL)
-```
+`ThreadField` props: `enter` and `exit` (margin or knot), `cut` (loose ends), `drawKey` (draw on change instead of on scroll), `routeKey` (measure again), `holdAt` (stop at a knot).
 
-Every folder exposes a barrel `index.ts` (`ui`, `layout`, `motion`, `theme`, `feedback`, `lib/seo`) for ergonomic imports. All exports are named (Next special files excepted).
+## Sections: `components/sections/`
 
----
+Shared by more than one page: `PageHero` (with or without an exhibit), `AskWhy`, `StageTable`, `CrmNext`, `SuiteDrawer`, `RuledList`, `CTABand` (the one red field). Page-specific ones sit in `home/`, `hr-payroll/`, `investors/`, `contact/`, `legal/`. `exhibits/` holds the single paper that opens an inner page.
 
-## Design Tokens
+## Content: `lib/content/products.ts`
 
-Implemented in `app/globals.css` via Tailwind v4 `@theme` / `@theme inline`. Full value reference and the doc-concept → utility-name mapping live in [`design-system.md`](../../.claude/context/design-system.md#implementation--token-source-of-truth). Rule: **components use semantic utilities only** (`bg-surface`, `text-fg`, `border-border`, `text-accent`, `shadow-elevation-2`, `rounded-md`, `text-display-lg`, `ease-standard`, …); primitive scale values are not exposed as utilities.
+HR stages and the eight suites, with their status. Any page that states a product fact reads it here.
 
-## Theme System
+## UI: `components/ui/`
 
-- `ThemeScript` (server, inlined in `<body>` first) applies the persisted theme class before paint → no flash, and supports **system** detection (which a server cookie can't).
-- `ThemeProvider` (client) exposes `{ theme, resolvedTheme, mounted, setTheme, toggleTheme }` via `useTheme()`; persists to `localStorage` (`orgofin-theme`); derives system preference through `useSyncExternalStore`; syncs across tabs.
-- `ThemeToggle` cycles light → dark → system; renders the system icon until `mounted` to avoid hydration mismatch.
-- Three modes (light/dark/system), all persisted. No `next-themes` dependency.
+`Button` (primary, secondary, link; `asChild` for links), `Heading` (level and size are separate), `Text`, `Caption`, `Label`, `Input`, `Textarea`, `Spinner`, `Image`, `StatusMark`.
+
+## Molecules: `components/molecules/`
+
+`SectionHeading`, `StatCallout`, `FormField`.
+
+## Layout: `components/layout/`
+
+`Navbar`, `Footer`, `Logo`, `PageShell`, `Container` (carries the thread's margin), `Section` (plain band for legal and data-room pages), `Grid`, `Stack`, `MobileBlockScreen`.
 
 ## Hooks
 
-| Hook                  | Returns / purpose                                                      |
-| --------------------- | ---------------------------------------------------------------------- |
-| `useTheme()`          | theme context (see above)                                              |
-| `useMounted()`        | `boolean`, SSR-safe via `useSyncExternalStore` (no setState-in-effect) |
-| `useMediaQuery(q)`    | `boolean`, SSR-safe                                                    |
-| `useBreakpoint()`     | `{ breakpoint, width, isAtLeast }` against the device-tier tokens      |
-| `useIsMobile()`       | `boolean`, below the `tablet` tier                                     |
-| `useReducedMotion()`  | `boolean`, wraps Framer's hook — the single motion-preference source   |
-| `useScrollPosition()` | `{ x, y, direction }`, rAF-throttled                                   |
+`useConsent()` and `useMounted()`.
 
-## Motion Primitives
+## SEO
 
-`LazyMotionProvider` (mounted once at root) loads Framer's `domAnimation` bundle with `strict` — all primitives use the lighter `m` component. Every primitive reads durations/easings from `lib/motion/tokens.ts` and degrades to opacity-only via `useReducedMotion`.
+`siteConfig` and `absoluteUrl()` in `lib/seo/site.ts`, `createMetadata()` per page, JSON-LD builders rendered by `StructuredData`, plus `sitemap.ts`, `robots.ts` and `manifest.ts`. The share image is `public/og/default.png`.
 
-- **Mount-triggered:** `FadeIn`, `Slide` / `SlideUp` / `SlideDown`, `Scale`
-- **Scroll-triggered:** `Reveal`, `Stagger` + `StaggerItem`
-- **Route:** `PageTransition` (for a `template.tsx`)
-- **Interaction:** `Hoverable` (spring lift; prefer CSS `hover:` for simple cases)
+## App states
 
-## Layout Primitives
-
-`Container` (max-width + gutters), `Section` (semantic band + responsive vertical rhythm), `PageShell` (ultrawide content cap), `Grid` (mobile-first responsive columns), `Stack` (flex with gap scale). Content widths and the gap scale are tokenized.
-
-## UI Primitives
-
-- **Actions:** `Button` (variants primary/secondary/outline/ghost/link; sizes sm/md/lg; `iconOnly`; `loading` with spinner; `leftIcon`/`rightIcon`; `asChild` via Radix Slot for links).
-- **Surfaces:** `Card` + `CardHeader/Title/Description/Content/Footer` (variants standard/elevated/glass/interactive; one-step hover elevation).
-- **Typography:** `Heading` (semantic level decoupled from visual size; optional brand gradient), `Text`, `Caption`, `Label`, `Code`, `Quote`.
-- **Media/feedback:** `Image` (next/image + error fallback), `Spinner`.
-
-## Chrome
-
-`Navbar` (client — sticky, glass-on-scroll, desktop dropdown clusters, Radix-Dialog mobile menu with focus trap, active-link support, keyboard-accessible) and `Footer` (columns + utility bar). **Both ship placeholder content only** — real routes are wired in a later phase.
-
-## SEO Infrastructure
-
-- `siteConfig` + `absoluteUrl()` (`lib/seo/site.ts`) — central metadata source.
-- `createMetadata()` — per-page `Metadata` with title template, canonical, Open Graph, Twitter Card, robots.
-- `structured-data.ts` — `organizationSchema` / `websiteSchema` / `breadcrumbSchema` / `articleSchema`; rendered by `<StructuredData>` (XSS-escaped JSON-LD).
-- `app/sitemap.ts`, `app/robots.ts` — programmatic; data room + API disallowed.
-- Root layout sets `metadataBase`, default title template, OG/Twitter defaults, and `viewport` theme-color per scheme.
-
-## App States
-
-`loading.tsx`, `error.tsx`, `global-error.tsx`, `not-found.tsx` wired to reusable `LoadingScreen` / `ErrorState` / `EmptyState`.
+`error.tsx` and `global-error.tsx` use `ErrorState`; `not-found.tsx` stands alone. **There is no `loading.tsx`, on purpose:** every page is static, so all it did was wrap content in a boundary that hid the page from visitors without JavaScript.
 
 ---
 
 ## Design Decisions
 
-- **No-flash via inline script, not a cookie.** System-preference detection is only possible client-side; the pre-hydration `ThemeScript` is the correct layer and matches the `next-themes` approach without the dependency. This intentionally supersedes the earlier "server-read cookie" wording in `frontend.md` (now updated).
-- **`useSyncExternalStore` over mount effects.** `useMounted` and the theme/system-preference reads avoid `setState`-in-effect (flagged by React 19's lint rule) and are hydration-safe by construction.
-- **Semantic-only utilities.** Primitive color scales are not emitted as Tailwind utilities, so a component _cannot_ reach past the semantic layer — the design-system rule is enforced structurally, not by review.
-- **Named device-tier breakpoints added, defaults kept.** `mobile/tablet/laptop/desktop/wide` sit alongside Tailwind's `sm…2xl` rather than replacing them, so both vocabularies work.
+- **Semantic utilities only.** Primitive colours aren't exposed as Tailwind utilities, so a component can't reach past the semantic layer.
+- **Fields, not themes.** See [`design-system.md`](../../.claude/context/design-system.md) §2.
 
 ## Current Status
 
-Complete and verified. Chrome and SEO carry placeholders where real content/routes belong (populated in later phases). No tests yet (the test runner is Epic 15 in the backlog).
+Implemented. `Grid`, `Stack`, `Image` and `Textarea` have no consumer today.
 
 ## Future Improvements
 
-- Add component/hook unit + a11y tests once the test runner lands (backlog E15).
-- Consider a rendered token/component preview page (Storybook or a static gallery).
-- Add a dynamic OG image route (`app/api/og`) — currently metadata points at a static `ogImage` path.
+- Remove the four unused primitives if nothing needs them by the next feature.
 
 ## TODO
 
-- [ ] Provide the static `og/default.png` referenced by `siteConfig.ogImage` (or replace with the dynamic OG route).
-- [ ] Confirm canonical domain + real social handle in `lib/seo/site.ts` (placeholders, per `seo.md`).
-- [ ] Wire these into a `(marketing)` route group layout (Navbar/Footer/PageShell) when page-building begins.
+None.
 
 ## References
 
-- [`.claude/context/frontend.md`](../../.claude/context/frontend.md), [`design-system.md`](../../.claude/context/design-system.md), [`animations.md`](../../.claude/context/animations.md), [`accessibility.md`](../../.claude/context/accessibility.md), [`seo.md`](../../.claude/context/seo.md)
-- [`docs/product/implementation-backlog.md`](../product/implementation-backlog.md) — where this maps to Epics 2–5 & 13
+- [ADR-0002](../adr/0002-one-record-redesign.md)
 
 ## Related Documents
 
-- [`docs/architecture/platform-overview.md`](./platform-overview.md)
+- [`frontend.md`](../../.claude/context/frontend.md)
+- [`platform-overview.md`](./platform-overview.md)
 
 ---
 
-**Last Updated:** 2026-07-05
+**Last Updated:** 2026-12-29 (rewritten for ADR-0002)
 **Owner:** Orgofin Engineering (TODO: assign a DRI)

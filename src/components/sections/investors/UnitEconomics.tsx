@@ -1,9 +1,8 @@
 import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
-import { Reveal } from "@/components/motion/Reveal";
+import { ThreadField } from "@/components/record/ThreadField";
 import { Button } from "@/components/ui/Button";
 
 type UnitEconomicsRow = {
@@ -45,19 +44,16 @@ const YEAR_COLUMNS = ["Year 1", "Year 3", "Year 5"] as const;
  * variant: a real `<table>`, mono numerals, horizontally scrollable inside its
  * own container. Closes with the page CTA from copy.md §6 — the data-room
  * route ships with E11.1.3 (the same forward-link pattern `/vision` used for
- * this page before it existed). Signature motion: the section's single reveal.
+ * this page before it existed).
  */
 export function UnitEconomics() {
   return (
-    <Section spacing="lg" aria-labelledby="unit-economics-title">
-      <Container size="content" className="flex flex-col gap-8">
-        <Reveal className="flex flex-col gap-8">
+    <ThreadField aria-labelledby="unit-economics-title">
+      <Container className="flex flex-col gap-8 py-20 md:py-28">
+        <div className="flex flex-col gap-8">
           <SectionHeading
-            title={
-              <span id="unit-economics-title">
-                Unit economics built to compound.
-              </span>
-            }
+            id="unit-economics-title"
+            title={<>Unit economics built to compound.</>}
             subtitle="The projected trajectory from wedge to platform. Forward-looking targets, not audited results."
           />
 
@@ -70,7 +66,7 @@ export function UnitEconomics() {
                 <tr className="border-border border-b">
                   <th
                     scope="col"
-                    className="text-caption text-fg-muted py-4 pr-6 font-medium uppercase"
+                    className="text-caption text-fg-muted py-4 pr-6 font-medium"
                   >
                     Metric
                   </th>
@@ -78,7 +74,7 @@ export function UnitEconomics() {
                     <th
                       key={year}
                       scope="col"
-                      className="text-caption text-fg-muted py-4 pr-6 text-right font-medium uppercase last:pr-0"
+                      className="text-caption text-fg-muted py-4 pr-6 text-right font-medium last:pr-0"
                     >
                       {year}
                     </th>
@@ -108,13 +104,13 @@ export function UnitEconomics() {
             </table>
           </div>
 
-          <Button variant="link" size="md" asChild>
+          <Button variant="link" size="md" asChild className="self-start">
             <Link href="/investors/data-room">
-              Access the Investor Data Room →
+              Access the Investor Data Room
             </Link>
           </Button>
-        </Reveal>
+        </div>
       </Container>
-    </Section>
+    </ThreadField>
   );
 }

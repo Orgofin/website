@@ -1,25 +1,27 @@
 import { type Metadata, type Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anek_Latin, Geist_Mono } from "next/font/google";
 
 import { GoogleAnalytics, SpeedInsights } from "@/components/analytics";
 import { ConsentBanner } from "@/components/consent";
-import { LazyMotionProvider } from "@/components/motion/LazyMotionProvider";
 import { StructuredData } from "@/components/seo/StructuredData";
-import { ThemeProvider } from "@/components/theme/ThemeProvider";
-import { ThemeScript } from "@/components/theme/ThemeScript";
 import { siteConfig } from "@/lib/seo/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo/structured-data";
 
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Variable in weight and width: `wdth` is what sets headlines narrow, so it has
+// to be requested explicitly. The rupee sign is served separately; see
+// the "Orgofin Rupee" faces in globals.css.
+const anek = Anek_Latin({
+  variable: "--font-anek",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -63,14 +65,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// themeColor values mirror the `--page` background token in each theme (raw hex
-// is required here — this is browser-chrome config, not UI styling).
+// Mirrors the `--page` token (browser-chrome config needs the raw value).
 export const viewport: Viewport = {
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFBFD" },
-    { media: "(prefers-color-scheme: dark)", color: "#080A11" },
-  ],
+  colorScheme: "light",
+  themeColor: "#FFFFFF",
 };
 
 export default function RootLayout({
@@ -81,21 +79,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${anek.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        {/* Applies the persisted theme before first paint — must be first. */}
-        <ThemeScript />
         <a
           href="#main-content"
-          className="bg-surface-raised text-fg sr-only z-[var(--z-skip-link)] rounded-sm px-4 py-2 focus:not-sr-only focus:absolute focus:top-4 focus:left-4"
+          className="bg-fg text-page sr-only z-[var(--z-skip-link)] px-4 py-2 focus:not-sr-only focus:absolute focus:top-4 focus:left-4"
         >
           Skip to content
         </a>
-        <ThemeProvider>
-          <LazyMotionProvider>{children}</LazyMotionProvider>
-        </ThemeProvider>
+        {children}
         <StructuredData data={[organizationSchema(), websiteSchema()]} />
         {/* Last in the DOM so Tab order matches the banner's visual position at
             the bottom of the viewport. It gates `GoogleAnalytics` below it —

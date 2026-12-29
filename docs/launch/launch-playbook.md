@@ -87,7 +87,7 @@ Assumes launch at **T-0**. Adjust to your timezone; keep the window during worki
 | Time    | Action                                                                                                                                                 | Owner       |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
 | T-24h   | Freeze non-essential changes. Final CI green on `main`. Re-verify domain/TLS/headers.                                                                  | Eng         |
-| T-2h    | Deploy the launch build to Production. Smoke test: home, all nav pages, waitlist submit, data-room gate, 404, dark mode.                               | Eng         |
+| T-2h    | Deploy the launch build to Production. Smoke test: home, all nav pages, waitlist submit, data-room gate, 404.                                          | Eng         |
 | T-1h    | Run the security post-deploy smoke (header check + RLS probe). Confirm monitoring/alerts live.                                                         | Eng         |
 | T-30m   | Verify GA4 realtime shows your own test traffic — **accept the consent banner first**, or it correctly shows nothing. Confirm uptime monitor is green. | Eng         |
 | **T-0** | **Flip public / announce.** Submit sitemap in Search Console. Post launch announcements.                                                               | Founder+Eng |

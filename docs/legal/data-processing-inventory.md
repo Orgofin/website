@@ -56,7 +56,7 @@ Keys live in an **in-process `Map`** ([`rate-limit.ts:69-96`](../../src/lib/secu
 
 Booted via `@next/third-parties`, active **only where `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set**, which is Vercel Production scope alone — never on preview, local, or CI ([`track.ts:31-40`](../../src/lib/analytics/track.ts)).
 
-The event vocabulary is a **closed TypeScript union** ([`track.ts:14-25`](../../src/lib/analytics/track.ts)): `waitlist_submit`, `demo_request`, `partner_apply`, `theme_change`, `cta_click`, `data_room_request`, `data_room_download`. No parameter in any variant accepts an email, name, or free text — the type system structurally prevents PII reaching GA4. This is a genuine design strength and worth stating in the policy.
+The event vocabulary is a **closed TypeScript union** ([`track.ts:14-25`](../../src/lib/analytics/track.ts)): `waitlist_submit`, `demo_request`, `partner_apply`, `cta_click`, `data_room_request`, `data_room_download`. No parameter in any variant accepts an email, name, or free text — the type system structurally prevents PII reaching GA4. This is a genuine design strength and worth stating in the policy.
 
 Google Analytics itself sets its standard `_ga*` cookies and processes IP and device/browser data under Google's own terms — that is Google's processing, not ours, and the policy must disclose it.
 
@@ -72,7 +72,7 @@ Consequence for whoever reads the data: CWV are sampled only from visitors who a
 
 ### 1.6 Browser storage — one functional key
 
-`localStorage` holds the theme preference only ([`ThemeProvider.tsx:38,99`](../../src/components/theme/ThemeProvider.tsx)). No personal data, no tracking identifier. **The site sets no first-party cookies of its own.**
+`localStorage` holds the analytics consent choice only ([`lib/consent/store.ts`](../../src/lib/consent/store.ts)). The theme preference it also used to hold was removed on 2026-12-29 (ADR-0002). No personal data, no tracking identifier. **The site sets no first-party cookies of its own.**
 
 ## 2. What is deliberately NOT collected
 
@@ -116,7 +116,7 @@ How it works, and what it guarantees:
 - [`trackEvent`](../../src/lib/analytics/track.ts) independently no-ops unless consent is `granted`, so the guarantee doesn't rest on a component's mount condition.
 - Declining is exactly as easy as accepting (same size, same weight, adjacent), and nothing on the site is gated behind either answer.
 
-The optics problem is also resolved: [`/security`](../../src/components/sections/security/ComplianceDepth.tsx) and [`/products`](../../src/components/sections/products/SuiteGrid.tsx) market **"DPDP consent management"** as a product capability, and the marketing site now has a consent mechanism of its own.
+The site describes DPDP consent as a planned product capability, and the marketing site now has a consent mechanism of its own.
 
 **Still open for counsel:** whether an explicit consent-withdrawal control is needed on `/privacy` itself. Today withdrawal means clearing site data or writing to the contact address — honest, but less direct than a button.
 

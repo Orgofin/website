@@ -11,10 +11,12 @@ describe("CTABand", () => {
     render(<CTABand />);
 
     expect(
-      screen.getByRole("heading", { name: "Be early to the Company Brain." }),
+      screen.getByRole("heading", {
+        name: "Be one of the first companies we build with.",
+      }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Join the Waitlist" }),
+      screen.getByRole("button", { name: "Get early access" }),
     ).toBeInTheDocument();
     expect(screen.getByLabelText("Work email")).toBeInTheDocument();
   });
