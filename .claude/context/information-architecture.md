@@ -52,7 +52,7 @@ Four links and one button, no dropdowns. The mobile menu adds Vision and Contact
 | **Vision**        | The order of work → the whole drawer → early access                                                                                                                                                                                 |
 | **About**         | Four tools → why → why India first → hiring → early access                                                                                                                                                                          |
 | **Contact**       | Six routed `mailto:` channels, no form (see Design Decisions)                                                                                                                                                                       |
-| **Investors**     | Why now → market → competitors → moats → roadmap → unit economics → data room                                                                                                                                                       |
+| **Investors**     | Why now → market → competitors → moats → roadmap → investor access. No company projections                                                                                                                                          |
 
 HR leads and CRM follows on every page that lists products (founder decision, 2026-12-29). The wider set of products is always the ending, never the opening.
 
@@ -120,7 +120,7 @@ Everything marked Live in §1 is built. No visible link is a placeholder.
 
 - [ ] **Founders:** names, roles and photos, for `/team` and `/about`.
 - [ ] **Founders:** which HR modules work today ([`hrms.md`](../knowledge/hrms.md) open question). Until then every stage is "in development".
-- [ ] **Founders:** should investor projections move behind the data room? They are public on `/investors` today.
+- [x] ~~Should investor projections move behind the data room?~~ **Yes, 2026-12-30.** They are listed there and sent by a founder, because the room itself opens for any email address.
 - [ ] Confirm the gating mechanism for `/investors/data-room` (`docs/product/prd.md` §22.6).
 
 ## References

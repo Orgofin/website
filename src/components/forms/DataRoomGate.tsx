@@ -26,7 +26,8 @@ export type DataRoomGateProps = {
  * email-gated, instant unlock). Renders the access-request form; on success it
  * swaps in place to the document list, whose download links are time-limited
  * signed URLs minted by the API. Documents whose founder-supplied files are
- * still pending render as "In preparation" instead of a link. Copy per
+ * still pending render as "In preparation" instead of a link, and `onRequest`
+ * documents say a founder will send them. Copy per
  * `docs/product/copy.md` §7. Access is per-visit by design — a refresh
  * re-gates, and each new request re-mints fresh URLs.
  */
@@ -121,7 +122,9 @@ export function DataRoomGate({ className }: DataRoomGateProps) {
                 </Button>
               ) : (
                 <span className="text-body-sm text-fg-muted shrink-0">
-                  In preparation
+                  {doc.onRequest
+                    ? "A founder will send this to you"
+                    : "In preparation"}
                 </span>
               )}
             </li>
