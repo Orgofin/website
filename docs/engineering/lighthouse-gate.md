@@ -13,7 +13,7 @@ Owns the reasoning behind the gate's thresholds. Does not own the measured produ
 
 ## The gate
 
-Configured in [`lighthouserc.json`](../../lighthouserc.json), run as the last step of `ci.yml`, against a production build on `/` and `/platform` (three runs each, median).
+Configured in [`lighthouserc.json`](../../lighthouserc.json), run as the last step of `ci.yml`, against a production build on `/` and `/hr-payroll` (three runs each, median).
 
 | Assertion                      | Level     | Threshold | Why this level                                                                                      |
 | ------------------------------ | --------- | --------- | --------------------------------------------------------------------------------------------------- |
@@ -64,7 +64,7 @@ The full Lighthouse output is uploaded as the **`lighthouse-reports`** artifact 
 ## Design Decisions
 
 - **Gate on what the environment can actually measure.** Splitting the assertions into "deterministic → error" and "hardware-dependent → warn" is what keeps the gate honest. A threshold that must be lowered whenever it fires was never a threshold.
-- **Two URLs, not all twelve.** `/` is the heaviest route (the Company Brain graph) and `/platform` is a representative content page. Twelve routes × three runs would add roughly fifteen minutes to every PR to re-measure pages that are strictly simpler than these two. Widen this if a route develops a materially different weight profile.
+- **Two URLs, not all twelve.** `/` is the heaviest route and `/hr-payroll` is a representative content page. Twelve routes × three runs would add roughly fifteen minutes to every PR to re-measure pages that are strictly simpler than these two. Widen this if a route develops a materially different weight profile.
 - **Three runs, median.** One run is noise; three is enough to stabilise the deterministic assertions without dominating job time.
 
 ## Current Status

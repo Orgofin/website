@@ -8,10 +8,7 @@ import { Text } from "@/components/ui/Text";
 import { useConsent } from "@/hooks/useConsent";
 
 /**
- * Analytics-consent banner. Copy is `docs/product/copy.md` §18 verbatim
- * ("We use cookies to understand how people experience Orgofin — nothing
- * more." · Accept · Only Essential · Read our Privacy Policy) — drafted there
- * long before this shipped.
+ * Analytics-consent banner. Copy: `docs/product/copy.md` §18.
  *
  * Renders only when the visitor has not decided, and only after mount: the
  * server cannot know a decision stored in `localStorage`, so rendering it
@@ -43,17 +40,10 @@ export function ConsentBanner() {
       className="motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:fade-in-0 fixed inset-x-0 bottom-0 z-[var(--z-banner)] motion-safe:duration-[var(--motion-base)]"
     >
       <Container className="pb-4">
-        {/* `glass-overlay`, not `glass-surface`: page content scrolls behind
-            this, and it carries the two consent buttons — a decorative tint
-            would let paragraphs read through a legally significant control. */}
-        <div className="glass-overlay border-border shadow-elevation-2 flex flex-col gap-4 rounded-md border p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <div className="sheet flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-5">
           <Text size="body-sm" tone="muted" className="text-pretty">
-            We use cookies to understand how people experience Orgofin — nothing
-            more.{" "}
-            <Link
-              href="/privacy"
-              className="text-accent hover:text-accent-hover underline underline-offset-4"
-            >
+            May we use analytics cookies to see which pages people read?{" "}
+            <Link href="/privacy" className="link">
               Read our Privacy Policy
             </Link>
           </Text>
@@ -61,7 +51,7 @@ export function ConsentBanner() {
             <Button size="sm" variant="secondary" onClick={reject}>
               Only Essential
             </Button>
-            <Button size="sm" variant="primary" onClick={accept}>
+            <Button size="sm" variant="secondary" onClick={accept}>
               Accept
             </Button>
           </div>

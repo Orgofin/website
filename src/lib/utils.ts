@@ -30,6 +30,7 @@ const twMerge = extendTailwindMerge({
             "caption",
             "micro",
             "mono-md",
+            "mono-sm",
           ],
         },
       ],

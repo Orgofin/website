@@ -2,21 +2,11 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { Footer } from "@/components/layout/Footer";
-import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { LEGAL_ENTITY_NAME } from "@/lib/legal/constants";
-
-/** The footer embeds `ThemeToggle`, which requires the theme context. */
-function renderFooter() {
-  return render(
-    <ThemeProvider>
-      <Footer />
-    </ThemeProvider>,
-  );
-}
 
 describe("Footer", () => {
   it("names the legal entity from the shared constant, not a literal", () => {
-    renderFooter();
+    render(<Footer />);
 
     // Asserting against the constant rather than "Orgofin" is the point: when
     // the registered entity name lands in `lib/legal/constants.ts`, the footer
@@ -32,7 +22,7 @@ describe("Footer", () => {
     // on 2026-07-24 as `Orgofin(“we”…)` on both legal pages, so the © line is
     // built as one template literal (see the comment in `Footer.tsx`). This
     // fails if anyone reflows it back into interpolated JSX text.
-    renderFooter();
+    render(<Footer />);
 
     const year = new Date().getFullYear();
     expect(
@@ -43,7 +33,7 @@ describe("Footer", () => {
   });
 
   it("does not link a route that does not exist yet", () => {
-    renderFooter();
+    render(<Footer />);
 
     for (const link of screen.getAllByRole("link")) {
       expect(link.getAttribute("href")).not.toBe("#");

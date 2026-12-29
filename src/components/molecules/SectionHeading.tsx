@@ -6,58 +6,39 @@ import {
 import { Text } from "@/components/ui/Text";
 import { cn } from "@/lib/utils";
 
-export type SectionHeadingAlign = "start" | "center";
-
 export type SectionHeadingProps = {
-  /** Optional uppercase kicker above the headline (e.g. a chapter label). */
-  eyebrow?: React.ReactNode;
-  /** The headline. Copy comes from the caller — never imported here. */
+  /** The headline. Copy comes from the caller, never imported here. */
   title: React.ReactNode;
-  /** Optional sub-headline beneath the title. */
+  /** Goes on the heading element, for `aria-labelledby`. */
+  id?: string;
+  /** One or two plain sentences beneath the title. */
   subtitle?: React.ReactNode;
-  /** Semantic heading level — reflects document order, not visual size. */
+  /** Semantic heading level: document order, not visual size. */
   level?: HeadingLevel;
-  /** Visual size token for the title; defaults to a sensible size for `level`. */
   size?: HeadingSize;
-  /** Horizontal alignment of the block. */
-  align?: SectionHeadingAlign;
   className?: string;
-  /** Extra classes for the title element (e.g. a `gradient` accent per page). */
-  titleClassName?: string;
-};
-
-const alignClass: Record<SectionHeadingAlign, string> = {
-  start: "items-start text-left",
-  center: "items-center text-center",
 };
 
 /**
- * The headline + sub-headline pattern used at the top of every section
- * (`frontend.md` §3). Content-agnostic: it accepts copy as props and never
- * imports the copy deck. Heading level is decoupled from visual size, so a
- * visually large section title can still sit at the correct place in the
- * document outline.
+ * Headline plus a short explanation, always left-aligned. There is deliberately
+ * no eyebrow and no centred variant: both were how every section of the old
+ * site came to look the same (ADR 0002).
  */
 export function SectionHeading({
-  eyebrow,
   title,
+  id,
   subtitle,
   level = 2,
   size,
-  align = "start",
   className,
-  titleClassName,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("flex flex-col gap-3", alignClass[align], className)}>
-      {eyebrow ? (
-        <p className="text-micro text-accent uppercase">{eyebrow}</p>
-      ) : null}
-      <Heading level={level} size={size} balance className={titleClassName}>
+    <div className={cn("flex flex-col items-start gap-5", className)}>
+      <Heading id={id} level={level} size={size} balance>
         {title}
       </Heading>
       {subtitle ? (
-        <Text size="body-lg" tone="muted" balance className="max-w-prose">
+        <Text size="body-lg" tone="muted" balance className="max-w-[38rem]">
           {subtitle}
         </Text>
       ) : null}

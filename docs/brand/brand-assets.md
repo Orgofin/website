@@ -30,6 +30,8 @@ Five designs (LOGO-1 … LOGO-5), each exported at 16/24/32/64/128/256/518 in SV
 
 ### Which files are in use
 
+> **2026-12-29:** the site has one, light theme (ADR-0002), so only `orgofin-mark-light.svg` is used, on white. The dark file stays as delivered. The theme pairing below is kept as the record of why two files exist.
+
 Because there is no inverted variant, **no single file serves both themes**. The pair that works, both used as delivered:
 
 | Theme     | File             | Why                                                                                                                       |
@@ -49,7 +51,7 @@ Two earlier workarounds are gone with it — `rounded-full` to clip the plate in
 
 ### Colour
 
-The mark keeps its **delivered colour** — the designers' blue, untouched. This differs from the site's Cobalt Prime accent (`#1E63F0`). That is a deliberate, accepted mismatch: the brand mark is allowed its own colour, and recolouring the artwork is exactly the kind of edit that is off-limits. If the two should converge, that is a founder/designer decision, and the site accent is the cheaper side to move.
+The mark keeps its **delivered colour** — the designers' blue, untouched. Since 2026-12-29 the site's thread blue (`#037AB8`) sits close to it on purpose (ADR-0002): the brand mark is allowed its own colour, and recolouring the artwork is exactly the kind of edit that is off-limits. If the two should converge, that is a founder/designer decision, and the site accent is the cheaper side to move.
 
 ---
 

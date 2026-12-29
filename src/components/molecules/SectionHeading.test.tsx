@@ -19,25 +19,22 @@ describe("SectionHeading", () => {
     expect(heading).toHaveClass("text-display-lg");
   });
 
-  it("renders the optional eyebrow and subtitle when provided", () => {
+  it("renders the optional subtitle when provided", () => {
     render(
       <SectionHeading
-        eyebrow="Chapter 4"
         title="Meet the Company Brain"
         subtitle="One living map of your company."
       />,
     );
 
-    expect(screen.getByText("Chapter 4")).toBeInTheDocument();
     expect(
       screen.getByText("One living map of your company."),
     ).toBeInTheDocument();
   });
 
-  it("omits the eyebrow and subtitle when not provided", () => {
+  it("omits the subtitle when not provided", () => {
     render(<SectionHeading title="Just a title" />);
 
-    expect(screen.queryByText("Chapter 4")).not.toBeInTheDocument();
     // Only the heading should be present — no stray subtitle paragraph.
     expect(screen.getByRole("heading", { name: "Just a title" })).toBeVisible();
   });

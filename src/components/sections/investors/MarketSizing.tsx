@@ -1,8 +1,7 @@
 import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { StatCallout } from "@/components/molecules/StatCallout";
-import { Reveal } from "@/components/motion/Reveal";
+import { ThreadField } from "@/components/record/ThreadField";
 import { Text } from "@/components/ui/Text";
 
 /**
@@ -12,17 +11,16 @@ import { Text } from "@/components/ui/Text";
  * directionally safe (§3.3) — founder-approved 2026-07-14. The per-category
  * TAM breakdown stays unpublished until the two conflicting source tables are
  * reconciled (PRD §19.1); do not add it here without that resolution.
- * Signature motion: one reveal of the whole section.
+ *
  */
 export function MarketSizing() {
   return (
-    <Section spacing="lg" aria-labelledby="market-title">
-      <Container size="content" className="flex flex-col gap-10">
-        <Reveal className="flex flex-col gap-10">
+    <ThreadField aria-labelledby="market-title">
+      <Container className="flex flex-col gap-10 py-20 md:py-28">
+        <div className="flex flex-col gap-10">
           <SectionHeading
-            title={
-              <span id="market-title">$500B+ today. Nearly $1T by 2030.</span>
-            }
+            id="market-title"
+            title={<>$500B+ today. Nearly $1T by 2030.</>}
           />
 
           <div className="grid gap-10 sm:grid-cols-3">
@@ -45,8 +43,8 @@ export function MarketSizing() {
             three years. We&rsquo;re targeting $2–5M ARR in Year 1, $20–40M by
             Year 3, $100–200M by Year 5.
           </Text>
-        </Reveal>
+        </div>
       </Container>
-    </Section>
+    </ThreadField>
   );
 }

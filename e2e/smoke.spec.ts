@@ -57,40 +57,46 @@ test.describe("smoke", () => {
   });
 });
 
-test.describe("theme", () => {
-  test("an explicit theme choice survives a reload", async ({ page }) => {
-    // Persistence is the whole point of the ThemeProvider + pre-hydration
-    // ThemeScript pair; if it regresses, the site flashes the wrong theme on
-    // every navigation and the bug reads as "flickering", not "not persisted".
-    await page.goto("/");
+test.describe("retired pages", () => {
+  // Merged in the 2026-12 redesign (ADR 0002). Old links must keep working.
+  for (const [from, to] of [
+    ["/platform", "/company-brain"],
+    ["/products", "/hr-payroll"],
+    ["/careers", "/about#careers"],
+  ] as const) {
+    test(`${from} permanently redirects to ${to}`, async ({
+      page,
+      request,
+    }) => {
+      const response = await request.get(from, { maxRedirects: 0 });
+      expect(response.status()).toBe(308);
+      await page.goto(from);
+      expect(page.url().endsWith(to)).toBe(true);
+    });
+  }
+});
 
-    // The control cycles light -> dark -> system; it is not a binary toggle, so
-    // a single click from `system` lands on `light` and changes nothing
-    // observable. Drive the cycle until dark is actually active instead of
-    // assuming which click does it — that keeps the test independent of the
-    // starting state and of the cycle's order.
-    const isDark = () =>
-      page.evaluate(() => document.documentElement.classList.contains("dark"));
-    // Scoped to the header: the footer renders a second, identical toggle, so
-    // an unscoped locator matches two elements and fails strict mode.
-    const toggle = page
-      .getByRole("banner")
-      .getByRole("button", { name: /^Theme:/ });
-
-    for (let i = 0; i < 3 && !(await isDark()); i++) {
-      await toggle.click();
-      await page.waitForTimeout(250);
+test("every internal link and anchor resolves", async ({ page, request }) => {
+  const seen = new Map<string, string>();
+  for (const route of ROUTES) {
+    await page.goto(route, { waitUntil: "domcontentloaded" });
+    const hrefs = await page
+      .locator("a[href]")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
+    for (const href of hrefs) {
+      if (href.startsWith("/") || href.startsWith("#")) {
+        seen.set(href.startsWith("#") ? route + href : href, route);
+      }
     }
-    expect(
-      await isDark(),
-      "cycling the theme control never reached the dark theme",
-    ).toBe(true);
-
-    await page.reload();
-    expect(
-      await isDark(),
-      "the explicit dark choice was lost across a reload — the persisted value " +
-        "is not being applied by ThemeScript before first paint",
-    ).toBe(true);
-  });
+  }
+  for (const [href, foundOn] of seen) {
+    const [path, anchor] = href.split("#");
+    const response = await request.get(path || "/");
+    expect(response.status(), `${href} (linked from ${foundOn})`).toBe(200);
+    if (anchor) {
+      expect(await response.text(), `${href} (from ${foundOn})`).toContain(
+        `id="${anchor}"`,
+      );
+    }
+  }
 });

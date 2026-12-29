@@ -16,7 +16,7 @@ export function Textarea({ invalid, className, ...rest }: TextareaProps) {
     <textarea
       aria-invalid={invalid || undefined}
       className={cn(
-        "text-body-md text-fg bg-surface-raised border-border min-h-24 w-full resize-y rounded-sm border px-3 py-2",
+        "text-body-md text-fg bg-surface-raised border-fg min-h-24 w-full resize-y border px-3 py-2",
         "placeholder:text-fg-subtle",
         "aria-invalid:border-danger",
         "disabled:cursor-not-allowed disabled:opacity-50",

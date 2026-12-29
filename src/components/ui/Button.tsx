@@ -6,22 +6,19 @@ import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   // Base: layout, focus, disabled, and the transition are shared by every variant.
-  "relative inline-flex select-none items-center justify-center rounded-sm font-medium whitespace-nowrap transition-colors duration-[var(--motion-fast)] ease-standard disabled:pointer-events-none disabled:opacity-50",
+  "relative inline-flex select-none items-center justify-center font-medium whitespace-nowrap transition-colors duration-[var(--motion-fast)] ease-standard disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        primary:
-          "bg-brand-cta text-on-accent shadow-elevation-1 hover:brightness-105",
-        secondary:
-          "bg-surface-raised text-fg border border-border hover:bg-surface",
-        outline: "text-fg border border-border-strong hover:bg-surface",
+        primary: "bg-fg text-page hover:bg-accent",
+        secondary: "border border-fg bg-page text-fg hover:bg-surface",
         ghost: "text-fg hover:bg-surface",
-        link: "text-accent underline-offset-4 hover:underline hover:text-accent-hover",
+        link: "link",
       },
       size: {
-        sm: "h-9 gap-1.5 px-3 text-body-sm",
-        md: "h-11 gap-2 px-5 text-body-md",
-        lg: "h-12 gap-2 px-7 text-body-lg",
+        sm: "h-11 gap-1.5 px-4 text-body-sm",
+        md: "h-12 gap-2 px-6 text-body-md",
+        lg: "h-14 gap-2 px-7 text-body-lg",
       },
       iconOnly: {
         true: "aspect-square px-0",
@@ -29,9 +26,9 @@ const buttonVariants = cva(
       },
     },
     compoundVariants: [
-      { size: "sm", iconOnly: true, class: "w-9" },
-      { size: "md", iconOnly: true, class: "w-11" },
-      { size: "lg", iconOnly: true, class: "w-12" },
+      { size: "sm", iconOnly: true, class: "w-11" },
+      { size: "md", iconOnly: true, class: "w-12" },
+      { size: "lg", iconOnly: true, class: "w-14" },
       // The link variant is inline text, not a sized control.
       { variant: "link", class: "h-auto gap-1 px-0" },
     ],
