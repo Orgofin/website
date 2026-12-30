@@ -6,7 +6,7 @@ const handover = (page: Page) =>
     const ring = [
       ...document.querySelectorAll("header [data-thread-source]"),
     ].find((el) => el.getBoundingClientRect().width > 0)!;
-    const drop = ring.nextElementSibling!.getBoundingClientRect();
+    const drop = ring.getBoundingClientRect();
     const line = document.querySelector<SVGPathElement>(
       "main section path.thread-line",
     )!;
@@ -56,19 +56,31 @@ test("switching theme keeps the two halves together", async ({ page }) => {
   await expect.poll(async () => (await handover(page)).x).toBeLessThan(0.75);
 });
 
-test("scrolling takes the line back into the logo", async ({ page }) => {
+test("scrolling takes the lower line back and leaves the logo", async ({
+  page,
+}) => {
   await page.goto("/");
-  const away = page.locator("header svg[data-away]");
-  await expect(
-    page.locator("header [data-thread-source]").first(),
-  ).toBeAttached();
-  await expect(away).toHaveCount(0);
+  const line = page.locator("header [data-thread-source]");
+  await expect(line).toHaveCSS("clip-path", "inset(0px)");
   await page.evaluate(() => scrollTo(0, 400));
-  await expect(away.first()).toBeAttached();
-  await expect(page.locator("header [data-thread-source]").first()).toHaveCSS(
-    "opacity",
-    "0",
-  );
+  await expect(line).toHaveCSS("clip-path", "inset(0px 0px 100%)");
   await page.evaluate(() => scrollTo(0, 0));
-  await expect(away).toHaveCount(0);
+  await expect(line).toHaveCSS("clip-path", "inset(0px)");
+});
+
+test("the line meets the i, and the name stays one word", async ({ page }) => {
+  await page.goto("/");
+  const off = await page.evaluate(() => {
+    const line = document.querySelector("header [data-thread-source]")!;
+    const text = [...line.parentElement!.childNodes].find(
+      (n) => n.nodeType === Node.TEXT_NODE && n.textContent === "Orgofin",
+    )!;
+    const i = document.createRange();
+    i.setStart(text, 5);
+    i.setEnd(text, 6);
+    const a = i.getBoundingClientRect();
+    const b = line.getBoundingClientRect();
+    return Math.abs(a.left + a.width / 2 - (b.left + b.width / 2));
+  });
+  expect(off).toBeLessThan(0.5);
 });

@@ -1,4 +1,4 @@
-import { LogoThread } from "@/components/layout/LogoThread";
+import { LogoWord } from "@/components/layout/LogoWord";
 import { cn } from "@/lib/utils";
 
 export type LogoProps = {
@@ -54,8 +54,7 @@ export function Logo({
           className={cn("shrink-0", visibility)}
         />
       ))}
-      {threadDrop !== undefined && <LogoThread size={size} drop={threadDrop} />}
-      {withWordmark && <span className="text-heading-md text-fg">Orgofin</span>}
+      {withWordmark && <LogoWord threadDrop={threadDrop} />}
     </span>
   );
 }
