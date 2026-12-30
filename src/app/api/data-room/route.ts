@@ -34,6 +34,7 @@ function pendingDocumentsResponse() {
     title: doc.title,
     description: doc.description,
     url: null,
+    onRequest: doc.onRequest ?? false,
   }));
 }
 

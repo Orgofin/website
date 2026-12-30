@@ -16,6 +16,8 @@ Owns the go-live procedure and the access model rationale for data-room file del
 - The service-role key is **server-only** (`SUPABASE_SERVICE_ROLE_KEY`, no `NEXT_PUBLIC_` prefix, used nowhere but `createSupabaseAdminClient` for storage signing).
 - Without the key (local, CI, previews without it), the room still works: leads are stored and documents render as "In preparation" — degraded, never broken.
 
+- **On-request documents** (`onRequest: true`, currently the financial projections) are listed but never served. A founder sends them after replying to the request. Don't upload them to the bucket while the room opens without verifying the email address (audit M-01); [`data-room-magic-link-proposal.md`](../security/data-room-magic-link-proposal.md) is the upgrade that would allow it.
+
 ## Go-live steps
 
 Do this per Supabase project (prod, and non-prod if you want preview/uat testing with real files):

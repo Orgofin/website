@@ -26,7 +26,7 @@ const valueSizeClass: Record<StatCalloutSize, string> = {
 };
 
 /**
- * A single-number callout — TAM/ARR figures, the $52K–$220K cost stat, and the
+ * A single-number callout — market figures, the $52K–$220K cost stat, and the
  * like. The figure is set like a headline, narrow and tabular. Content-agnostic:
  * value and label are props.
  */

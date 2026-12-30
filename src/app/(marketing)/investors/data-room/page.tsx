@@ -9,7 +9,7 @@ import { createMetadata } from "@/lib/seo/metadata";
 export const metadata = createMetadata({
   title: "Investor Data Room",
   description:
-    "The deck and one-pager behind the numbers on this site — shared with investors, not published.",
+    "Our deck and one-pager are here. Financial projections come from a founder, in person.",
   path: "/investors/data-room",
   noindex: true,
 });
@@ -33,7 +33,7 @@ export default function DataRoomPage() {
               size="display-xl"
               id="data-room-title"
               title={<>Everything you need to evaluate Orgofin.</>}
-              subtitle="The deck and one-pager behind the numbers on this site — shared with investors, not published."
+              subtitle="Our deck and one-pager are here. Financial projections come from a founder, in person."
             />
             <DataRoomGate className="max-w-xl" />
           </div>

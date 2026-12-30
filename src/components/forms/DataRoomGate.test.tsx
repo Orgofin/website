@@ -28,12 +28,21 @@ const PENDING_DOCUMENTS = [
     title: "Pitch Deck",
     description: "The full investor narrative.",
     url: null,
+    onRequest: false,
   },
   {
     slug: "one-pager",
     title: "One-Pager",
     description: "The executive summary on a single page.",
     url: null,
+    onRequest: false,
+  },
+  {
+    slug: "projections",
+    title: "Financial Projections",
+    description: "Revenue targets and unit economics.",
+    url: null,
+    onRequest: true,
   },
 ];
 
@@ -70,6 +79,7 @@ describe("DataRoomGate", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Pitch Deck")).toBeInTheDocument();
     expect(screen.getAllByText("In preparation")).toHaveLength(2);
+    expect(screen.getByText("A founder will send this to you")).toBeVisible();
     expect(
       screen.getByText(/documents are being finalized/i),
     ).toBeInTheDocument();

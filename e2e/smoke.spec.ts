@@ -100,3 +100,19 @@ test("every internal link and anchor resolves", async ({ page, request }) => {
     }
   }
 });
+
+test("the investors page publishes no company projections", async ({
+  request,
+}) => {
+  // Founder decision, 2026-12-30: shared privately, never on a public page.
+  const html = await (await request.get("/investors")).text();
+  for (const figure of [
+    /\bARR\b/,
+    /LTV/,
+    /\bCAC\b/,
+    /\bNRR\b/,
+    /gross margin/i,
+  ]) {
+    expect(html).not.toMatch(figure);
+  }
+});

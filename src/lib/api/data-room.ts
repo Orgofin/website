@@ -36,6 +36,11 @@ export type DataRoomDocument = {
    * change needed to go live (runbook: docs/deployment/data-room-storage.md).
    */
   storagePath: string | null;
+  /**
+   * Too sensitive for a room that opens for any email address: a founder
+   * sends it personally instead. Never give one of these a `storagePath`.
+   */
+  onRequest?: true;
 };
 
 /**
@@ -65,6 +70,14 @@ export const DATA_ROOM_DOCUMENTS: readonly DataRoomDocument[] = [
     // TODO(E11.1.3 content): founder-supplied PDF pending — see above.
     storagePath: null,
   },
+  {
+    slug: "projections",
+    title: "Financial Projections",
+    description:
+      "Revenue targets and unit economics, with the assumptions behind them.",
+    storagePath: null,
+    onRequest: true,
+  },
 ];
 
 export type DataRoomDocumentAccess = {
@@ -73,6 +86,8 @@ export type DataRoomDocumentAccess = {
   description: string;
   /** Time-limited signed download URL — `null` while the file is pending. */
   url: string | null;
+  /** Sent personally by a founder rather than downloaded here. */
+  onRequest: boolean;
 };
 
 export type DataRoomAccessResult =
@@ -162,5 +177,6 @@ async function signDocuments(): Promise<DataRoomDocumentAccess[]> {
     title: doc.title,
     description: doc.description,
     url: urls.get(doc.slug) ?? null,
+    onRequest: doc.onRequest ?? false,
   }));
 }

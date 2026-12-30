@@ -11,7 +11,7 @@ import { Text } from "@/components/ui/Text";
  * directionally safe (§3.3) — founder-approved 2026-07-14. The per-category
  * TAM breakdown stays unpublished until the two conflicting source tables are
  * reconciled (PRD §19.1); do not add it here without that resolution.
- *
+ * Market size only: company revenue targets are not published.
  */
 export function MarketSizing() {
   return (
@@ -40,8 +40,7 @@ export function MarketSizing() {
           <Text size="body-lg" tone="muted" className="max-w-prose">
             Our serviceable market across India, UK, and US SMB/mid-market —
             HRMS, Finance, and Collaboration — is roughly $1.73B over the next
-            three years. We&rsquo;re targeting $2–5M ARR in Year 1, $20–40M by
-            Year 3, $100–200M by Year 5.
+            three years.
           </Text>
         </div>
       </Container>

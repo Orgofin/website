@@ -77,7 +77,7 @@ Everything in the first list must be checkable in this repository. Everything in
 
 **Section — Market**
 **Headline:** $500B+ today. Nearly $1T by 2030.
-**Body:** Our serviceable market across India, UK, and US SMB/mid-market — HRMS, Finance, and Collaboration — is roughly $1.73B over the next three years. We're targeting $2–5M ARR in Year 1, $20–40M by Year 3, $100–200M by Year 5.
+**Body:** Our serviceable market across India, UK, and US SMB/mid-market — HRMS, Finance, and Collaboration — is roughly $1.73B over the next three years.
 
 > ✅ **Resolved 2026-07-14 (founder decision):** the headline figures above ($500B+ → ~$1T, SAM ~$1.73B, ARR targets) are approved for publication — [`prd.md`](./prd.md) §3.3 marks them consistent across both source tables. The **per-category TAM breakdown remains unpublished** until the two conflicting tables ([`prd.md`](./prd.md) §19.1) are reconciled — do not add a category table to `/investors` before then.
 
@@ -96,16 +96,16 @@ Everything in the first list must be checkable in this repository. Everything in
 5. Agents that learn from every task they execute.
 6. India's 350,000 Chartered Accountants as a potential distribution channel.
 
-**Section — Roadmap & Targets**
+**Section — Roadmap**
 **Headline:** The path from HRMS wedge to Enterprise OS.
-**Body (horizons):** H1 HRMS Wedge (0–12mo, $2–5M ARR) → H2 Full-Stack SMB OS (12–36mo, $20–40M ARR) → H3 AGaaS Platform (36–60mo, $100–200M ARR) → H4 Company Brain as Platform (5–8yr, $500M+ ARR) → H5 Enterprise OS (8–12yr, $1B+ ARR)
+**Body (horizons):** H1 HRMS Wedge (0–12mo) → H2 Full-Stack SMB OS (12–36mo) → H3 AGaaS Platform (36–60mo) → H4 Company Brain as Platform (5–8yr) → H5 Enterprise OS (8–12yr)
 
-**Section — Unit Economics** _(added 2026-07-14; headline + sub-headline synthesized — no unit-economics copy existed in the source PDF; table figures verbatim from [`prd.md`](./prd.md) §3.4, founder-approved for publication)_
-**Headline:** Unit economics built to compound.
-**Sub-headline:** The projected trajectory from wedge to platform. Forward-looking targets, not audited results.
-**Body:** the PRD §3.4 trajectory table (ACV, Gross margin, NRR, CAC, LTV, LTV:CAC × Year 1/3/5). **Payback period withheld 2026-12-29:** the published 18/12/8 months contradict the table's own CAC, ACV and margin, which imply about 5/3/2 months. Founders to reconcile.
+**Section — Investor access** _(2026-12-30, replaces Unit Economics)_
+**Headline:** Our numbers come with a conversation.
+**Body:** Revenue targets and unit economics are projections for a product still being built, so we don’t publish them. Ask for access and a founder will take you through them.
+**CTA:** Request investor access
 
-**CTA:** Access the Investor Data Room →
+> **Founder decision, 2026-12-30: company projections are not published.** This supersedes the 2026-07-14 approval for ARR targets and unit economics. Market-size figures stay. The projections remain in [`prd.md`](./prd.md) §3. **Before they are sent to anyone, reconcile the payback period:** the stated 18/12/8 months contradict the CAC, contract value and margin, which imply about 5/3/2.
 
 ---
 
@@ -116,11 +116,12 @@ Everything in the first list must be checkable in this repository. Everything in
 > **Revised 2026-07-15 with the resolved E11.1.4 gating decision** (email-gated, instant unlock — see PRD §22.6 and the backlog). Two changes from the original draft: the sub-headline no longer promises a **financial model** (content discipline: diligence-grade material is shared 1:1 from a founder-controlled room, never from the website), and the success message reflects that documents unlock immediately rather than after founder approval. The founder-follow-up commitment is retained.
 
 **Headline:** Everything you need to evaluate Orgofin.
-**Sub-headline:** The deck and one-pager behind the numbers on this site — shared with investors, not published.
+**Sub-headline:** Our deck and one-pager are here. Financial projections come from a founder, in person.
 **Form helper text:** Enter your email and firm name — we'll follow up personally, not with an autoresponder.
 **Form fields:** Full name · Work email · Firm / Fund · Check size _(optional)_
 **Button:** Request Access
 **Success message:** Request received — the room is open below. A founder will follow up within 48 hours.
+**On-request documents** (projections): A founder will send this to you.
 **Pending-documents note** _(shown while founder-supplied files are still being prepared)_: The first documents are being finalized by the founding team. Your request is registered — a founder will follow up within 48 hours.
 **Link-expiry note** _(shown when downloads are live)_: Download links are valid for 15 minutes. Re-submit the form any time for fresh links.
 
