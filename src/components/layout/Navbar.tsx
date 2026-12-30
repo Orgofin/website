@@ -60,8 +60,9 @@ export function Navbar({
           className="flex h-[4.5rem] items-center justify-between gap-6"
           aria-label="Primary"
         >
-          <Link href="/" aria-label="Orgofin home">
-            <Logo />
+          <Link href="/" aria-label="Orgofin home" className="flex">
+            {/* 12px of header under the mark, plus its border. */}
+            <Logo threadDrop={pathname === "/" ? 13 : undefined} />
           </Link>
 
           <ul className="ml-auto hidden items-center gap-8 lg:flex">

@@ -33,6 +33,19 @@ describe("routeThread", () => {
     });
   });
 
+  it("comes down from the logo and reaches the margin before the text", () => {
+    const points = routeThread({ ...base, from: 40 });
+    expect(points[0]).toEqual({ x: 40, y: 0 });
+    expect(points[2]).toEqual({ x: 10, y: 14 });
+    // With the first box beside the text there is no need for the margin.
+    const beside = routeThread({ ...base, from: 40, besideText: true });
+    expect(beside.slice(0, 3)).toEqual([
+      { x: 40, y: 0 },
+      { x: 40, y: 28 },
+      { x: 60, y: 28 },
+    ]);
+  });
+
   it("enters and leaves on the page margin, so sections join up", () => {
     const points = routeThread(base);
     expect(points[0]).toEqual({ x: 10, y: 0 });

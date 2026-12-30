@@ -18,6 +18,8 @@ export type RouteOptions = {
   besideText: boolean;
   /** `margin`: arrive down the page margin. `start`: begin at the first knot. */
   enter: "margin" | "start";
+  /** x to arrive at from the header above, instead of the page margin. */
+  from?: number;
   /** `margin`: return to the page margin and carry on. `end`: stop. */
   exit: "margin" | "end";
 };
@@ -37,6 +39,7 @@ export function routeThread({
   stops,
   besideText,
   enter,
+  from,
   exit,
 }: RouteOptions): Point[] {
   const first = stops[0];
@@ -51,7 +54,17 @@ export function routeThread({
   const points: Point[] = [];
   if (enter !== "start") {
     const y = besideText ? BAND : Math.max(CLEARANCE, first.top - CLEARANCE);
-    points.push({ x: margin, y: 0 }, { x: margin, y }, { x: first.x, y });
+    if (from === undefined) {
+      points.push({ x: margin, y: 0 }, { x: margin, y });
+    } else if (besideText) {
+      points.push({ x: from, y: 0 }, { x: from, y });
+    } else {
+      // Text runs the full width, so reach the margin before it starts.
+      const over = BAND / 2;
+      points.push({ x: from, y: 0 }, { x: from, y: over });
+      points.push({ x: margin, y: over }, { x: margin, y });
+    }
+    points.push({ x: first.x, y });
   }
   points.push({ x: first.x, y: first.y });
 

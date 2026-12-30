@@ -342,6 +342,29 @@
   }
 }
 
+/* The trace that grows out of the logo (LogoThread). Together they take
+   LOGO_TRACE_MS, and then the page's thread carries on. */
+@utility animate-trace {
+  stroke-dasharray: 1;
+  animation: trace 550ms 100ms var(--ease-standard) backwards;
+}
+@utility animate-trace-drop {
+  animation: trace-drop 200ms 620ms linear backwards;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes trace-drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 /* The thread (components/record/ThreadField.tsx). */
 @utility thread-line {
   fill: none;

@@ -37,7 +37,7 @@ export function TellItOnce() {
 
   return (
     <ThreadField
-      enter="start"
+      enter="logo"
       exit="margin"
       drawKey={event.id}
       aria-labelledby="home-title"

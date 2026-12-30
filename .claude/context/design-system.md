@@ -89,6 +89,7 @@ One blue line that joins records inside a section and runs down the page margin 
 - Positions are measured from real layout and routed by a pure, unit-tested function ([`route.ts`](../../src/components/record/route.ts)). Never hand-draw a thread.
 - **It never crosses text.** `e2e/thread.spec.ts` checks this on every page at five widths.
 - **It means something each time:** cut where records are retyped, stopped where a person has to approve.
+- **On the homepage it starts in the logo.** One circuit trace grows out of the mark and hands over to the page at the header's edge ([`LogoThread.tsx`](../../src/components/layout/LogoThread.tsx)). It is laid over the delivered artwork, which is never edited. Other pages show the plain logo. `e2e/logo-thread.spec.ts` checks that the two halves meet.
 - It is decorative to assistive technology. The content must read complete without it.
 - Sections are measured as they come within a screen of view. Measuring all of them on load cost about 100 ms of blocking time.
 

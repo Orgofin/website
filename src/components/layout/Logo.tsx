@@ -1,3 +1,4 @@
+import { LogoThread } from "@/components/layout/LogoThread";
 import { cn } from "@/lib/utils";
 
 export type LogoProps = {
@@ -6,6 +7,8 @@ export type LogoProps = {
   /** Mark size in px (square). Default 48: the interior detail of this artwork
    *  only resolves from about 36px and is unambiguous at 48. */
   size?: number;
+  /** Grow the page's thread out of the mark, down this many px below it. */
+  threadDrop?: number;
   className?: string;
 };
 
@@ -25,10 +28,15 @@ const MARKS = [
  * markup and CSS picks one, so the right mark is there on first paint; `lazy`
  * keeps the hidden one from downloading.
  */
-export function Logo({ withWordmark = true, size = 48, className }: LogoProps) {
+export function Logo({
+  withWordmark = true,
+  size = 48,
+  threadDrop,
+  className,
+}: LogoProps) {
   return (
     // gap-1: the mark carries its own internal padding (founders, 2026-07-26).
-    <span className={cn("inline-flex items-center gap-1", className)}>
+    <span className={cn("relative inline-flex items-center gap-1", className)}>
       {/* next/image adds nothing for a vector and would need
           `dangerouslyAllowSVG` project-wide. The inline size beats Preflight's
           `img { height: auto }`, which would render it slightly off-square. */}
@@ -46,6 +54,7 @@ export function Logo({ withWordmark = true, size = 48, className }: LogoProps) {
           className={cn("shrink-0", visibility)}
         />
       ))}
+      {threadDrop !== undefined && <LogoThread size={size} drop={threadDrop} />}
       {withWordmark && <span className="text-heading-md text-fg">Orgofin</span>}
     </span>
   );

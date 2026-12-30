@@ -9,6 +9,7 @@ import {
   type RouteOptions,
   type Stop,
 } from "@/components/record/route";
+import { subscribeTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -16,7 +17,8 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const READING_LINE = 0.78;
 
 export type ThreadFieldProps = React.ComponentProps<"section"> & {
-  enter?: RouteOptions["enter"];
+  /** `logo`: start where the header's logo lets the thread go. */
+  enter?: RouteOptions["enter"] | "logo";
   exit?: RouteOptions["exit"];
   /** Leave the thread cut: a loose end at the top, picked up at the bottom. */
   cut?: boolean;
@@ -55,6 +57,7 @@ export function ThreadField({
   const fieldRef = useRef<HTMLElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const reachedRef = useRef(0);
+  const drawnRef = useRef(false);
 
   useEffect(() => {
     const field = fieldRef.current;
@@ -136,6 +139,8 @@ export function ThreadField({
         });
       }
 
+      const from = enter === "logo" ? logoX(origin.left) : undefined;
+
       svg.replaceChildren();
       path = make("path", "thread-line");
       if (cut) {
@@ -162,7 +167,8 @@ export function ThreadField({
             height,
             stops,
             besideText: (stops[0]?.x ?? 0) > origin.width * 0.4,
-            enter,
+            enter: enter === "logo" ? (from ? "margin" : "start") : enter,
+            from,
             exit,
           }),
         ),
@@ -232,8 +238,12 @@ export function ThreadField({
               getComputedStyle(field).getPropertyValue("--motion-draw"),
             ),
             easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            // The first time, let the logo's own trace arrive.
+            delay: enter === "logo" && !drawnRef.current ? LOGO_TRACE_MS : 0,
+            fill: "backwards",
           },
         );
+        drawnRef.current = true;
       }
     };
 
@@ -249,9 +259,12 @@ export function ThreadField({
     );
     if (drawKey === undefined) approach.observe(field);
     else start();
+    // Each theme has its own logo file, and the drawing sits a pixel apart.
+    const unsubscribe = enter === "logo" ? subscribeTheme(measure) : undefined;
 
     return () => {
       live = false;
+      unsubscribe?.();
       approach.disconnect();
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
@@ -274,6 +287,18 @@ export function ThreadField({
       />
     </section>
   );
+}
+
+/** How long the logo takes to let go of the thread (`trace` in globals.css). */
+const LOGO_TRACE_MS = 800;
+
+/** Where the thread leaves the header's logo, if this page shows it. */
+function logoX(left: number): number | undefined {
+  for (const el of document.querySelectorAll("header [data-thread-source]")) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0) return r.left + r.width / 2 - left;
+  }
+  return undefined;
 }
 
 /** Margin used if a field has no Container inside it. */
