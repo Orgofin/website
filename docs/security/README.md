@@ -9,7 +9,7 @@ Pre-public-launch security review of the Orgofin website (marketing/waitlist sit
 | [`security-test-suite.md`](./security-test-suite.md)                           | Manual pen-test checklist, automated/regression tests, API-abuse scripts, tools, and the pre-deploy security gate.                               |
 | [`security-headers-and-csp.md`](./security-headers-and-csp.md)                 | ✅ Implemented — the HTTP security headers + CSP in `next.config.ts`, per-header rationale, trade-offs (closes H-01).                            |
 | [`rate-limiting-and-bot-protection.md`](./rate-limiting-and-bot-protection.md) | ✅ Implemented — per-IP rate limiting + honeypot on the write endpoints, Cloudflare/Upstash/Turnstile upgrade paths (closes H-02, partial M-02). |
-| [`data-room-magic-link-proposal.md`](./data-room-magic-link-proposal.md)       | 📋 Proposal only — magic-link verification upgrade for the Data Room (addresses M-01); awaiting founder decision.                                |
+| [`data-room-magic-link-proposal.md`](./data-room-magic-link-proposal.md)       | 🟡 Built, off until email is provisioned — one-time email links for the Data Room (closes M-01 once on).                                         |
 
 **Headline:** no Critical findings; two High items (security headers/CSP, rate limiting) are the launch blockers. Overall risk MEDIUM pre-remediation → LOW after the High items close. The auth-free, write-only, RLS-protected surface eliminates most vulnerability classes by construction.
 
