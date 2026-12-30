@@ -57,6 +57,30 @@ export function setConsent(decision: ConsentDecision): void {
 }
 
 /**
+ * Withdraw consent: forget the decision and delete Google's cookies. The caller
+ * must reload the page, because a script that has already loaded can't be
+ * unloaded.
+ */
+export function forgetConsent(): void {
+  cached = null;
+  try {
+    localStorage.removeItem(CONSENT_STORAGE_KEY);
+  } catch {
+    // Storage unavailable: then nothing was stored either.
+  }
+  // Google sets its cookies on the widest domain it can, so try every one.
+  const labels = window.location.hostname.split(".");
+  const domains = labels.map((_, i) => `; domain=${labels.slice(i).join(".")}`);
+  for (const cookie of document.cookie.split("; ")) {
+    const name = cookie.split("=")[0] ?? "";
+    if (!name.startsWith("_ga")) continue;
+    for (const domain of ["", ...domains]) {
+      document.cookie = `${name}=; max-age=0; path=/${domain}`;
+    }
+  }
+}
+
+/**
  * Subscribe to consent changes, including changes made in another tab. A
  * decision is a site-wide choice, so a visitor who accepts in one tab should
  * not still be looking at the banner in another (same reasoning as the theme

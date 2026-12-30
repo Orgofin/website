@@ -11,7 +11,7 @@ import { CONTACT_EMAIL } from "@/lib/site/contact";
 export const metadata = createMetadata({
   title: "About: why we are building Orgofin",
   description:
-    "Orgofin exists because good companies run on five tools that don’t know about each other. Why we are starting with Indian HR and payroll, and how we want to build.",
+    "Good companies run on five tools that don’t know about each other. Why we are starting with Indian HR and payroll, and how we want to build.",
   path: "/about",
 });
 

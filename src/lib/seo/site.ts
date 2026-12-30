@@ -23,7 +23,7 @@ export const siteConfig = {
     template: "%s — Orgofin",
   },
   description:
-    "Connected HR, payroll and, next, CRM software for Indian companies. Change one record and everything that depends on it follows. In development; early access is open.",
+    "HR and payroll software for Indian companies, with CRM next. Change one record and every other one follows. In development; early access is open.",
   locale: "en_US",
   /** Default social share image (a static asset until the dynamic OG route exists). */
   ogImage: "/og/default.png",

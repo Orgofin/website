@@ -108,3 +108,19 @@ test("the consent banner is reachable and dismissible by keyboard", async ({
   await banner.getByRole("button", { name: /Only Essential/i }).press("Enter");
   await expect(banner).toBeHidden();
 });
+
+test("the privacy page can withdraw an analytics choice", async ({ page }) => {
+  await page.goto("/privacy");
+  const banner = page.getByRole("region", { name: "Analytics consent" });
+  await banner.getByRole("button", { name: "Accept" }).click();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Reset your analytics choice." }),
+  ).toBeVisible();
+  await expect(banner).toBeHidden();
+
+  await page
+    .getByRole("button", { name: "Reset your analytics choice." })
+    .click();
+  await expect(banner).toBeVisible();
+});

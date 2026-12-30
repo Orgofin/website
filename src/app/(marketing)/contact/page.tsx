@@ -10,7 +10,7 @@ import { CONTACT_EMAIL } from "@/lib/site/contact";
 export const metadata = createMetadata({
   title: "Contact Orgofin",
   description:
-    "Write to the people building Orgofin. One address for product questions, investors, partnerships, press and data requests, answered within one to two business days.",
+    "One address for product questions, investors, partnerships, press and data requests. We reply within one to two business days.",
   path: "/contact",
 });
 

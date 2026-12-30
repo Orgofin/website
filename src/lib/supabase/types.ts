@@ -48,11 +48,26 @@ export type DataRoomRequestRow = {
 } & RetentionColumns;
 
 export type DataRoomRequestInsert = {
+  id?: string;
   name: string;
   email: string;
   firm: string;
   check_size?: string | null;
 };
+
+/** Mirrors `supabase/migrations/20261230120000_create_data_room_access_links.sql`. */
+export type DataRoomAccessLinkRow = {
+  token_hash: string;
+  request_id: string;
+  created_at: string;
+  expires_at: string;
+  used_at: string | null;
+};
+
+export type DataRoomAccessLinkInsert = Pick<
+  DataRoomAccessLinkRow,
+  "token_hash" | "request_id" | "expires_at"
+>;
 
 /**
  * Verdict row returned by the `retention_purge_health()` RPC. Mirrors
@@ -93,6 +108,12 @@ export type Database = {
         Row: DataRoomRequestRow;
         Insert: DataRoomRequestInsert;
         Update: Partial<DataRoomRequestInsert>;
+        Relationships: [];
+      };
+      data_room_access_links: {
+        Row: DataRoomAccessLinkRow;
+        Insert: DataRoomAccessLinkInsert;
+        Update: Partial<DataRoomAccessLinkRow>;
         Relationships: [];
       };
     };

@@ -116,3 +116,34 @@ test("the investors page publishes no company projections", async ({
     expect(html).not.toMatch(figure);
   }
 });
+
+test("the data room's answer is on screen after submitting on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  // Stubbed: this must never write a lead or send an email.
+  await page.route("**/api/data-room", (route) =>
+    route.fulfill({ status: 202, json: { emailSent: true } }),
+  );
+  await page.goto("/investors/data-room");
+  await page.getByLabel("Full name").fill("Test Person");
+  await page.getByLabel("Work email").fill("test@example.com");
+  await page.getByLabel("Firm / Fund").fill("Test Fund");
+  await page.getByRole("button", { name: "Request Access" }).click();
+  await expect(page.getByText("Check your inbox")).toBeInViewport();
+});
+
+test("titles and descriptions fit a search result", async ({ request }) => {
+  const seen = new Set<string>();
+  for (const route of ROUTES) {
+    const html = await (await request.get(route)).text();
+    const title = /<title>(.*?)<\/title>/.exec(html)?.[1] ?? "";
+    const description =
+      /<meta name="description" content="(.*?)"/.exec(html)?.[1] ?? "";
+    expect(title.match(/Orgofin/g), `${route}: ${title}`).toHaveLength(1);
+    expect(description.length, `${route}: ${description}`).toBeLessThan(161);
+    expect(description.length, route).toBeGreaterThan(50);
+    expect(seen.has(title), `duplicate title: ${title}`).toBe(false);
+    seen.add(title);
+  }
+});

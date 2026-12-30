@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const metadata = createMetadata({
   title: "Vision: one record for the whole company",
   description:
-    "Where Orgofin is going: HR and payroll first, then CRM, then the rest of the company on one shared memory, with software agents doing the routine work and people making the decisions.",
+    "Where Orgofin is going: HR and payroll, then CRM, then the whole company on one shared memory. Software does the routine work; people make the decisions.",
   path: "/vision",
 });
 
