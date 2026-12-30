@@ -9,6 +9,11 @@ export type LogoProps = {
   className?: string;
 };
 
+const MARKS = [
+  { src: "/brand/orgofin-mark-light.svg", className: "dark:hidden" },
+  { src: "/brand/orgofin-mark-dark.svg", className: "hidden dark:block" },
+] as const;
+
 /**
  * The Orgofin brand lockup: the delivered mark plus the wordmark.
  *
@@ -16,8 +21,9 @@ export type LogoProps = {
  * restrokes it; an earlier redraw was rejected by the founders and the
  * delivered file is the design of record (docs/brand/brand-assets.md).
  *
- * The site has one, light, theme, so only the light-background file is used.
- * `public/brand/orgofin-mark-dark.svg` stays in the repository as delivered.
+ * Each theme shows the file delivered for that background. Both are in the
+ * markup and CSS picks one, so the right mark is there on first paint; `lazy`
+ * keeps the hidden one from downloading.
  */
 export function Logo({ withWordmark = true, size = 48, className }: LogoProps) {
   return (
@@ -26,16 +32,20 @@ export function Logo({ withWordmark = true, size = 48, className }: LogoProps) {
       {/* next/image adds nothing for a vector and would need
           `dangerouslyAllowSVG` project-wide. The inline size beats Preflight's
           `img { height: auto }`, which would render it slightly off-square. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/brand/orgofin-mark-light.svg"
-        alt={withWordmark ? "" : "Orgofin home"}
-        aria-hidden={withWordmark ? true : undefined}
-        width={size}
-        height={size}
-        style={{ width: size, height: size }}
-        className="shrink-0"
-      />
+      {MARKS.map(({ src, className: visibility }) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={src}
+          src={src}
+          loading="lazy"
+          alt={withWordmark ? "" : "Orgofin home"}
+          aria-hidden={withWordmark ? true : undefined}
+          width={size}
+          height={size}
+          style={{ width: size, height: size }}
+          className={cn("shrink-0", visibility)}
+        />
+      ))}
       {withWordmark && <span className="text-heading-md text-fg">Orgofin</span>}
     </span>
   );

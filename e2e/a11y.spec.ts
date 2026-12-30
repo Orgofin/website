@@ -6,8 +6,7 @@ import { ROUTES, routeLabel } from "./routes";
 /**
  * Automated accessibility regression (accessibility.md, E1.2.3).
  *
- * Every sitemap route. There is one theme (ADR 0002), but three colour fields
- * within it, and contrast is where this site has failed before, so what matters
+ * Every sitemap route. Two themes, each with three colour fields, and contrast is where this site has failed before, so what matters
  * is that axe sees each field as rendered.
  *
  * This also supersedes the "automated contrast check over the token matrix"
@@ -25,8 +24,17 @@ import { ROUTES, routeLabel } from "./routes";
 const WCAG_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
 test.describe("axe", () => {
-  for (const route of ROUTES) {
-    test(`${routeLabel(route)} has no WCAG AA violations`, async ({ page }) => {
+  for (const [route, theme] of ROUTES.flatMap((r) => [
+    [r, "light"] as const,
+    [r, "dark"] as const,
+  ])) {
+    test(`${routeLabel(route)} (${theme}) has no WCAG AA violations`, async ({
+      page,
+    }) => {
+      await page.addInitScript(
+        (t) => localStorage.setItem("orgofin-theme", t),
+        theme,
+      );
       await page.goto(route);
       // Scroll the whole page so IntersectionObserver-gated sections mount;
       // content that never mounted cannot be found in violation of anything,
