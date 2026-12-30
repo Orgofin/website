@@ -29,7 +29,7 @@ Once the site is live, add a recurring SEO audit cadence here (e.g., quarterly L
 
 ## TODO
 
-- [ ] Confirm the canonical domain (apex vs. `www`) before the sitemap/robots files are generated.
+- [x] Canonical domain is the apex, `https://orgofin.com`; `www` redirects to it. Live since 2026-07-19.
 - [ ] Decide whether blog posts get a dedicated author schema once real authors exist.
 
 ## References
@@ -45,5 +45,5 @@ Once the site is live, add a recurring SEO audit cadence here (e.g., quarterly L
 
 ---
 
-**Last Updated:** 2026-07-04
+**Last Updated:** 2026-12-30
 **Owner:** Orgofin Engineering (TODO: assign a DRI)

@@ -16,6 +16,8 @@ Owns the launch sequence and early-operations checklists. Depends on [`productio
 
 Nothing below is optional for a _public_ launch. Group owners in brackets.
 
+> **Where things stand, 2026-12-30.** The redesigned site is on `dev` and stays there until the gaps in [`founder-inputs.md`](./founder-inputs.md) are closed (founder decision, 2026-12-29). `orgofin.com` still serves the August version, so ticks dated before December describe that version. Before promoting, do [Promoting the redesign](#promoting-the-redesign).
+
 > **Every `[Founder]` item is also indexed in [`founder-inputs.md`](./founder-inputs.md)**, grouped by what it blocks rather than by checklist section. Use that file to work through founder-side items; use this one to sequence the launch.
 
 ### Blockers (from the readiness review + security audit)
@@ -26,6 +28,13 @@ Nothing below is optional for a _public_ launch. Group owners in brackets.
 - [x] **Security headers + CSP** live: CSP, HSTS (preload), `X-Frame-Options: DENY`, nosniff, Referrer/Permissions-Policy (`next.config.ts`). Confirm Grade A on securityheaders.com at launch. [Eng]
 - [x] **Rate limiting + bot protection** shipped app-layer (per-IP in-memory limiter + honeypot on both routes). Edge upgrade (Upstash/Cloudflare + Turnstile) recommended — security audit H-02/M-02/M-04. [Eng]
 - [x] **Brand experiment graduated** (2026-07-18): Cobalt Prime folded into `globals.css`; `brands.css`, `BrandSwitcher`, and `.env.development`/`NEXT_PUBLIC_BRAND_SWITCHER` deleted. Confirm the flag is also unset in Vercel Preview/Production envs. [Eng]
+
+### Promoting the redesign
+
+- [ ] Every row in [`founder-inputs.md`](./founder-inputs.md) groups A and B is answered or knowingly deferred. [Founder]
+- [ ] `LEGAL_EFFECTIVE_DATE` in `src/lib/legal/constants.ts` is set to the day the pages go live. [Eng]
+- [ ] If the data room's email check is wanted: its migration is applied to both Supabase projects and its variables are set, before the deploy ([`../deployment/data-room-storage.md`](../deployment/data-room-storage.md)). [Founder+Eng]
+- [ ] After deploying: `/platform`, `/products` and `/careers` redirect; the sitemap lists only live pages; one waitlist and one data-room request land in the production tables, then are deleted. [Eng]
 
 ### Data & backend
 
@@ -38,10 +47,10 @@ Nothing below is optional for a _public_ launch. Group owners in brackets.
 ### Quality
 
 - [x] CI green on `main`; `npm audit` clean. [Eng] — **verified 2026-07-30.** Latest `main` run (`#148` merge) **success**. `npm audit --omit=dev --audit-level=high` → **0 vulnerabilities**, which is the merge-blocking gate.
-  > **A bare `npm audit` reports 9 high findings, and that is expected — do not treat it as a launch blocker.** All nine resolve to one advisory chain (`brace-expansion`/`minimatch` via `@eslint/config-array` and `@eslint/eslintrc`) reaching the tree only through **ESLint 9 devDependencies**. None of it ships to a visitor. npm's only offered remedy is ESLint 10, a semver-major flat-config break already attempted and closed as **#84**. This is exactly why `ci.yml` runs two audits — blocking on `--omit=dev`, advisory-only on the full tree.
-- [x] ~~Manual Lighthouse baseline recorded~~ — **done 2026-07-27** against production: [`lighthouse-baseline.md`](./lighthouse-baseline.md). A11y **100** and SEO **100** on every route; desktop perf **100**. Two gaps: mobile perf 91–93 on four routes, and Best Practices capped at **96** by the deliberate `unsafe-inline` CSP — a target that currently conflicts with the static-rendering performance target and needs a founder call. [Eng]
-- [x] ~~Manual axe pass~~ — **done 2026-07-27**: axe WCAG 2.0/2.1 A+AA across **13 routes × both themes, 0 violations**, corroborating Lighthouse a11y 100. Still run by hand; the CI step (E1.2.3) is unbuilt. [Eng]
-- [ ] Browser matrix pass: iOS Safari, Android Chrome, desktop Chrome/Firefox/Safari/Edge, 320px width. [Eng]
+  > **Read the blocking audit, not the bare one.** CI blocks on `npm audit --omit=dev --audit-level=high`; the full tree is advisory, because development tools never reach a visitor. This note used to explain nine findings from ESLint 9; that justification was retired in August.
+- [x] ~~Manual Lighthouse baseline recorded~~ — **done 2026-07-27** against production: [`lighthouse-baseline.md`](./lighthouse-baseline.md). A11y **100** and SEO **100** on every route; desktop perf **100**. Two gaps: mobile perf 91–93 on four routes, and Best Practices capped at **96** by the deliberate `unsafe-inline` CSP — a target that currently conflicts with the static-rendering performance target and needs a founder call. **In CI since 2026-08-02** as well; those numbers describe the August site. [Eng]
+- [x] ~~Manual axe pass~~ — **done 2026-07-27**: axe WCAG 2.0/2.1 A+AA across **13 routes × both themes, 0 violations**, corroborating Lighthouse a11y 100. **In CI since 2026-08-02**: every page in the sitemap, on every PR (`e2e/a11y.spec.ts`). The redesign has one theme (ADR-0002). [Eng]
+- [ ] Browser matrix pass: iOS Safari, Android Chrome, desktop Chrome/Firefox/Safari/Edge, 320px width. [Eng] — **partly done 2026-12-30 on `dev`:** every page looked at in Chromium at 1280px and 390px; overflow tested at 320, 360 and 375px in Chromium and on the main pages at 320px in Firefox. **Safari and real phones are still to do.**
 - [ ] All copy proofread; no `TODO`/placeholder/fabricated business facts visible (founder names, traction, pricing). [Founder]
 
 ### Analytics & monitoring (see monitoring doc)
@@ -201,7 +210,7 @@ Not generic marketing — ideas that fit an **India-first, AI-agent-native Enter
 
 ## Current Status
 
-Playbook drafted 2026-07-18 for the first public launch. Pre-launch blockers are tracked in the readiness review and security audit. No launch date set.
+Playbook drafted 2026-07-18 for the first public launch. Pre-launch blockers are tracked in the readiness review and security audit. No launch date set. Refreshed 2026-12-30 for the redesign.
 
 ## Future Improvements
 
@@ -227,7 +236,7 @@ After the first launch, convert this into a reusable template and record actuals
 
 ---
 
-**Last Updated:** 2026-08-02 (rollback target is now derived, not recorded)
+**Last Updated:** 2026-12-30 (redesign promotion steps; CI gates recorded)
 **Owner:** Orgofin Founders + Engineering (TODO: assign DRIs)
 
 > **On the ticks in this file.** Each `[x]` added on 2026-07-30 was set by observing the behaviour in production, not by reading a previous version of this document. That distinction matters: the `/logo.png` line had been ticked and true when written, and was silently false for three days after the asset moved. **When you tick something here, record how you checked it** — a checklist that carries claims forward is how a launch ships on stale confidence.
