@@ -55,3 +55,20 @@ test("switching theme keeps the two halves together", async ({ page }) => {
   await page.getByRole("switch", { name: "Dark theme" }).click();
   await expect.poll(async () => (await handover(page)).x).toBeLessThan(0.75);
 });
+
+test("scrolling takes the line back into the logo", async ({ page }) => {
+  await page.goto("/");
+  const away = page.locator("header svg[data-away]");
+  await expect(
+    page.locator("header [data-thread-source]").first(),
+  ).toBeAttached();
+  await expect(away).toHaveCount(0);
+  await page.evaluate(() => scrollTo(0, 400));
+  await expect(away.first()).toBeAttached();
+  await expect(page.locator("header [data-thread-source]").first()).toHaveCSS(
+    "opacity",
+    "0",
+  );
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(away).toHaveCount(0);
+});
