@@ -132,3 +132,18 @@ test("the data room's answer is on screen after submitting on a phone", async ({
   await page.getByRole("button", { name: "Request Access" }).click();
   await expect(page.getByText("Check your inbox")).toBeInViewport();
 });
+
+test("titles and descriptions fit a search result", async ({ request }) => {
+  const seen = new Set<string>();
+  for (const route of ROUTES) {
+    const html = await (await request.get(route)).text();
+    const title = /<title>(.*?)<\/title>/.exec(html)?.[1] ?? "";
+    const description =
+      /<meta name="description" content="(.*?)"/.exec(html)?.[1] ?? "";
+    expect(title.match(/Orgofin/g), `${route}: ${title}`).toHaveLength(1);
+    expect(description.length, `${route}: ${description}`).toBeLessThan(161);
+    expect(description.length, route).toBeGreaterThan(50);
+    expect(seen.has(title), `duplicate title: ${title}`).toBe(false);
+    seen.add(title);
+  }
+});

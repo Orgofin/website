@@ -93,9 +93,9 @@ export const DATA_RETENTION_MONTHS = 24;
  * substance of either page changes — a stale effective date on a legal page
  * undermines every other claim on it.
  */
-export const LEGAL_EFFECTIVE_DATE = "2026-07-24";
+export const LEGAL_EFFECTIVE_DATE = "2026-12-30";
 
-/** Display form of {@link LEGAL_EFFECTIVE_DATE}, e.g. "24 July 2026". */
+/** Display form of {@link LEGAL_EFFECTIVE_DATE}, e.g. "30 December 2026". */
 export const LEGAL_EFFECTIVE_DATE_DISPLAY = new Date(
   `${LEGAL_EFFECTIVE_DATE}T00:00:00Z`,
 ).toLocaleDateString("en-GB", {

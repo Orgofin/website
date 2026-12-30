@@ -72,8 +72,7 @@ const securityHeaders = [
     // Disable powerful features the marketing site never uses, and opt out of
     // FLoC/Topics advertising cohorts.
     key: "Permissions-Policy",
-    value:
-      "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=(), interest-cohort=()",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   },
   {
     // Isolate our browsing context group from cross-origin popup tampering.

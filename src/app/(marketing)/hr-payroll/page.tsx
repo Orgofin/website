@@ -13,7 +13,7 @@ import { createMetadata } from "@/lib/seo/metadata";
 export const metadata = createMetadata({
   title: "HR and payroll software for Indian companies, in development",
   description:
-    "What Orgofin is building first: HR and payroll from the first job post to the final settlement, with PF, ESI, professional tax and TDS designed in. In development, not yet available.",
+    "HR and payroll from the first job post to the final settlement, with PF, ESI, professional tax and TDS designed in. In development, not yet available.",
   path: "/hr-payroll",
 });
 

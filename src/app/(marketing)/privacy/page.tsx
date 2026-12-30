@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ConsentReset } from "@/components/consent";
 import {
   LegalDocument,
   LegalList,
@@ -201,7 +202,7 @@ const sections: LegalDocumentSection[] = [
       <>
         <LegalParagraph>
           We keep the list of third parties as short as we can. Today it is
-          three:
+          four:
         </LegalParagraph>
         <LegalList>
           <li>
@@ -215,6 +216,11 @@ const sections: LegalDocumentSection[] = [
           <li>
             <strong className="text-fg">Google</strong> — provides Analytics on
             the live site, and processes that data under its own terms.
+          </li>
+          <li>
+            <strong className="text-fg">Sentry</strong> — receives a technical
+            report when our server-side code fails, so we can fix it. We strip
+            IP addresses, cookies and form contents before it is sent.
           </li>
         </LegalList>
         <LegalParagraph>
@@ -348,8 +354,12 @@ const sections: LegalDocumentSection[] = [
           banner with two equally easy choices &mdash; accept, or essential
           only. Choose essential only and no analytics script runs and no Google
           cookie is ever set. We remember your choice in your own browser so we
-          don&rsquo;t ask again; clear your site data and we&rsquo;ll ask
-          afresh.
+          don&rsquo;t ask again.
+        </LegalParagraph>
+        <LegalParagraph>
+          <strong className="text-fg">Change your mind any time.</strong>{" "}
+          <ConsentReset /> This forgets your choice, deletes the Google cookies
+          and asks you again.
         </LegalParagraph>
         <LegalParagraph>
           What we send to Analytics is a fixed, short list of events — a page
