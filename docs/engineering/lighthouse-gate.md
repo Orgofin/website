@@ -34,6 +34,8 @@ Configured in [`lighthouserc.json`](../../lighthouserc.json), run as the last st
 - **100** on production (desktop, same run)
 - **~84–85** on a local production build on a developer machine
 
+> **Don't compare scores across the 2026-12-30 upgrade** from Lighthouse 12 to 13.9 (`@lhci/cli@0.18`). The same site on the same machine went from 89–92 to 100, with the same simulated phone and network, so that jump is the tool, not the site. The production baseline needs re-measuring with the new version before it means anything again.
+
 Setting `error` at 0.95 would therefore fail every build forever, and the only available response would be to lower the threshold until it stopped complaining — which is how a gate becomes decoration. Setting `error` at a number CI can actually reach (~0.75) would assert something so weak it could not detect a real regression either.
 
 So the performance _score_ stays a warning, keeping the 0.95 target visible in the log without producing a failure nobody can act on, and the regression detection moves to metrics that **do not depend on the runner's CPU**: total byte weight and script byte weight. Those are what actually regress when someone imports a heavy dependency, and they are the documented cause of the current shortfall — `lighthouse-baseline.md` concludes the gap is "a bundle problem, not a server or image problem".
@@ -93,5 +95,5 @@ Live in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) as of 2026-
 
 ---
 
-**Last Updated:** 2026-08-04 (report artifact fixed — it had never uploaded)
+**Last Updated:** 2026-12-30 (Lighthouse 13.9; thresholds unchanged and confirmed to still fail when exceeded)
 **Owner:** Orgofin Engineering (TODO: assign a DRI)
