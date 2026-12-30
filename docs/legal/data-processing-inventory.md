@@ -73,9 +73,9 @@ Both the script and its beacon (`/_vercel/speed-insights/vitals`) are served **s
 
 Consequence for whoever reads the data: CWV are sampled only from visitors who accepted analytics, the same population GA4 sees. Directional, not a census.
 
-### 1.6 Browser storage — one functional key
+### 1.6 Browser storage — two functional keys
 
-`localStorage` holds the analytics consent choice only ([`lib/consent/store.ts`](../../src/lib/consent/store.ts)). The theme preference it also used to hold was removed on 2026-12-29 (ADR-0002). No personal data, no tracking identifier. **The site sets no first-party cookies of its own.**
+`localStorage` holds the analytics consent choice ([`lib/consent/store.ts`](../../src/lib/consent/store.ts)) and, once the visitor uses the toggle, the light or dark theme ([`lib/theme`](../../src/lib/theme/index.ts)). No personal data, no tracking identifier. **The site sets no first-party cookies of its own.**
 
 ## 2. What is deliberately NOT collected
 
