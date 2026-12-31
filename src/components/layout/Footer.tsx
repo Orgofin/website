@@ -28,6 +28,7 @@ const DEFAULT_COLUMNS: readonly FooterColumn[] = [
       { label: "HR & Payroll", href: "/hr-payroll" },
       { label: "Company Brain", href: "/company-brain" },
       { label: "Security", href: "/security" },
+      { label: "Payroll calculator", href: "/payroll-calculator" },
     ],
   },
   {

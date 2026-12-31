@@ -20,6 +20,10 @@ const CARDS = {
   contact: { field: "field-red", note: "contact@orgofin.com" },
   "hr-payroll": { exhibit: "main figure .sheet" },
   investors: { note: "Pre-launch. Our case, and the order we build in." },
+  "payroll-calculator": {
+    exhibit: 'main section[aria-label="Provident fund"]',
+    note: "Free. No sign-up.",
+  },
   security: { exhibit: "main figure .sheet" },
   vision: { field: "field-ink", note: "HR and payroll first. Then CRM." },
 };
@@ -50,6 +54,8 @@ for (const [name, card] of Object.entries(CARDS)) {
       const logo = document
         .querySelector('header svg[aria-label="Orgofin"]')
         .cloneNode(true);
+      // Finished, not caught halfway through drawing itself.
+      logo.querySelector("path").classList.remove("animate-logo-draw");
       logo.style.cssText = "width:208px;height:64px;display:block";
 
       const title = make("", document.querySelector("main h1").textContent);
