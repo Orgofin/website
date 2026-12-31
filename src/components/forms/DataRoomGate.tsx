@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { HoneypotField, readHoneypot } from "@/components/forms/HoneypotField";
@@ -13,6 +13,7 @@ import {
   dataRoomRequestSchema,
   type DataRoomDocumentAccess,
   type DataRoomRequestInput,
+  LINK_TTL_MINUTES,
 } from "@/lib/api/data-room";
 import { HONEYPOT_FIELD_NAME } from "@/lib/security/bot-protection";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,9 @@ export type DataRoomGateProps = {
  * documents say a founder will send them. Copy per
  * `docs/product/copy.md` §7. Access is per-visit by design — a refresh
  * re-gates, and each new request re-mints fresh URLs.
+ *
+ * When the server has the email check on, it answers `emailSent` instead of the
+ * documents, and the emailed link returns here with `#access=<token>`.
  */
 export function DataRoomGate({ className }: DataRoomGateProps) {
   const fieldId = useId();
@@ -37,6 +41,33 @@ export function DataRoomGate({ className }: DataRoomGateProps) {
   const [documents, setDocuments] = useState<DataRoomDocumentAccess[] | null>(
     null,
   );
+
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [opening, setOpening] = useState(false);
+
+  useEffect(() => {
+    const takeToken = () => {
+      const found = /^#access=([\w-]+)$/.exec(window.location.hash)?.[1];
+      if (!found) return;
+      setToken(found);
+      // Out of the address bar at once, so it isn't copied, bookmarked or read
+      // by analytics.
+      window.history.replaceState(null, "", window.location.pathname);
+    };
+    takeToken();
+    window.addEventListener("hashchange", takeToken);
+    return () => window.removeEventListener("hashchange", takeToken);
+  }, []);
+
+  // The form is taller than what replaces it, so on a phone the answer would
+  // otherwise land above the screen.
+  const answerRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (sentTo || documents) {
+      answerRef.current?.scrollIntoView?.({ block: "center" });
+    }
+  }, [sentTo, documents]);
 
   const {
     register,
@@ -74,10 +105,12 @@ export function DataRoomGate({ className }: DataRoomGateProps) {
       }
 
       const data = (await response.json()) as {
-        documents: DataRoomDocumentAccess[];
+        documents?: DataRoomDocumentAccess[];
+        emailSent?: true;
       };
       trackRequest("success");
-      setDocuments(data.documents);
+      if (data.documents) setDocuments(data.documents);
+      else setSentTo(values.email);
     } catch {
       setFormError(
         "Couldn't reach the server. Please check your connection and try again.",
@@ -86,11 +119,45 @@ export function DataRoomGate({ className }: DataRoomGateProps) {
     }
   });
 
+  const openRoom = async () => {
+    setFormError(null);
+    setOpening(true);
+    try {
+      const response = await fetch("/api/data-room/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        documents?: DataRoomDocumentAccess[];
+        error?: string;
+      } | null;
+      if (response.ok && data?.documents) {
+        setDocuments(data.documents);
+        return;
+      }
+      setFormError(data?.error ?? "Something went wrong. Please try again.");
+      // 410: the link itself is spent, so go back to the form for a new one.
+      if (response.status === 410) setToken(null);
+    } catch {
+      setFormError(
+        "Couldn't reach the server. Please check your connection and try again.",
+      );
+    } finally {
+      setOpening(false);
+    }
+  };
+
   if (documents) {
     const anyAvailable = documents.some((doc) => doc.url !== null);
     return (
       <div className={cn("flex flex-col gap-6", className)}>
-        <p role="status" aria-live="polite" className="text-body-md text-fg">
+        <p
+          ref={answerRef}
+          role="status"
+          aria-live="polite"
+          className="text-body-md text-fg"
+        >
           Request received — the room is open below. A founder will follow up
           within 48 hours.
         </p>
@@ -117,7 +184,7 @@ export function DataRoomGate({ className }: DataRoomGateProps) {
                   }
                 >
                   <a href={doc.url} target="_blank" rel="noopener noreferrer">
-                    Download PDF
+                    Download
                   </a>
                 </Button>
               ) : (
@@ -142,6 +209,52 @@ export function DataRoomGate({ className }: DataRoomGateProps) {
             for fresh links.
           </p>
         )}
+      </div>
+    );
+  }
+
+  if (token) {
+    return (
+      <div className={cn("flex flex-col items-start gap-4", className)}>
+        <p className="text-body-md text-fg">Your link is ready.</p>
+        <Button onClick={openRoom} loading={opening}>
+          Open the data room
+        </Button>
+        <p
+          role="status"
+          aria-live="polite"
+          className="text-body-sm text-danger min-h-5"
+        >
+          {formError}
+        </p>
+      </div>
+    );
+  }
+
+  if (sentTo) {
+    return (
+      <div className={cn("flex flex-col items-start gap-4", className)}>
+        <p
+          ref={answerRef}
+          role="status"
+          aria-live="polite"
+          className="text-body-md text-fg"
+        >
+          Check your inbox. We sent a link to{" "}
+          <span className="font-medium break-all">{sentTo}</span>. It works
+          once, for {LINK_TTL_MINUTES} minutes.
+        </p>
+        <p className="text-body-sm text-fg-muted">
+          Nothing there? Look in your spam folder, or{" "}
+          <button
+            type="button"
+            className="link cursor-pointer"
+            onClick={() => setSentTo(null)}
+          >
+            go back and try again
+          </button>
+          .
+        </p>
       </div>
     );
   }
@@ -173,7 +286,7 @@ export function DataRoomGate({ className }: DataRoomGateProps) {
       <FormField
         label="Work email"
         htmlFor={`${fieldId}-email`}
-        hint="Enter your email and firm name — we'll follow up personally, not with an autoresponder."
+        hint="Enter your email and firm name — a founder will follow up personally."
         error={errors.email?.message}
       >
         {(control) => (

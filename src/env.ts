@@ -28,6 +28,11 @@ export const env = createEnv({
     // local builds have no Sentry project, and `instrumentation.ts` no-ops
     // without a DSN, so the whole integration is inert until this is set.
     SENTRY_DSN: z.string().url().optional(),
+    // Investor email check (lib/api/data-room-link.ts). Off unless "true".
+    DATA_ROOM_VERIFY_EMAIL: z.enum(["true", "false"]).optional(),
+    RESEND_API_KEY: z.string().optional(),
+    /** Verified sender, e.g. `Orgofin <name@orgofin.com>`. */
+    EMAIL_FROM: z.string().optional(),
   },
   client: {
     NEXT_PUBLIC_SUPABASE_URL: z.string().url().optional(),
@@ -40,6 +45,9 @@ export const env = createEnv({
   runtimeEnv: {
     SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
     SENTRY_DSN: process.env.SENTRY_DSN,
+    DATA_ROOM_VERIFY_EMAIL: process.env.DATA_ROOM_VERIFY_EMAIL,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    EMAIL_FROM: process.env.EMAIL_FROM,
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,

@@ -43,11 +43,14 @@ Schema: [`20260715120000_create_data_room_requests.sql:20-27`](../../supabase/mi
 
 There is **deliberately no unique constraint on email** — a returning investor is a new row, so the same person may appear multiple times.
 
+**With the email check on** (built 2026-12-30, off today): the address is also sent to the email provider, and `data_room_access_links` holds a hash, two timestamps and a pointer to the request. It contains no personal data of its own and is deleted with the request. **Before it is turned on, the provider must be listed in §3 and on `/privacy`** ([runbook](../deployment/data-room-storage.md)).
+
 ### 1.3 IP addresses — transient, never persisted
 
 Client IP is read from `x-forwarded-for` (falling back to `x-real-ip`, then the literal `"unknown"`) at [`rate-limit.ts:131-138`](../../src/lib/security/rate-limit.ts) and used **only** as a rate-limit bucket key:
 
 - `waitlist:<ip>` — 5 requests/minute ([`api/waitlist/route.ts:23`](../../src/app/api/waitlist/route.ts))
+- `data-room-verify:<ip>` — 10 requests/5 minutes, and `data-room-email:<address>` — 3 links/hour, both only with the email check on. The second is keyed by the address itself, in the same short-lived memory.
 - `data-room:<ip>` — 5 requests/5 minutes ([`api/data-room/route.ts:27`](../../src/app/api/data-room/route.ts))
 
 Keys live in an **in-process `Map`** ([`rate-limit.ts:69-96`](../../src/lib/security/rate-limit.ts)), are swept once the window expires, and are **never written to a database and never associated with a submitted email**. They vanish when the serverless instance cycles. Note that IP is still personal data under DPDP even when held this briefly — and that Vercel's own request logging captures IPs independently of this code (see §3).

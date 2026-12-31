@@ -117,10 +117,16 @@ Everything in the first list must be checkable in this repository. Everything in
 
 **Headline:** Everything you need to evaluate Orgofin.
 **Sub-headline:** Our deck and one-pager are here. Financial projections come from a founder, in person.
-**Form helper text:** Enter your email and firm name — we'll follow up personally, not with an autoresponder.
+**Form helper text:** Enter your email and firm name — a founder will follow up personally.
 **Form fields:** Full name · Work email · Firm / Fund · Check size _(optional)_
 **Button:** Request Access
 **Success message:** Request received — the room is open below. A founder will follow up within 48 hours.
+**With the email check on** (off today):
+
+- After submitting: Check your inbox. We sent a link to {address}. It works once, for 30 minutes. / Nothing there? Look in your spam folder, or go back and try again.
+- Arriving from the link: Your link is ready. **Button:** Open the data room
+- Email subject: Your link to the Orgofin data room
+
 **On-request documents** (projections): A founder will send this to you.
 **Pending-documents note** _(shown while founder-supplied files are still being prepared)_: The first documents are being finalized by the founding team. Your request is registered — a founder will follow up within 48 hours.
 **Link-expiry note** _(shown when downloads are live)_: Download links are valid for 15 minutes. Re-submit the form any time for fresh links.
