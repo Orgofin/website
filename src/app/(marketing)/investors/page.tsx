@@ -11,9 +11,9 @@ import {
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
-  title: "Investors — Category-Defining Enterprise AI, India-First",
+  title: "Investors: the case for one company record",
   description:
-    "Orgofin is building the Company Brain and Agent-as-a-Service platform for a $500B+ market. See our thesis, market sizing, moats, and roadmap.",
+    "Why now, how big the market is, who else is in it, and the order we plan to build in. Orgofin is pre-launch.",
   path: "/investors",
 });
 

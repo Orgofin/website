@@ -65,8 +65,8 @@ Everything in the first list must be checkable in this repository. Everything in
 
 ## 6. Investors (`/investors`)
 
-**SEO title:** Investors — Orgofin | Category-Defining Enterprise AI, India-First
-**Meta description:** Orgofin is building the Company Brain and Agent-as-a-Service platform for a $500B+ market. See our thesis, market sizing, moats, and roadmap.
+**SEO title:** Investors: the case for one company record
+**Meta description:** Why now, how big the market is, who else is in it, and the order we plan to build in. Orgofin is pre-launch.
 
 **Hero headline:** We're not pitching a feature. We're pitching a category.
 **Hero sub-headline:** Company Brain plus Agent-as-a-Service — a $500B+ addressable market moving from fragmented tools to unified intelligence.
@@ -116,7 +116,7 @@ Everything in the first list must be checkable in this repository. Everything in
 > **Revised 2026-07-15 with the resolved E11.1.4 gating decision** (email-gated, instant unlock — see PRD §22.6 and the backlog). Two changes from the original draft: the sub-headline no longer promises a **financial model** (content discipline: diligence-grade material is shared 1:1 from a founder-controlled room, never from the website), and the success message reflects that documents unlock immediately rather than after founder approval. The founder-follow-up commitment is retained.
 
 **Headline:** Everything you need to evaluate Orgofin.
-**Sub-headline:** Our deck and one-pager are here. Financial projections come from a founder, in person.
+**Sub-headline:** Our deck is here. The one-pager is on its way, and financial projections come from a founder, in person. _(Change when the one-pager is uploaded.)_
 **Form helper text:** Enter your email and firm name — a founder will follow up personally.
 **Form fields:** Full name · Work email · Firm / Fund · Check size _(optional)_
 **Button:** Request Access
