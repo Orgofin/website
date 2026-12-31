@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { ThreadField } from "@/components/record/ThreadField";
@@ -68,12 +70,19 @@ export default function HrPayrollPage() {
 
       <ThreadField aria-labelledby="compliance-title">
         <Container className="grid grid-cols-1 gap-x-16 gap-y-10 py-20 md:py-32 lg:grid-cols-12">
-          <SectionHeading
-            id="compliance-title"
-            title="The parts nobody wants to get wrong."
-            subtitle="Indian payroll is mostly rules. We are designing for them from the first version, because adding them later is how spreadsheets survive."
-            className="lg:col-span-4"
-          />
+          <div className="lg:col-span-4">
+            <SectionHeading
+              id="compliance-title"
+              title="The parts nobody wants to get wrong."
+              subtitle="Indian payroll is mostly rules. We are designing for them from the first version, because adding them later is how spreadsheets survive."
+            />
+            <Link
+              href="/payroll-calculator"
+              className="link text-body-lg mt-6 inline-block"
+            >
+              Try the PF, ESI and gratuity calculator
+            </Link>
+          </div>
           <RuledList items={COMPLIANCE} className="lg:col-span-8" />
         </Container>
       </ThreadField>

@@ -15,21 +15,22 @@ Owns: the full route list, per-page section breakdown, header/footer nav structu
 
 ## 1. Sitemap
 
-| Route                  | Page                                  | Status                     |
-| ---------------------- | ------------------------------------- | -------------------------- |
-| `/`                    | Home                                  | Live                       |
-| `/hr-payroll`          | HR & Payroll, then the planned CRM    | Live (new 2026-12-29)      |
-| `/company-brain`       | Company Brain, and what agents may do | Live, absorbed `/platform` |
-| `/security`            | Security                              | Live                       |
-| `/vision`              | Vision, with all eight products       | Live, absorbed `/products` |
-| `/about`               | About, with `#careers`                | Live, absorbed `/careers`  |
-| `/contact`             | Contact                               | Live                       |
-| `/investors`           | Investor overview                     | Live                       |
-| `/investors/data-room` | Data room                             | Live, gated, `noindex`     |
-| `/waitlist/thank-you`  | Confirmation                          | Live, `noindex`            |
-| `/privacy`, `/terms`   | Legal                                 | Live                       |
-| `/team`                | Founders                              | Blocked on founder input   |
-| `/partners`, `/blog`   | Partner channel, compliance writing   | Planned                    |
+| Route                  | Page                                  | Status                         |
+| ---------------------- | ------------------------------------- | ------------------------------ |
+| `/`                    | Home                                  | Live                           |
+| `/hr-payroll`          | HR & Payroll, then the planned CRM    | Live (new 2026-12-29)          |
+| `/payroll-calculator`  | PF, ESI and gratuity calculator       | Live on `dev` (new 2026-12-31) |
+| `/company-brain`       | Company Brain, and what agents may do | Live, absorbed `/platform`     |
+| `/security`            | Security                              | Live                           |
+| `/vision`              | Vision, with all eight products       | Live, absorbed `/products`     |
+| `/about`               | About, with `#careers`                | Live, absorbed `/careers`      |
+| `/contact`             | Contact                               | Live                           |
+| `/investors`           | Investor overview                     | Live                           |
+| `/investors/data-room` | Data room                             | Live, gated, `noindex`         |
+| `/waitlist/thank-you`  | Confirmation                          | Live, `noindex`                |
+| `/privacy`, `/terms`   | Legal                                 | Live                           |
+| `/team`                | Founders                              | Blocked on founder input       |
+| `/partners`, `/blog`   | Partner channel, compliance writing   | Planned                        |
 
 **Redirects (308, in `next.config.ts`):** `/platform` → `/company-brain`, `/products` → `/hr-payroll`, `/careers` → `/about#careers`. Permanent: never reuse those paths for something else. `e2e/smoke.spec.ts` tests them.
 
@@ -43,16 +44,17 @@ Four links and one button, no dropdowns. The mobile menu adds Vision and Contact
 
 ## 3. Pages & Sections
 
-| Page              | Sections                                                                                                                                                                                                                            |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Home**          | Tell it once (choose an event, five papers change) → the same person typed six times → Asha's Monday (stops until the reader approves) → ask why → HR and payroll first → CRM next → the drawer → what is true today → early access |
-| **HR & Payroll**  | A payslip that explains itself → seven stages → the compliance nobody wants to get wrong → CRM next → early access                                                                                                                  |
-| **Company Brain** | A handover note → ask why → what it is designed to remember → what agents may do, and where they stop → early access                                                                                                                |
-| **Security**      | A redacted record → true of this website today → designed into the product → links to privacy and contact → early access                                                                                                            |
-| **Vision**        | The order of work → the whole drawer → early access                                                                                                                                                                                 |
-| **About**         | Four tools → why → why India first → hiring → early access                                                                                                                                                                          |
-| **Contact**       | Six routed `mailto:` channels, no form (see Design Decisions)                                                                                                                                                                       |
-| **Investors**     | Why now → market → competitors → moats → roadmap → investor access. No company projections                                                                                                                                          |
+| Page                   | Sections                                                                                                                                                                                                                            |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home**               | Tell it once (choose an event, five papers change) → the same person typed six times → Asha's Monday (stops until the reader approves) → ask why → HR and payroll first → CRM next → the drawer → what is true today → early access |
+| **HR & Payroll**       | A payslip that explains itself → seven stages → the compliance nobody wants to get wrong → CRM next → early access                                                                                                                  |
+| **Payroll calculator** | One salary in; PF, ESI and gratuity out, a reason under each figure → the rules it uses → what it leaves out → early access                                                                                                         |
+| **Company Brain**      | A handover note → ask why → what it is designed to remember → what agents may do, and where they stop → early access                                                                                                                |
+| **Security**           | A redacted record → true of this website today → designed into the product → links to privacy and contact → early access                                                                                                            |
+| **Vision**             | The order of work → the whole drawer → early access                                                                                                                                                                                 |
+| **About**              | Four tools → why → why India first → hiring → early access                                                                                                                                                                          |
+| **Contact**            | Six routed `mailto:` channels, no form (see Design Decisions)                                                                                                                                                                       |
+| **Investors**          | Why now → market → competitors → moats → roadmap → investor access. No company projections                                                                                                                                          |
 
 HR leads and CRM follows on every page that lists products (founder decision, 2026-12-29). The wider set of products is always the ending, never the opening.
 
@@ -72,6 +74,7 @@ Three columns: Product, Company, Legal. It links every indexable page, so nothin
 
 ## 6. Internal Linking
 
+- `/hr-payroll` and the footer link to `/payroll-calculator`. It stays out of the header: it is a door in from search, not a step in deciding.
 - Home links to `/company-brain`, `/hr-payroll` and `/vision` from the section that introduces each.
 - Every page except legal, contact and the data room ends on `CTABand`. The header button goes to `/#waitlist`.
 - `e2e/smoke.spec.ts` follows every internal link and anchor.

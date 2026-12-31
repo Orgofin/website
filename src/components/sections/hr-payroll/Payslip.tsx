@@ -1,6 +1,6 @@
+import { PayLine } from "@/components/record/PayLine";
 import { Knot } from "@/components/record/ThreadField";
 import { StatusMark } from "@/components/ui/StatusMark";
-import { cn } from "@/lib/utils";
 
 type Line = { label: string; amount: string; from: string };
 
@@ -56,10 +56,15 @@ export function Payslip() {
         </figcaption>
         <dl className="mt-6">
           {EARNINGS.map((line) => (
-            <PayLine key={line.label} line={line} />
+            <PayLine key={line.label} {...line} />
           ))}
           {DEDUCTIONS.map((line, i) => (
-            <PayLine key={line.label} line={line} deducted first={i === 0} />
+            <PayLine
+              key={line.label}
+              {...line}
+              amount={`−${line.amount}`}
+              first={i === 0}
+            />
           ))}
           <div className="border-fg mt-3 flex items-baseline justify-between gap-4 border-t-2 pt-4">
             <dt className="text-heading-lg width-heading">Paid to her bank</dt>
@@ -73,33 +78,5 @@ export function Payslip() {
         <StatusMark status="building" />
       </div>
     </figure>
-  );
-}
-
-function PayLine({
-  line,
-  deducted = false,
-  first = false,
-}: {
-  line: Line;
-  deducted?: boolean;
-  first?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "border-border flex items-baseline justify-between gap-4 border-t py-2.5",
-        first && "border-fg",
-      )}
-    >
-      <dt>
-        <span className="text-body-md block">{line.label}</span>
-        <span className="text-body-sm text-accent block">{line.from}</span>
-      </dt>
-      <dd className="text-mono-md font-mono tabular-nums">
-        {deducted ? "−" : ""}
-        {line.amount}
-      </dd>
-    </div>
   );
 }

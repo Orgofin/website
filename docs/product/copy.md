@@ -49,6 +49,16 @@ The payroll approval threshold (₹10 lakh) and the agent list come from [`ai-ag
 
 The seven stages come from [`hrms.md`](../../.claude/knowledge/hrms.md). They are presented as scope, because module-level status is unconfirmed.
 
+## 3a. Payroll Calculator (`/payroll-calculator`)
+
+**Headline:** One salary. PF, ESI and gratuity.
+**Lead:** Type it once. Every answer says which rule it came from, so you can check our working.
+**Closing:** Now imagine nobody had to type it.
+
+The rules and their evidence are in [`payroll-rules.md`](./payroll-rules.md).
+
+---
+
 ## 4. Security (`/security`)
 
 **Headline:** Ask us hard questions about payroll data.
