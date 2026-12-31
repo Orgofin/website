@@ -21,7 +21,8 @@ export function Logo({ drawn = false }: LogoProps) {
       viewBox="0 0 130 40"
       width={130}
       height={40}
-      className="text-fg shrink-0"
+      // The narrowest phones also fit a button and the menu beside it.
+      className="text-fg shrink-0 max-[389px]:h-8.5 max-[389px]:w-auto"
     >
       <g transform="scale(.4)">
         <path

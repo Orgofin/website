@@ -66,7 +66,7 @@ export function Navbar({
     <header className="bg-page border-border sticky top-0 z-[var(--z-header)] w-full border-b">
       <Container>
         <nav
-          className="flex h-[4.5rem] items-center justify-between gap-6"
+          className="flex h-[4.5rem] items-center justify-between gap-3 sm:gap-6"
           aria-label="Primary"
         >
           <Link href="/" aria-label="Orgofin home" onPointerEnter={redrawLogo}>
