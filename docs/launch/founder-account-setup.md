@@ -92,11 +92,11 @@ Do them in this order. It is not arbitrary — each step either unblocks the nex
 
 **Register:** prerequisite for C3; **also closes A5** · **Time:** ~20 min
 
-**Why this comes before the card check.** [`founder-inputs.md`](./founder-inputs.md) A5 records that the site currently emits `twitter:creator` as `@orgofin`, which is an **assumed** handle, not a confirmed account. Verifying how a card renders for a handle nobody has claimed proves nothing — and if someone else holds it, every shared link attributes the site to them. Claim the handles first.
+**Why this comes before the card check.** [`founder-inputs.md`](./founder-inputs.md) A5 records that no handle is confirmed. The site credited `@orgofin` until 2026-12-31, which was a guess, and now credits nobody. Claim the handles first, so the card check covers the finished card.
 
 **Steps**
 
-1. **X / Twitter** — claim or confirm the handle. If `@orgofin` is unavailable, the chosen handle must be written to `siteConfig.twitterHandle` in [`../../src/lib/seo/site.ts`](../../src/lib/seo/site.ts), which is engineering's job — tell us the handle and we will ship it. **Do not leave a handle in the code that nobody owns.**
+1. **X / Twitter** — claim or confirm the handle. If `@orgofin` is unavailable, the chosen handle must be added to `siteConfig` in [`../../src/lib/seo/site.ts`](../../src/lib/seo/site.ts), which is engineering's job — tell us the handle and we will ship it. **Do not leave a handle in the code that nobody owns.**
 2. **LinkedIn** — create the company Page. This is the higher-value one for an investor-facing site, and it is also what the Post Inspector in step 4 needs.
 3. Report both handles back so A5 can be closed in the code.
 
@@ -108,7 +108,7 @@ Do them in this order. It is not arbitrary — each step either unblocks the nex
 
 **Register:** C3 · **Unblocks:** P-02 · **Time:** ~10 min
 
-**What is already done.** Engineering has verified the tags and the image are correct and serving — `og/default.png` at 1200×630, absolute URLs, `200` on the apex. What _cannot_ be verified from outside is how each platform actually **renders** it, because every debugger requires a logged-in account.
+**What is already done.** Engineering has verified the tags and the image are correct and serving — one image per main page at 1200×630 (`public/og/`), absolute URLs, `200` on the apex. What _cannot_ be verified from outside is how each platform actually **renders** it, because every debugger requires a logged-in account.
 
 **Prerequisites:** step 3.
 

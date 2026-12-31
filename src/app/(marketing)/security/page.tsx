@@ -16,6 +16,7 @@ export const metadata = createMetadata({
   description:
     "How this website handles your data today, and how the product is being designed to handle payroll data: residency, consent, audit trails and approvals.",
   path: "/security",
+  image: "/og/security.png",
 });
 
 /** Facts about THIS website. Each is verifiable in the code; see

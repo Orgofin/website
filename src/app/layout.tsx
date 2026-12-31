@@ -61,7 +61,6 @@ export const metadata: Metadata = {
     title: siteConfig.title.default,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
-    creator: siteConfig.twitterHandle,
   },
   robots: { index: true, follow: true },
 };

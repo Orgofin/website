@@ -21,16 +21,16 @@ A **kolam**: the pattern drawn at the door each morning in South India. Five dot
 
 ## Files
 
-| Asset              | Path                                                                               | Notes                                                      |
-| ------------------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Mark, vector       | [`kolam/mark.svg`](./kolam/mark.svg)                                               | For designers, print and decks                             |
-| Mark and name      | [`kolam/lockup.svg`](./kolam/lockup.svg)                                           | As above                                                   |
-| Artwork in code    | [`logo-art.ts`](../../src/components/layout/logo-art.ts)                           | The source the site and every icon are drawn from          |
-| `Logo` component   | [`Logo.tsx`](../../src/components/layout/Logo.tsx)                                 | Inline, under 4 KB, coloured by tokens so it suits a theme |
-| Browser tab        | `src/app/icon.png`, `src/app/favicon.ico`                                          | White on a blue tile, so it reads on light and dark tabs   |
-| Phone home screens | `src/app/apple-icon.png`, `public/brand/icon-192.png`, `public/brand/icon-512.png` | Square, with room for the phone's own crop                 |
-| Search engines     | `public/brand/logo.png`                                                            | schema.org `Organization.logo`                             |
-| Share image        | `public/og/default.png`                                                            | 1200×630                                                   |
+| Asset              | Path                                                                               | Notes                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Mark, vector       | [`kolam/mark.svg`](./kolam/mark.svg)                                               | For designers, print and decks                                                         |
+| Mark and name      | [`kolam/lockup.svg`](./kolam/lockup.svg)                                           | As above                                                                               |
+| Artwork in code    | [`logo-art.ts`](../../src/components/layout/logo-art.ts)                           | The source the site and every icon are drawn from                                      |
+| `Logo` component   | [`Logo.tsx`](../../src/components/layout/Logo.tsx)                                 | Inline, under 4 KB, coloured by tokens so it suits a theme                             |
+| Browser tab        | `src/app/icon.png`, `src/app/favicon.ico`                                          | White on a blue tile, so it reads on light and dark tabs                               |
+| Phone home screens | `src/app/apple-icon.png`, `public/brand/icon-192.png`, `public/brand/icon-512.png` | Square, with room for the phone's own crop                                             |
+| Search engines     | `public/brand/logo.png`                                                            | schema.org `Organization.logo`                                                         |
+| Share images       | `public/og/*.png`                                                                  | 1200×630; default from this script, one per page from `scripts/build-share-images.mjs` |
 
 The files in `src/app/` are Next.js conventions: moving or renaming them removes the icon without an error.
 

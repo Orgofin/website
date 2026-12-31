@@ -13,6 +13,7 @@ export const metadata = createMetadata({
   description:
     "Good companies run on five tools that don’t know about each other. Why we are starting with Indian HR and payroll, and how we want to build.",
   path: "/about",
+  image: "/og/about.png",
 });
 
 /**
