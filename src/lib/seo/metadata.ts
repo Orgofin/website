@@ -8,7 +8,8 @@ export type CreateMetadataInput = {
   description?: string;
   /** Canonical path for this page, e.g. "/vision". Defaults to "/". */
   path?: string;
-  /** Absolute URL or root-relative path to the share image. */
+  /** Share image, root-relative. Pages with their own are listed in
+   *  scripts/build-share-images.mjs; the rest use the default. */
   image?: string;
   /** Exclude from search indexing (e.g. gated pages). */
   noindex?: boolean;
@@ -61,7 +62,6 @@ export function createMetadata({
       title: resolvedTitle,
       description,
       images: [imageUrl],
-      creator: siteConfig.twitterHandle,
     },
   };
 }

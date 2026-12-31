@@ -14,6 +14,7 @@ export const metadata = createMetadata({
   description:
     "Where Orgofin is going: HR and payroll, then CRM, then the whole company on one shared memory. Software does the routine work; people make the decisions.",
   path: "/vision",
+  image: "/og/vision.png",
 });
 
 /** The long narrative from docs/product/copy.md §5, in order. */

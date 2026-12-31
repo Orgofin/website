@@ -12,6 +12,7 @@ export const metadata = createMetadata({
   description:
     "One address for product questions, investors, partnerships, press and data requests. We reply within one to two business days.",
   path: "/contact",
+  image: "/og/contact.png",
 });
 
 /**

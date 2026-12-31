@@ -144,7 +144,7 @@ Reviewed 2026-07-18 on `dev`; **blockers reconciled 2026-07-19** — all three (
 
 ## Future Improvements
 
-- Dynamic OG image route (per-page share images) to replace the single static asset.
+None planned. (Per-page share images shipped 2026-12-31.)
 
 ## TODO
 
