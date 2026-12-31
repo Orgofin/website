@@ -36,6 +36,8 @@ describe("globals.css materials", () => {
       );
       expect(missing, field).toEqual(allowed);
     }
+    const dark = names(block(':root[data-theme="dark"] {'));
+    expect([...page].filter((n) => !dark.has(n))).toEqual([]);
   });
 });
 

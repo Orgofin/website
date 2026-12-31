@@ -58,7 +58,7 @@ HR stages and the eight suites, with their status. Any page that states a produc
 ## Design Decisions
 
 - **Semantic utilities only.** Primitive colours aren't exposed as Tailwind utilities, so a component can't reach past the semantic layer.
-- **Fields, not themes.** See [`design-system.md`](../../.claude/context/design-system.md) §2.
+- **Fields and themes are both token values.** Components don't branch on either. See [`design-system.md`](../../.claude/context/design-system.md) §2.
 
 ## Current Status
 

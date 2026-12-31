@@ -354,7 +354,8 @@ const sections: LegalDocumentSection[] = [
           banner with two equally easy choices &mdash; accept, or essential
           only. Choose essential only and no analytics script runs and no Google
           cookie is ever set. We remember your choice in your own browser so we
-          don&rsquo;t ask again.
+          don&rsquo;t ask again. If you use the dark theme switch, that choice
+          is kept the same way. Neither is sent to us.
         </LegalParagraph>
         <LegalParagraph>
           <strong className="text-fg">Change your mind any time.</strong>{" "}

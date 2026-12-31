@@ -32,7 +32,7 @@ export function SuiteDrawer({ className }: { className?: string }) {
             // Each row shows the face of the folder in front of it, so the row
             // under an open (ink) folder is ink too.
             className={cn(
-              "group open:[&+details>summary]:bg-fg open:[&+details>summary]:border-fg",
+              "group open:[&+details>summary]:bg-ink-field open:[&+details>summary]:border-ink-field",
             )}
           >
             <summary
@@ -44,9 +44,9 @@ export function SuiteDrawer({ className }: { className?: string }) {
             >
               <span
                 className={cn(
-                  "bg-page border-fg group-open:bg-fg group-open:text-page hover:bg-surface relative -mb-0.5 block w-fit border-2 border-b-0 px-4 py-2 transition-colors sm:px-6",
+                  "bg-page border-fg group-open:field-ink hover:bg-surface relative -mb-0.5 block w-fit border-2 border-b-0 px-4 py-2 transition-colors sm:px-6",
                   planned && "border-border-strong border-dashed",
-                  "group-open:border-fg group-open:border-solid",
+                  "group-open:border-ink-field group-open:border-solid",
                   TAB[i],
                 )}
               >
