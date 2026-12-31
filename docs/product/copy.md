@@ -255,6 +255,10 @@ Merged into §10 on 2026-12-29. `/careers` redirects to `/about#careers`.
 
 **Headline:** Got it. You only had to tell us once.
 **Body:** You’re on the list. We will write when there is something real to try.
+**Question (added 2026-12-31):** One question: what goes wrong on payday? Pick the closest and add a line or two. It opens an email to us, and it helps decide what we build first.
+**Answers:** Someone joined or left mid-month / The PF or ESI numbers don’t match / Attendance and leave arrive late / Everyone asks what a deduction is / Something else
+
+Each answer opens a pre-filled email, so nothing new is stored by the website. It keeps the promise made on `/hr-payroll`.
 
 ---
 
