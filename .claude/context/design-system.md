@@ -46,13 +46,22 @@ Four colours, one job each.
 
 ### Fields
 
-There is one theme and three fields: the page, `field-ink` and `field-red`. A field utility re-points the semantic tokens for everything inside it, so a button, link or input is written once and is correct on all three. Never write a per-field colour override in a component; if something looks wrong on a field, fix the field's token.
+There are three fields: the page, `field-ink` and `field-red`. A field utility re-points the semantic tokens for everything inside it, so a button, link or input is written once and is correct on all three. Never write a per-field colour override in a component; if something looks wrong on a field, fix the field's token.
 
 `sheet` is white paper with a hairline and the one shadow in the system. Use it for documents, not as a general card.
 
+### Dark theme
+
+**The desk goes dark; the papers stay paper.** Light is the default, and dark is a choice the visitor makes ([ADR-0003](../../docs/adr/0003-dark-theme.md)).
+
+- It is a set of token values in `globals.css` (`:root[data-theme="dark"]`), not a second set of styles. Don't write `dark:` in a component; the toggle's icon and the logo are the only exceptions.
+- A new colour token needs a value in both themes, and in `.sheet` if papers use it.
+- `field-ink` drops to near-black (`--ink-field`) so it still reads as its own field. Red does not change.
+- Something that is a document must use `sheet`, or it will go dark with the page.
+
 ### Contrast
 
-Body text at least 4.5:1, large text and control edges at least 3:1, on the surface it sits on. `--fg-subtle` is the tightest tier: check it on `--surface`, not only on white. A pair that computes to exactly 4.50 counts as failing, because it leaves no room for anything behind it. axe checks every route as rendered in CI.
+Body text at least 4.5:1, large text and control edges at least 3:1, on the surface it sits on. `--fg-subtle` is the tightest tier: check it on `--surface`, not only on white. A pair that computes to exactly 4.50 counts as failing, because it leaves no room for anything behind it. axe checks every route in both themes in CI.
 
 ## 3. Spacing and layout
 
@@ -151,5 +160,5 @@ Implemented on every route. The Cobalt Prime system it replaces is in git histor
 
 ---
 
-**Last Updated:** 2026-12-29 (rewritten for ADR-0002)
+**Last Updated:** 2026-12-30 (dark theme, ADR-0003)
 **Owner:** Orgofin Design/Engineering (TODO: assign a DRI)

@@ -6,6 +6,7 @@ import { ConsentBanner } from "@/components/consent";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { siteConfig } from "@/lib/seo/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo/structured-data";
+import { THEME_SCRIPT } from "@/lib/theme";
 
 import "./globals.css";
 
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
 
 // Mirrors the `--page` token (browser-chrome config needs the raw value).
 export const viewport: Viewport = {
-  colorScheme: "light",
+  colorScheme: "light dark",
   themeColor: "#FFFFFF",
 };
 
@@ -80,7 +81,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${anek.variable} ${geistMono.variable} h-full antialiased`}
+      // THEME_SCRIPT sets data-theme before React loads.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main-content"

@@ -8,6 +8,7 @@ import { useState } from "react";
 
 import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/layout/Logo";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -84,6 +85,8 @@ export function Navbar({
           </ul>
 
           <div className="flex items-center gap-2">
+            {/* Phones have no room for it beside the button: it is in the menu. */}
+            <ThemeToggle className="max-sm:hidden" />
             {cta && (
               <Button asChild size="sm" className="max-[359px]:hidden">
                 <Link href={cta.href}>{cta.label}</Link>
@@ -103,7 +106,7 @@ export function Navbar({
                 </Button>
               </Dialog.Trigger>
               <Dialog.Portal>
-                <Dialog.Overlay className="bg-fg/60 fixed inset-0 z-[var(--z-overlay)]" />
+                <Dialog.Overlay className="bg-scrim fixed inset-0 z-[var(--z-overlay)]" />
                 <Dialog.Content className="bg-page data-[state=open]:animate-in data-[state=open]:slide-in-from-top-4 fixed inset-x-0 top-0 z-[var(--z-modal)] max-h-dvh overflow-y-auto px-5 pb-8 sm:px-8">
                   <Dialog.Title className="sr-only">Navigation</Dialog.Title>
                   <Dialog.Description className="sr-only">
@@ -111,6 +114,7 @@ export function Navbar({
                   </Dialog.Description>
                   <div className="flex h-[4.5rem] items-center justify-between">
                     <Logo />
+                    <ThemeToggle className="ml-auto sm:hidden" />
                     <Dialog.Close asChild>
                       <Button
                         variant="ghost"

@@ -46,10 +46,11 @@ What this makes easier, harder, or possible later — including honest trade-off
 
 - [ADR-0001: Frontend-First Architecture, No Dedicated Backend Yet](./0001-frontend-first-no-backend-yet.md)
 - [ADR-0002: "One Record" Redesign](./0002-one-record-redesign.md)
+- [ADR-0003: Dark Theme, With Paper Left as Paper](./0003-dark-theme.md)
 
 ## Current Status
 
-Two ADRs recorded.
+Three ADRs recorded.
 
 ## TODO
 
@@ -65,5 +66,5 @@ None.
 
 ---
 
-**Last Updated:** 2026-12-29 (ADR-0002)
+**Last Updated:** 2026-12-30 (ADR-0003)
 **Owner:** Orgofin Engineering (TODO: assign a DRI)

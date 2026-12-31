@@ -130,7 +130,7 @@ Listed in [`frontend-infrastructure.md`](../../docs/architecture/frontend-infras
 
 Deliberately minimal — this is a marketing/content site, not an authenticated application, and the architecture shouldn't reach for app-scale state tooling it doesn't need yet.
 
-- **Theme:** none. There is one (ADR-0002).
+- **Theme:** `data-theme` on `<html>` is the source of truth, read by CSS, set before paint by an inline script and changed by `ThemeToggle` ([`lib/theme`](../../src/lib/theme/index.ts), ADR-0003). No provider or context.
 - **Interactive sections** (the chosen event, the approval, the chosen phrase): local `useState`.
 - **Form state:** React Hook Form + Zod per form (`WaitlistForm`, `DemoRequestForm`, `PartnerApplicationForm`, `NewsletterInline`) — state lives inside each form component; no shared form store.
 - **Server-derived data** (live waitlist count for the social-proof counter, blog post listings): fetched directly in Server Components from Supabase at request/build time — no client data-fetching library (no React Query/SWR) since there's no authenticated, frequently-refetched surface yet.
@@ -191,5 +191,5 @@ Implemented. The routes are listed in [`information-architecture.md`](./informat
 
 ---
 
-**Last Updated:** 2026-12-29 (ADR-0002: record system, no theme, no animation library)
+**Last Updated:** 2026-12-30 (ADR-0003: dark theme)
 **Owner:** Orgofin Engineering (TODO: assign a DRI)

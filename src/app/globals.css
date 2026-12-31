@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@custom-variant dark ([data-theme="dark"] &);
+
 /*
  * Orgofin design tokens: the single source of truth for the token layer.
  * Rationale lives in .claude/context/design-system.md; the decision behind this
@@ -9,9 +11,10 @@
  * Primitive (raw, :root) → Semantic (role, re-scoped per field) → Tailwind utility.
  * Components consume SEMANTIC utilities only (bg-surface, text-fg, …).
  *
- * There is one theme. What varies is the FIELD a component sits on: white page,
- * ink, or ledger red. A `field-*` utility re-points the semantic tokens for its
- * subtree, so a button or a link is written once and is correct on all three.
+ * What varies is the FIELD a component sits on: page, ink, or ledger red. A
+ * `field-*` utility re-points the semantic tokens for its subtree, so a button
+ * or a link is written once and is correct on all three. The dark theme changes
+ * the page around the papers, never the papers: see "Dark theme" below.
  */
 
 /* The rupee sign on its own. Google files it under `latin-ext`, so without these
@@ -154,6 +157,8 @@
   --ink: #191615;
   --ledger-red: #a3201f;
   --thread-blue: #037ab8;
+  --ink-field: var(--ink); /* the page of a field-ink */
+  --scrim: rgb(25 22 21 / 0.6); /* behind an open dialog */
 
   /* Layering ladder (design-system.md §7). Fixed and portalled layers name a
      rung instead of picking a number. Every rung has a real consumer. */
@@ -193,6 +198,46 @@
   --ring: var(--ink);
 }
 
+/* Dark theme: the desk goes dark, the papers stay paper. They are dimmed a
+   little so they don't glare, and the ink field drops to near-black so it still
+   reads as a separate field. Red is the same in both themes. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: var(--ink);
+  --surface: #262120;
+  --surface-raised: #262120;
+  --border: #453f3c;
+  --border-strong: #77706c;
+  --fg: #f7f4f3;
+  --fg-muted: #c6bdba;
+  --fg-subtle: #aea4a0;
+  --accent: #6cc2ef;
+  --accent-hover: #a6dbf6;
+  --accent-subtle: #10384d;
+  --thread: #3aa7e0;
+  --danger: #ffb27a;
+  --ring: var(--white);
+  --ink-field: #0c0a09;
+  --scrim: rgb(0 0 0 / 0.7);
+}
+
+[data-theme="dark"] .sheet {
+  color-scheme: light;
+  --page: #ebe5e2;
+  --surface: #e0d9d6;
+  --surface-raised: #f4f1f0;
+  --border: #cbc3c0;
+  --border-strong: #a79e9a;
+  --fg-muted: #544d4b;
+  --fg-subtle: #544d4b;
+  --accent: #025a88;
+}
+
+[data-theme="dark"] .field-ink {
+  --surface: #1f1b1a;
+  --surface-raised: #1f1b1a;
+}
+
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
@@ -208,11 +253,13 @@
   --color-thread: var(--thread);
   --color-danger: var(--danger);
   --color-ring: var(--ring);
+  --color-ink-field: var(--ink-field);
+  --color-scrim: var(--scrim);
 }
 
 /* Ink: the Company Brain. */
 @utility field-ink {
-  --page: var(--ink);
+  --page: var(--ink-field);
   --surface: #262120;
   --surface-raised: #262120;
   --border: #453f3c;

@@ -3,7 +3,7 @@
 > **Purpose:** Records why the website's identity, palette, navigation and story were replaced in December 2026, and what the replacement depends on.
 > **Applies to:** anyone proposing a visual, structural or messaging change to the site.
 
-**Status:** Accepted
+**Status:** Accepted. "One theme" superseded by [ADR-0003](./0003-dark-theme.md).
 **Date:** 2026-12-29
 
 ## Context
