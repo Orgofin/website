@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog } from "radix-ui";
-import { useState } from "react";
+import { type PointerEvent, useState } from "react";
 
 import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/layout/Logo";
@@ -41,6 +41,15 @@ function isActivePath(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/** Draws the logo again, unless it is still being drawn. */
+function redrawLogo(event: PointerEvent<HTMLElement>) {
+  for (const animation of event.currentTarget.getAnimations({
+    subtree: true,
+  })) {
+    if (animation.playState === "finished") animation.play();
+  }
+}
+
 /**
  * Site navigation. Solid at every scroll position: page content, including the
  * thread, passes behind it and must never read through (design-system.md §7).
@@ -60,8 +69,8 @@ export function Navbar({
           className="flex h-[4.5rem] items-center justify-between gap-6"
           aria-label="Primary"
         >
-          <Link href="/" aria-label="Orgofin home">
-            <Logo />
+          <Link href="/" aria-label="Orgofin home" onPointerEnter={redrawLogo}>
+            <Logo drawn />
           </Link>
 
           <ul className="ml-auto hidden items-center gap-8 lg:flex">

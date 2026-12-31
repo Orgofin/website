@@ -16,7 +16,7 @@ The experiment showed that the objection did not hold. If the desk goes dark and
 
 - **The page goes dark; a `sheet` stays paper,** dimmed slightly so it does not glare. Ledger red is the same in both themes.
 - **Light is the default for everyone.** The site does not follow the operating system. Dark is a choice made with the toggle, remembered in that browser (`localStorage`, `orgofin-theme`).
-- **Themes are token values only.** `:root[data-theme="dark"]` in `globals.css` re-points the semantic tokens. Components do not branch on the theme; the logo and the toggle's own icon are the exceptions.
+- **Themes are token values only.** `:root[data-theme="dark"]` in `globals.css` re-points the semantic tokens. Components do not branch on the theme; the toggle's own icon is the exception.
 - A small inline script sets the theme before the first paint, so a dark visit never flashes white.
 
 This supersedes only the "One theme" line of ADR-0002. Everything else there stands.

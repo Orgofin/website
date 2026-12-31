@@ -54,7 +54,7 @@ There are three fields: the page, `field-ink` and `field-red`. A field utility r
 
 **The desk goes dark; the papers stay paper.** Light is the default, and dark is a choice the visitor makes ([ADR-0003](../../docs/adr/0003-dark-theme.md)).
 
-- It is a set of token values in `globals.css` (`:root[data-theme="dark"]`), not a second set of styles. Don't write `dark:` in a component; the toggle's icon and the logo are the only exceptions.
+- It is a set of token values in `globals.css` (`:root[data-theme="dark"]`), not a second set of styles. Don't write `dark:` in a component; the toggle's icon is the only exception.
 - A new colour token needs a value in both themes, and in `.sheet` if papers use it.
 - `field-ink` drops to near-black (`--ink-field`) so it still reads as its own field. Red does not change.
 - Something that is a document must use `sheet`, or it will go dark with the page.
@@ -152,7 +152,7 @@ Implemented on every route. The Cobalt Prime system it replaces is in git histor
 ## References
 
 - [ADR-0002](../../docs/adr/0002-one-record-redesign.md)
-- [`docs/brand/brand-assets.md`](../../docs/brand/brand-assets.md): the delivered logo and its rules
+- [`docs/brand/brand-assets.md`](../../docs/brand/brand-assets.md): the logo and its rules
 
 ## Related Documents
 

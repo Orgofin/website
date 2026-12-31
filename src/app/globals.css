@@ -136,6 +136,18 @@
   --container-content: 1336px;
 
   --animate-sheet-in: sheet-in 520ms var(--ease-standard) both;
+  /* Eased at both ends, like a hand. The standard curve would finish most of
+     the line before the eye reached it. */
+  --animate-logo-draw: logo-draw 1800ms cubic-bezier(0.4, 0, 0.2, 1) both;
+
+  @keyframes logo-draw {
+    from {
+      stroke-dashoffset: 1.02;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
 
   /* A sheet unrolls downward, the way the thread travels. Clipping rather than
      moving matters: the thread measures these boxes while they animate. */

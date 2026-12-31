@@ -11,13 +11,14 @@ Owns the judgement: should this move, and why. Token values live in [`globals.cs
 
 ## The rule
 
-**One thing moves: the thread.** It draws as you read, and it moves again when you change something. Everything else on the page holds still.
+**One thing moves: the line.** On the page it is the thread, which draws as you read and moves again when you change something. In the logo it is the kolam. Everything else holds still.
 
 A new animation has to answer: what does the reader learn from the movement that they wouldn't learn from a still? "It adds polish" is not an answer.
 
 ## What that allows
 
 - **The thread drawing** with the scroll, or end to end when a choice changes the papers.
+- **The logo's line drawing** around its dots, once per visit in the header and again under the pointer. It shows what the mark means: one line, every dot. Nowhere else, and never on a loop.
 - **A sheet unrolling** when its content has just been replaced by the reader's choice. It clips rather than translates, because the thread measures the sheet while it animates.
 - **State feedback** on controls: colour or underline, at `--motion-fast`.
 
@@ -29,7 +30,7 @@ A new animation has to answer: what does the reader learn from the movement that
 
 ## Reduced motion
 
-With `prefers-reduced-motion`, the thread is simply complete and sheets change instantly. Nothing is hidden or lost. This is handled once in `globals.css` and once in `ThreadField`.
+With `prefers-reduced-motion`, the thread and the logo are simply complete and sheets change instantly. Nothing is hidden or lost. This is handled once in `globals.css` and once in `ThreadField`.
 
 ## Without JavaScript
 
