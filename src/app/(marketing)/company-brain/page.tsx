@@ -12,7 +12,7 @@ import { createMetadata } from "@/lib/seo/metadata";
 export const metadata = createMetadata({
   title: "Company Brain: the memory under every record",
   description:
-    "The Company Brain is the shared memory Orgofin is designing: who changed what, when and why, across people, customers and money. How it is meant to work, and where people stay in charge.",
+    "The shared memory Orgofin is designing: who changed what, when and why. How it is meant to work, and where people stay in charge.",
   path: "/company-brain",
 });
 

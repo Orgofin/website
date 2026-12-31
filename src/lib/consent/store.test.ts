@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { CONSENT_STORAGE_KEY } from "@/lib/consent/config";
 import {
+  forgetConsent,
   getConsent,
   resetConsentCache,
   setConsent,
@@ -93,5 +94,18 @@ describe("consent store", () => {
     expect(getConsent()).toBe("granted");
     expect(listener).not.toHaveBeenCalled();
     unsubscribe();
+  });
+
+  it("forgets a decision and deletes only Google's cookies", () => {
+    setConsent("granted");
+    document.cookie = "_ga=1; path=/";
+    document.cookie = "_ga_ABC123=2; path=/";
+    document.cookie = "other=3; path=/";
+
+    forgetConsent();
+
+    expect(getConsent()).toBe("unset");
+    expect(localStorage.getItem(CONSENT_STORAGE_KEY)).toBeNull();
+    expect(document.cookie).toBe("other=3");
   });
 });

@@ -14,7 +14,7 @@ import { createMetadata } from "@/lib/seo/metadata";
 export const metadata = createMetadata({
   title: "Security: what is true today and what we are designing",
   description:
-    "How this website handles your data today, and how the Orgofin product is being designed to handle payroll data: data residency, DPDP consent, audit trails and approvals.",
+    "How this website handles your data today, and how the product is being designed to handle payroll data: residency, consent, audit trails and approvals.",
   path: "/security",
 });
 

@@ -43,11 +43,14 @@ Schema: [`20260715120000_create_data_room_requests.sql:20-27`](../../supabase/mi
 
 There is **deliberately no unique constraint on email** — a returning investor is a new row, so the same person may appear multiple times.
 
+**With the email check on** (built 2026-12-30, off today): the address is also sent to the email provider, and `data_room_access_links` holds a hash, two timestamps and a pointer to the request. It contains no personal data of its own and is deleted with the request. **Before it is turned on, the provider must be listed in §3 and on `/privacy`** ([runbook](../deployment/data-room-storage.md)).
+
 ### 1.3 IP addresses — transient, never persisted
 
 Client IP is read from `x-forwarded-for` (falling back to `x-real-ip`, then the literal `"unknown"`) at [`rate-limit.ts:131-138`](../../src/lib/security/rate-limit.ts) and used **only** as a rate-limit bucket key:
 
 - `waitlist:<ip>` — 5 requests/minute ([`api/waitlist/route.ts:23`](../../src/app/api/waitlist/route.ts))
+- `data-room-verify:<ip>` — 10 requests/5 minutes, and `data-room-email:<address>` — 3 links/hour, both only with the email check on. The second is keyed by the address itself, in the same short-lived memory.
 - `data-room:<ip>` — 5 requests/5 minutes ([`api/data-room/route.ts:27`](../../src/app/api/data-room/route.ts))
 
 Keys live in an **in-process `Map`** ([`rate-limit.ts:69-96`](../../src/lib/security/rate-limit.ts)), are swept once the window expires, and are **never written to a database and never associated with a submitted email**. They vanish when the serverless instance cycles. Note that IP is still personal data under DPDP even when held this briefly — and that Vercel's own request logging captures IPs independently of this code (see §3).
@@ -80,11 +83,12 @@ Worth stating explicitly, because it is unusually little and it is a selling poi
 
 ## 3. Processors and data flow
 
-| Processor    | Role                                                                              | Data it holds                                                                                      |
-| ------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| **Supabase** | Postgres database + private Storage bucket                                        | Both tables in full; the investor documents                                                        |
-| **Vercel**   | Hosting, serverless function execution, platform request logs, **Speed Insights** | Request metadata including **client IP**, independently of §1.3; plus the §1.5 performance timings |
-| **Google**   | Analytics (production only)                                                       | Cookie ID, IP, device/browser, the §1.4 events                                                     |
+| Processor    | Role                                                                              | Data it holds                                                                                                              |
+| ------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Supabase** | Postgres database + private Storage bucket                                        | Both tables in full; the investor documents                                                                                |
+| **Vercel**   | Hosting, serverless function execution, platform request logs, **Speed Insights** | Request metadata including **client IP**, independently of §1.3; plus the §1.5 performance timings                         |
+| **Google**   | Analytics (production only)                                                       | Cookie ID, IP, device/browser, the §1.4 events                                                                             |
+| **Sentry**   | Error reports from server-side code (production and preview)                      | Scrubbed error events: no IP, cookies, headers or form values ([`error-monitoring.md`](../operations/error-monitoring.md)) |
 
 Both tables are protected by row-level security with an **INSERT-only policy** for the public anon key and **no SELECT/UPDATE/DELETE policy at all**, so the key shipped to browsers cannot read either list back. Investor documents are served exclusively as 15-minute signed URLs minted server-side with the service-role key; the bucket is private and the service-role key never reaches the browser. Full rationale: [`../deployment/data-room-storage.md`](../deployment/data-room-storage.md).
 
@@ -113,6 +117,7 @@ How it works, and what it guarantees:
 
 - Consent is held in [`lib/consent/store.ts`](../../src/lib/consent/store.ts) (`localStorage` key `orgofin-analytics-consent`), with three states: `unset`, `granted`, `denied`. Only `unset` shows the banner, so a visitor who declines is never asked again.
 - [`GoogleAnalytics`](../../src/components/analytics/GoogleAnalytics.tsx) mounts only on `granted`. This is **prior consent, not opt-out**: with no decision or a declined one, no Google script is requested and **no `_ga` cookie is ever set** — verified in a browser, including that zero requests reach `googletagmanager.com` before acceptance.
+- **Withdrawing (added 2026-12-30):** the button in `/privacy` §10 forgets the choice, deletes the `_ga*` cookies and reloads, so nothing already loaded keeps running, and the banner asks again.
 - [`trackEvent`](../../src/lib/analytics/track.ts) independently no-ops unless consent is `granted`, so the guarantee doesn't rest on a component's mount condition.
 - Declining is exactly as easy as accepting (same size, same weight, adjacent), and nothing on the site is gated behind either answer.
 

@@ -209,6 +209,8 @@ const securityHeaders = [
 
 ### M-01 — Data Room access is self-asserted (no identity verification) · Medium (by design)
 
+> **Status 2026-12-30:** the email check recommended below is built and tested but **off** until an email provider is set up ([runbook](../deployment/data-room-storage.md)). This finding stays open until it is on.
+
 **Description.** The data-room gate unlocks documents the instant a visitor submits any syntactically valid name/email/firm. There is no email verification (magic link), no manual approval, and no allowlist. The gate's security value is _lead capture + friction_, not access control.
 
 **Evidence.** `src/lib/api/data-room.ts` inserts the lead then immediately calls `signDocuments()` and returns signed URLs. `DataRoomGate.tsx` swaps to the document list on the same response. The runbook (`docs/deployment/data-room-storage.md`) and PRD §22.6 record this as the **intended** E11.1.4 decision ("email-gated, instant unlock").
