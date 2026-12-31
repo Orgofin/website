@@ -15,6 +15,7 @@ export const metadata = createMetadata({
   description:
     "Why now, how big the market is, who else is in it, and the order we plan to build in. Orgofin is pre-launch.",
   path: "/investors",
+  image: "/og/investors.png",
 });
 
 /**

@@ -85,7 +85,7 @@ Listed in [`frontend-infrastructure.md`](../../docs/architecture/frontend-infras
 - Automatic AVIF/WebP negotiation via Next's built-in image pipeline; responsive `sizes` attributes matched to the `design-system.md` §9 breakpoint tokens.
 - Icons are inline SVG **components** (not `<img>`/`next/image`), so stroke color can be `currentColor` and follow the design-system's icon color rule (§6) — themeable, crisp at any DPI, zero network request.
 - The papers are HTML and CSS, not pictures of documents. The text in them is real, selectable and translatable.
-- One static share image, `public/og/default.png`.
+- One static share image per main page, `public/og/<page>.png`, built by `scripts/build-share-images.mjs` from the page's own headline and exhibit. Home and the legal pages use `default.png`.
 - Founder photos (Team page) and any blog imagery go through the same `next/image` pipeline — no exceptions for "it's just a headshot."
 
 ---

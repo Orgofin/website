@@ -15,6 +15,7 @@ export const metadata = createMetadata({
   description:
     "HR and payroll from the first job post to the final settlement, with PF, ESI, professional tax and TDS designed in. In development, not yet available.",
   path: "/hr-payroll",
+  image: "/og/hr-payroll.png",
 });
 
 const COMPLIANCE: readonly RuledItem[] = [

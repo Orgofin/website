@@ -10,8 +10,9 @@ import { env } from "@/env";
  * it). See docs/deployment/custom-domain-setup.md. `NEXT_PUBLIC_SITE_URL` is set
  * to this in Vercel Production; the fallback below keeps metadata correct in
  * builds where the var is unset. Attaching the DNS is still pending (E13.1.3).
- * TODO: confirm the real social handle; `@orgofin` is a placeholder, not a
- * verified account (never assert an unverified business fact).
+ * No social handle is published until a founder confirms the account is ours
+ * (docs/launch/founder-inputs.md A5): a guessed one credits every shared link
+ * to whoever owns it.
  */
 const FALLBACK_URL = "https://orgofin.com";
 
@@ -25,9 +26,8 @@ export const siteConfig = {
   description:
     "HR and payroll software for Indian companies, with CRM next. Change one record and every other one follows. In development; early access is open.",
   locale: "en_US",
-  /** Default social share image (a static asset until the dynamic OG route exists). */
+  /** Share image for pages without their own (scripts/build-share-images.mjs). */
   ogImage: "/og/default.png",
-  twitterHandle: "@orgofin",
   keywords: [
     "Orgofin",
     "HR software India",

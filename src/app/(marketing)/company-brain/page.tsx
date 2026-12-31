@@ -14,6 +14,7 @@ export const metadata = createMetadata({
   description:
     "The shared memory Orgofin is designing: who changed what, when and why. How it is meant to work, and where people stay in charge.",
   path: "/company-brain",
+  image: "/og/company-brain.png",
 });
 
 const REMEMBERS: readonly RuledItem[] = [

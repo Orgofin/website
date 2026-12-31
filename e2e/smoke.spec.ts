@@ -133,6 +133,32 @@ test("the data room's answer is on screen after submitting on a phone", async ({
   await expect(page.getByText("Check your inbox")).toBeInViewport();
 });
 
+test("every page has a working share image, and most have their own", async ({
+  request,
+}) => {
+  const seen = new Set<string>();
+  for (const route of ROUTES) {
+    const html = await (await request.get(route)).text();
+    const image =
+      /<meta property="og:image" content="(.*?)"/.exec(html)?.[1] ?? "";
+    const { pathname } = new URL(image);
+    const response = await request.get(pathname);
+    expect(response.status(), `${route}: ${pathname}`).toBe(200);
+    expect(response.headers()["content-type"]).toBe("image/png");
+    if (["/", "/privacy", "/terms"].includes(route)) {
+      expect(pathname).toBe("/og/default.png");
+    } else {
+      expect(pathname, `${route} needs its own share image`).not.toBe(
+        "/og/default.png",
+      );
+      expect(seen.has(pathname), `${pathname} is used twice`).toBe(false);
+      seen.add(pathname);
+    }
+    // No account is credited until a founder confirms one is ours (A5).
+    expect(html, route).not.toContain("twitter:creator");
+  }
+});
+
 test("titles and descriptions fit a search result", async ({ request }) => {
   const seen = new Set<string>();
   for (const route of ROUTES) {
