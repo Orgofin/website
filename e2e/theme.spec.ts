@@ -61,7 +61,8 @@ test("on a phone the toggle is in the menu", async ({ page }) => {
 
   const menu = page.getByRole("button", { name: "Open menu" });
   const box = await menu.boundingBox();
-  expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+  // Inside the 20px gutter, not merely on the screen.
+  expect(box!.x + box!.width).toBeLessThanOrEqual(340);
 
   await menu.click();
   await page.getByRole("switch", { name: "Dark theme" }).click();

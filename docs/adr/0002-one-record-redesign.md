@@ -39,7 +39,7 @@ Founder decisions, 2026-12-29:
 - **Harder:** the thread is routed from live layout, so any copy change can move it. `e2e/thread.spec.ts` checks at five widths that it never crosses text; that test must stay.
 - **Accepted:** people who prefer dark interfaces get a light site.
 - **Still limited by facts, not design:** there are no real product screens, founder names or customers to show. Every paper on the site is a labelled sample. Replace samples with real screens as soon as they exist.
-- **The delivered logo is unchanged.** Its blue is close to the thread blue; that is why the thread is that colour, not the other way round.
+- **The delivered logo is unchanged.** Its blue is close to the thread blue; that is why the thread is that colour, not the other way round. _Superseded 2026-12-31: the kolam replaced it ([brand assets](../brand/brand-assets.md))._
 
 ## References
 
