@@ -18,7 +18,17 @@ async function collisions(page: Page): Promise<string[]> {
       await new Promise((r) => setTimeout(r, 40));
     }
   });
-  await expect(page.locator("main section svg:empty")).toHaveCount(0);
+  // The sweep can outrun a slow engine, so stop at any field it left unmeasured.
+  // One that stays empty while it is on screen is a real failure.
+  const unmeasured = page.locator("main section svg:empty");
+  await expect
+    .poll(() =>
+      unmeasured.evaluateAll((fields) => {
+        fields[0]?.closest("section")?.scrollIntoView();
+        return fields.length;
+      }),
+    )
+    .toBe(0);
   return page.evaluate(() => {
     const hits: string[] = [];
     for (const path of document.querySelectorAll<SVGPathElement>(
@@ -118,6 +128,8 @@ test("leaving a page by a client-side navigation throws nothing", async ({
 }) => {
   // Next hides the outgoing page before removing it, so its sections report a
   // width of zero. Measuring that threw on every section until 2026-12-29.
+  // Wide enough for the header links to be out of the menu.
+  await page.setViewportSize({ width: 1280, height: 900 });
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route("**/api/waitlist", (route) =>
