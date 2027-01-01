@@ -59,7 +59,7 @@ export function LegalDocument({
             list is navigation, not a section of the document, and an <h2> here
             would sit in the outline as a peer of the real clauses. */}
         <nav aria-label="Contents" className="flex flex-col gap-3">
-          <Caption as="p" aria-hidden="true" className="uppercase">
+          <Caption as="p" aria-hidden="true">
             Contents
           </Caption>
           <ol className="flex flex-col gap-2">

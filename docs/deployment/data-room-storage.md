@@ -16,6 +16,20 @@ Owns the go-live procedure and the access model rationale for data-room file del
 - The service-role key is **server-only** (`SUPABASE_SERVICE_ROLE_KEY`, no `NEXT_PUBLIC_` prefix, used nowhere but `createSupabaseAdminClient` for storage signing).
 - Without the key (local, CI, previews without it), the room still works: leads are stored and documents render as "In preparation" — degraded, never broken.
 
+- **On-request documents** (`onRequest: true`, currently the financial projections) are listed but never served. A founder sends them after replying to the request. Don't upload them to the bucket: the founders decided on 2026-12-30 that these are sent in person, and that holds with the email check on too.
+
+## Turning on the email check
+
+Built 2026-12-30, **off by default**. When on, submitting the form emails a one-time link, and the documents open only from that link (30 minutes, one use). It closes audit M-01. Code: [`data-room-link.ts`](../../src/lib/api/data-room-link.ts). Do these in order; the setting comes last because the check fails closed.
+
+1. **Create a Resend account** ([resend.com](https://resend.com)) and verify `orgofin.com` as a sending domain by adding the DNS records it shows. Add a DMARC record too if there isn't one.
+2. **Apply the migration** `supabase/migrations/20261230120000_create_data_room_access_links.sql`.
+3. **Add the email provider to `/privacy`** ("Who else processes it") and to the [data inventory](../legal/data-processing-inventory.md) §3. It receives investors' email addresses, so this must be live first.
+4. **Set in Vercel:** `RESEND_API_KEY` (sending access only), `EMAIL_FROM` (for example `Orgofin <investors@orgofin.com>`), `SUPABASE_SERVICE_ROLE_KEY` if that environment lacks it, then `DATA_ROOM_VERIFY_EMAIL=true`. Redeploy.
+5. **Test with your own address:** the email arrives outside spam, the link opens the room, and using it again is refused.
+
+To turn it off, unset `DATA_ROOM_VERIFY_EMAIL` and redeploy. Links always point at `NEXT_PUBLIC_SITE_URL`, so on a preview without that variable they lead to orgofin.com.
+
 ## Go-live steps
 
 Do this per Supabase project (prod, and non-prod if you want preview/uat testing with real files):
@@ -36,10 +50,10 @@ Do this per Supabase project (prod, and non-prod if you want preview/uat testing
 ## Future Improvements
 
 - Move the document catalog from code to a Supabase table if the room grows beyond a handful of files (not before — two slots don't justify a CMS).
-- Consider magic-link email verification behind the same form if inbound volume or sensitivity grows (upgrade path recorded with the E11.1.4 decision).
 
 ## TODO
 
+- [ ] **Founders:** turn on the email check (steps above).
 - [ ] Apply the migration to **both** Supabase projects. _(Unconfirmed in either — required for the gate's lead insert to succeed; without it no signed URL is ever minted.)_
 - [x] Create the private `investor-data-room` bucket (**prod**). _(Founder, 2026-07-22.)_
 - [ ] Create the same bucket on the **non-prod** project — needed to verify on a preview deploy.
@@ -62,5 +76,5 @@ Do this per Supabase project (prod, and non-prod if you want preview/uat testing
 
 ---
 
-**Last Updated:** 2026-07-23 (prod-only provisioning recorded; preview-verification sequencing trap documented)
+**Last Updated:** 2026-12-30 (email check built, off until provisioned)
 **Owner:** Orgofin Engineering (TODO: assign a DRI)

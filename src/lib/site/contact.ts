@@ -16,6 +16,7 @@ export const CONTACT_EMAIL = "contact@orgofin.com";
  * no migration and no third PII collection point — see `docs/legal/
  * data-processing-inventory.md` for the two that do exist.
  */
-export function mailtoUrl(subject: string): string {
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+export function mailtoUrl(subject: string, body?: string): string {
+  const url = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+  return body ? `${url}&body=${encodeURIComponent(body)}` : url;
 }

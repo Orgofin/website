@@ -57,40 +57,119 @@ test.describe("smoke", () => {
   });
 });
 
-test.describe("theme", () => {
-  test("an explicit theme choice survives a reload", async ({ page }) => {
-    // Persistence is the whole point of the ThemeProvider + pre-hydration
-    // ThemeScript pair; if it regresses, the site flashes the wrong theme on
-    // every navigation and the bug reads as "flickering", not "not persisted".
-    await page.goto("/");
+test.describe("retired pages", () => {
+  // Merged in the 2026-12 redesign (ADR 0002). Old links must keep working.
+  for (const [from, to] of [
+    ["/platform", "/company-brain"],
+    ["/products", "/hr-payroll"],
+    ["/careers", "/about#careers"],
+  ] as const) {
+    test(`${from} permanently redirects to ${to}`, async ({
+      page,
+      request,
+    }) => {
+      const response = await request.get(from, { maxRedirects: 0 });
+      expect(response.status()).toBe(308);
+      await page.goto(from);
+      expect(page.url().endsWith(to)).toBe(true);
+    });
+  }
+});
 
-    // The control cycles light -> dark -> system; it is not a binary toggle, so
-    // a single click from `system` lands on `light` and changes nothing
-    // observable. Drive the cycle until dark is actually active instead of
-    // assuming which click does it — that keeps the test independent of the
-    // starting state and of the cycle's order.
-    const isDark = () =>
-      page.evaluate(() => document.documentElement.classList.contains("dark"));
-    // Scoped to the header: the footer renders a second, identical toggle, so
-    // an unscoped locator matches two elements and fails strict mode.
-    const toggle = page
-      .getByRole("banner")
-      .getByRole("button", { name: /^Theme:/ });
-
-    for (let i = 0; i < 3 && !(await isDark()); i++) {
-      await toggle.click();
-      await page.waitForTimeout(250);
+test("every internal link and anchor resolves", async ({ page, request }) => {
+  const seen = new Map<string, string>();
+  for (const route of ROUTES) {
+    await page.goto(route, { waitUntil: "domcontentloaded" });
+    const hrefs = await page
+      .locator("a[href]")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
+    for (const href of hrefs) {
+      if (href.startsWith("/") || href.startsWith("#")) {
+        seen.set(href.startsWith("#") ? route + href : href, route);
+      }
     }
-    expect(
-      await isDark(),
-      "cycling the theme control never reached the dark theme",
-    ).toBe(true);
+  }
+  for (const [href, foundOn] of seen) {
+    const [path, anchor] = href.split("#");
+    const response = await request.get(path || "/");
+    expect(response.status(), `${href} (linked from ${foundOn})`).toBe(200);
+    if (anchor) {
+      expect(await response.text(), `${href} (from ${foundOn})`).toContain(
+        `id="${anchor}"`,
+      );
+    }
+  }
+});
 
-    await page.reload();
-    expect(
-      await isDark(),
-      "the explicit dark choice was lost across a reload — the persisted value " +
-        "is not being applied by ThemeScript before first paint",
-    ).toBe(true);
-  });
+test("the investors page publishes no company projections", async ({
+  request,
+}) => {
+  // Founder decision, 2026-12-30: shared privately, never on a public page.
+  const html = await (await request.get("/investors")).text();
+  for (const figure of [
+    /\bARR\b/,
+    /LTV/,
+    /\bCAC\b/,
+    /\bNRR\b/,
+    /gross margin/i,
+  ]) {
+    expect(html).not.toMatch(figure);
+  }
+});
+
+test("the data room's answer is on screen after submitting on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  // Stubbed: this must never write a lead or send an email.
+  await page.route("**/api/data-room", (route) =>
+    route.fulfill({ status: 202, json: { emailSent: true } }),
+  );
+  await page.goto("/investors/data-room");
+  await page.getByLabel("Full name").fill("Test Person");
+  await page.getByLabel("Work email").fill("test@example.com");
+  await page.getByLabel("Firm / Fund").fill("Test Fund");
+  await page.getByRole("button", { name: "Request Access" }).click();
+  await expect(page.getByText("Check your inbox")).toBeInViewport();
+});
+
+test("every page has a working share image, and most have their own", async ({
+  request,
+}) => {
+  const seen = new Set<string>();
+  for (const route of ROUTES) {
+    const html = await (await request.get(route)).text();
+    const image =
+      /<meta property="og:image" content="(.*?)"/.exec(html)?.[1] ?? "";
+    const { pathname } = new URL(image);
+    const response = await request.get(pathname);
+    expect(response.status(), `${route}: ${pathname}`).toBe(200);
+    expect(response.headers()["content-type"]).toBe("image/png");
+    if (["/", "/privacy", "/terms"].includes(route)) {
+      expect(pathname).toBe("/og/default.png");
+    } else {
+      expect(pathname, `${route} needs its own share image`).not.toBe(
+        "/og/default.png",
+      );
+      expect(seen.has(pathname), `${pathname} is used twice`).toBe(false);
+      seen.add(pathname);
+    }
+    // No account is credited until a founder confirms one is ours (A5).
+    expect(html, route).not.toContain("twitter:creator");
+  }
+});
+
+test("titles and descriptions fit a search result", async ({ request }) => {
+  const seen = new Set<string>();
+  for (const route of ROUTES) {
+    const html = await (await request.get(route)).text();
+    const title = /<title>(.*?)<\/title>/.exec(html)?.[1] ?? "";
+    const description =
+      /<meta name="description" content="(.*?)"/.exec(html)?.[1] ?? "";
+    expect(title.match(/Orgofin/g), `${route}: ${title}`).toHaveLength(1);
+    expect(description.length, `${route}: ${description}`).toBeLessThan(161);
+    expect(description.length, route).toBeGreaterThan(50);
+    expect(seen.has(title), `duplicate title: ${title}`).toBe(false);
+    seen.add(title);
+  }
 });

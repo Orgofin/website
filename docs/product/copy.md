@@ -7,272 +7,93 @@
 
 ---
 
-## 0. Voice & Tone (quick reference)
+## 0. How to read this deck
 
-Flagged as missing in [`prd.md`](./prd.md) §20.4 — a short working version so copy across pages doesn't drift:
+Voice rules live in [`branding.md`](../../.claude/context/branding.md). Product facts and statuses live in [`products.ts`](../../src/lib/content/products.ts).
 
-- **Confident, not hype-y.** State facts plainly ("A 200-person company spends ₹1.5Cr/year on fragmented software") rather than adjectives ("incredible," "revolutionary").
-- **Short sentences. Then room to breathe.** Cinematic pacing — one idea per line, not paragraphs of persuasion.
-- **India-proud, globally ambitious.** Compliance depth is stated as an advantage, never apologized for or buried.
-- **Plain English before jargon.** "Company Brain" and "AGaaS" always get a one-sentence plain-language translation before or alongside the term — see Company Brain hero copy below.
-- **Show, don't sell.** Prefer the CEO Intelligence Agent vignette style (concrete, specific, almost boring in its detail) over adjectives about "the future of work."
+**Sections 1 to 5 were rewritten on 2026-12-29 ([ADR-0002](../adr/0002-one-record-redesign.md)).** The headlines and leads below are **written by engineering from documented facts, not by the founders**, and are open to change. Longer body copy lives with each page and isn't repeated here. The earlier copy is in git history before that date.
+
+> ⚠️ **Availability (founder statement, 2026-07-22).** Orgofin has no publicly available product. HR and payroll are in active development. Everything else, CRM included, is planned. No copy may say or imply otherwise.
+
+**Samples:** Asha Rao, R. Menon and Neem Street Foods are invented for the example papers, and every page that shows them says "sample". Their sums are unit-tested so the examples are at least correct.
 
 ---
 
 ## 1. Home (`/`)
 
-### Chapter 1 — The World Today
+**SEO title:** Orgofin: tell your company once
 
-**Headline:** Your company runs on twenty tools that have never met each other.
-**Sub-headline:** Payroll doesn't talk to accounting. Support doesn't talk to sales. And no one — not even your AI copilot — sees the whole picture.
-**Microcopy (scroll prompt):** Scroll to see the cost.
+| Section       | Headline                                     | Lead                                                                                                                                                                |
+| ------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero          | Tell your company once.                      | Orgofin is building connected software for Indian companies, starting with HR and payroll, then CRM. Change one thing, and every record that depends on it follows. |
+| The problem   | Today, you tell it six times.                | Same person, typed again for every system. One spells her name wrong. One reads 01/03 as the third of January, so her first payslip is wrong too.                   |
+| One morning   | Asha joins on Monday.                        | Here is the morning we are designing for. The typing does itself. The decision about money waits for a person, and this time that is you.                           |
+| Company Brain | Ask why, and it can tell you.                | The Company Brain is the shared memory under every record: who changed what, when, and why. It answers with its sources, so you can check it.                       |
+| HR first      | We are starting with payday.                 | It is the one job every company does every month and nobody is allowed to get wrong.                                                                                |
+| CRM next      | Then the people who pay you.                 | Our CRM comes next. It is planned around WhatsApp, because that is where Indian business already talks.                                                             |
+| The rest      | Then the rest of the company.                | One drawer, eight folders. Only the first is being built.                                                                                                           |
+| Status        | What is true today.                          | Two lists: true, and not yet.                                                                                                                                       |
+| Early access  | Be one of the first companies we build with. | Tell us where to write. We will be in touch when there is something real to try, and we will want to know what you think of it.                                     |
 
-### Chapter 2 — The Hidden Cost
+## 2. Company Brain (`/company-brain`)
 
-**Headline:** Fragmentation isn't an inconvenience. It's a line item.
-**Sub-headline:** A 200-person company spends $52,000–$220,000 a year — ₹1.5 crore or more — keeping tools that don't talk to each other.
-**Section copy (cost breakdown, condensed for visual treatment):**
+**Headline:** When people leave, the reasons shouldn’t.
+**Sections:** Ask why, and it can tell you · What it is designed to remember · Agents do the typing. People say yes.
 
-- HR & Payroll — $8,000–$24,000/yr
-- Finance — $2,400–$12,000/yr
-- Sales & CRM — $12,000–$60,000/yr
-- Customer Support — $6,000–$30,000/yr
-- Collaboration — $12,000–$36,000/yr
-- IT & Security — $8,000–$40,000/yr
-  **Kicker line:** Zero unified context. Every time.
+The payroll approval threshold (₹10 lakh) and the agent list come from [`ai-agents.md`](../../.claude/knowledge/ai-agents.md).
 
-### Chapter 3 — There Must Be A Better Way
+## 3. HR & Payroll (`/hr-payroll`)
 
-**Headline:** What if your company had one brain instead of twenty tools?
-**Sub-headline:** _(transition beat — kept to a single line, no body copy)_
+**Headline:** A payslip that can explain itself.
+**Sections:** Seven stages, one record · The parts nobody wants to get wrong · Then the people who pay you
 
-### Chapter 4 — Introducing Company Brain
+The seven stages come from [`hrms.md`](../../.claude/knowledge/hrms.md). They are presented as scope, because module-level status is unconfirmed.
 
-**Headline:** Meet the Company Brain.
-**Sub-headline:** One living map of your company — every employee, every invoice, every customer, every decision — connected, not siloed.
-**Section copy:** Not a dashboard. Not a data warehouse. A real-time graph that updates the moment anything happens in your business — so every question has an answer, instantly.
+## 3a. Payroll Calculator (`/payroll-calculator`)
 
-### Chapter 5 — Visualize the Company Brain
+**Headline:** One salary. PF, ESI and gratuity.
+**Lead:** Type it once. Every answer says which rule it came from, so you can check our working.
+**Closing:** Now imagine nobody had to type it.
 
-**Headline:** Everything connected. Nothing lost.
-**Sub-headline:** "Employee A approved Invoice B for Project C, billed to Customer D." One line most software can't draw. Company Brain draws it automatically.
-**Microcopy (interactive graph):** Click a node to see how it connects.
-
-### Chapter 6 — AI Agents
-
-**Headline:** Digital employees, not chatbots.
-**Sub-headline:** Orgofin agents don't wait to be asked. They work.
-**Section copy (the vignette):**
-Every morning, before you've opened your laptop, your CEO Intelligence Agent has already —
-
-- Flagged that payroll in Hyderabad rose 11%, traced to three hires approved last Tuesday
-- Noticed a key customer has gone quiet for six weeks, and drafted an outreach email
-- Spotted 23 days of inventory left on a critical SKU, and raised a draft purchase order
-- Prepared Thursday's board deck — from real numbers, not a template
-- Reminded an employee about overdue compliance training, before it became a problem
-
-This isn't automation. It's a company that runs on intelligence.
-
-**Orchestration diagram** _(added 2026-07-16; microcopy synthesized for the `AgentOrchestrationDiagram` (E9.3.4) — no diagram copy existed in the source PDF; agent names verbatim and functions near-verbatim from `.claude/knowledge/ai-agents.md` (source PDF §4.3), including the ₹10L human-in-the-loop example)_
-
-- **Lead-in:** No agent works alone.
-- **Flow:** A business request → **Orchestrator Agent** (Breaks the request into sub-tasks, delegates them, and synthesises the results.) → _delegates to_ → HR Operations Agent · Finance Agent · Sales Agent · Support Agent, each with its one-line function from the `ai-agents.md` named-agent table. The CEO Intelligence Agent is deliberately not a node — it is the vignette above (PRD §22 Ch.6 grounding).
-- **Caption:** Results come back as one synthesised output — with human approval checkpoints for high-stakes actions, like payroll runs above ₹10L.
-
-### Chapter 7 — Enterprise OS
-
-**Headline:** Stop paying for twenty apps. Start running on one brain.
-**Sub-headline:** Old way: Tally + Zoho + Keka + Slack + Jira, none of them speaking the same language. New way: Orgofin.
-**Closing line:** Enterprise software was built tool by tool. Orgofin was built brain first — the products came after.
-
-### Chapter 7.5 — Why We Win _(new chapter, per Strategy §5.1)_
-
-**Headline:** Everyone else connects tools. We started with the brain.
-**Sub-headline:** Zoho has 45+ products and no shared graph. Salesforce costs $150–300 a user and only sees your CRM. SAP takes ₹50L and a year to implement. Orgofin was never built that way.
-**Callout copy:** The fundamental difference: every competitor builds products, then tries to connect them. Orgofin builds the brain first — the products emerge from it.
-
-### Chapter 8 — Roadmap
-
-**Headline:** We start where the pain is worst.
-**Sub-headline:** Orgofin HRMS first — hire to retire, India compliance built in, not bolted on. Then Finance. Then CRM. Then everything else.
-**Module chips (sequence):** HRMS → Books → CRM → Desk → Workspace → Analytics → Company Brain API → Agent Marketplace → Enterprise OS
-
-### Chapter 8.5 — Why Now _(new chapter, per Strategy §5.2)_
-
-**Headline:** This is the moment fragmented software runs out of road.
-**Section copy:**
-
-- AI can finally run multi-step business work, not just answer questions.
-- India's GST, DPDP, and e-invoicing mandates are forcing 60 million SMEs to modernize.
-- The average company spends $3,500 per employee, per year, on tools that don't talk to each other.
-- No India-born company has tried to build the full stack since Zoho.
-  **Closing line:** The fragmented SaaS era is ending. We intend to be what replaces it.
-
-### Chapter 9 — Vision
-
-**Headline:** The Operating System for Every Company.
-**Sub-headline:** Windows became the OS for the PC. iOS became the OS for mobile. Orgofin is becoming the OS for the company itself.
-**Closing line:** We are not building another SaaS tool. We are building the last platform a company will ever need.
-**Link-out microcopy:** Read the full vision →
-
-### Chapter 10 — Waiting List
-
-**Headline:** Be early to the Company Brain.
-**Sub-headline:** Join founders and operators who are done paying for fragmentation.
-**CTA button:** Join the Waitlist
-**Form helper text:** No spam. Just early access, beta invitations, and founder updates.
-**Success message:** You're on the list. We'll be in touch before anyone else hears about this.
+The rules and their evidence are in [`payroll-rules.md`](./payroll-rules.md).
 
 ---
 
-## 2.0 Platform Overview (`/platform`) _(new page, 2026-07-20 — the Platform nav cluster's hub)_
+## 4. Security (`/security`)
 
-**SEO title:** Platform Overview — One Brain, Infinite Agents, Every Function | Orgofin
-**Meta description:** How Orgofin fits together: Company Brain as the unified data layer, autonomous AI agents on top of it, and 40+ modules across eight suites — with India-first compliance underneath.
+**Headline:** Ask us hard questions about payroll data.
+**Sections:** True of this website, today · Designed into the product
 
-**Hero headline:** One brain. Infinite agents. Every function. _(synthesized — "one brain, infinite agents" is the framing from `CLAUDE.md`'s mission line; "every function" from the one-line vision in [`company.md`](./company.md))_
-**Hero sub-headline:** Company Brain holds everything your company knows. Agents act on it. Forty-plus modules across eight suites are how you use it. Here's how the pieces fit together. _(synthesized; the "40+ modules across 8 functional suites" figure is verbatim from [`company.md`](./company.md)'s Company Snapshot)_
-
-The four body sections deliberately carry **no new copy** — each is the overview cut of a section that already exists in this deck, so the deep-dive pages stay canonical when they ship (IA §7):
-
-| Section (eyebrow)          | Source                                                                                                                                                           |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Layer one — the foundation | §2 hero sub-headline, "What it knows", "Real-time, not batch"                                                                                                    |
-| Layer two — the workforce  | §1 Ch.6 headline/sub-headline + orchestration lead-in, plus the named-agent roster from [`.claude/knowledge/ai-agents.md`](../../.claude/knowledge/ai-agents.md) |
-| Layer three — the surface  | §3 hero + a one-line summary, deep-linking to `/products` (teaser — the eight-suite grid lives canonically on `/products`, not here)                             |
-| Underneath all of it       | §4 hero + a one-line summary, deep-linking to `/security` (teaser — the three pillars live canonically on `/security`, not here)                                 |
-
-**Deliberately omitted:** §2's "Ask a real question" / Decision Intelligence deep-dives, and §1 Ch.6's CEO vignette (Home stays canonical for it — repeating it splits the ranking signal). §4's "Read our Privacy Policy" CTA **is now rendered** on `/security` (2026-07-24); its sibling "Talk to our team" stays omitted until `/contact` exists.
-
-**CTA:** Join the Waitlist
-
----
-
-## 2. Company Brain (`/company-brain`) _(**built 2026-07-21**)_
-
-**SEO title:** Company Brain — The Unified Intelligence Layer for Your Business | Orgofin
-**Meta description:** Company Brain is Orgofin's real-time knowledge graph connecting every employee, customer, invoice, and decision in your business — the foundation for AI agents that actually understand your company.
-
-**Hero headline:** One brain. Every part of your business.
-**Hero sub-headline:** Company Brain is a living, real-time map of your organization — not a dashboard you check, but a system that already knows.
-
-**Section — What it knows**
-**Headline:** It knows your business the way your best employee would — if they never forgot anything.
-**Body:** Every employee — role, skills, performance, compliance status. Every customer — lifecycle, invoices, tickets, contracts. Every transaction — mapped to cost centers and GST categories automatically. Every document — searchable by meaning, not just keywords. Every workflow — who approved what, when, and why. Every decision — with the reasoning behind it, not just the outcome.
-
-**Section — Real-time, not batch**
-**Headline:** A data warehouse tells you what happened last night.
-**Body:** Company Brain updates the instant anything happens — a hire, an invoice, a support ticket — so every answer is current, not stale.
-
-**Section — Context Engine**
-**Headline:** Ask a real question. Get a real answer.
-**Body:** "Why did our Bangalore payroll cost increase 12% last month?" No spreadsheets. No exports. The Context Engine pulls the exact subgraph, recent events, and history it needs — and answers it.
-
-**Section — Decision Intelligence**
-**Headline:** It gets smarter the longer you use it.
-**Body:** Company Brain learns your approval thresholds, your reporting preferences, your seasonal patterns. The longer you stay, the more it understands.
-
-**CTA:** See how agents use the Brain → _(links to Home Ch.6 / `/agents`)_ · Join the Waitlist
-
----
-
-## 3. Products (`/products`) _(**built 2026-07-20** · **availability corrected 2026-07-22**)_
-
-> ⚠️ **Correction — 2026-07-22 (founder statement, supersedes the earlier "Available Now" badges).** Orgofin has **no publicly available products**. The first product, **HRMS, is in active development**; every other suite is roadmap/vision. The prior badges below asserted availability that does not exist — a business-fact violation ([`CLAUDE.md`](../../CLAUDE.md) non-negotiable #1) — so the page and this deck now badge **HRMS as _In development_** and **all other suites as _On the roadmap_**. This reverses the "Available Now" outcome of the [`prd.md`](./prd.md) §19.4 MVP-vs-roadmap resolution (annotated there); the resolution's _structure_ (status declared at suite level only) stands, but the _values_ were wrong. The hero was also reframed away from "Every function your company needs / 40+ modules," which read as an availability claim.
-
-**Built with:** hero (pre-launch statement) + the one product in active development shown in depth (HRMS hire-to-retire lifecycle) + the eight suite one-liners below as the future ecosystem (suite-level _In development_/_On the roadmap_ badges). The HRMS lifecycle's seven phases are **not** from this deck — they are the documented module table in [`../../.claude/knowledge/hrms.md`](../../.claude/knowledge/hrms.md). Only HRMS gets a per-module breakdown (it's the one suite with a documented module list); the other seven stay at suite level. **Availability is asserted only at the suite level** — the HRMS lifecycle is framed as designed scope, not per-module live status, because `hrms.md` flags module-level MVP status as unconfirmed pending founder input. The §3 "Request a Demo" CTA is **deferred** until `/contact` exists; the page closes on the shared waitlist CTA.
-
-**SEO title:** Products — Building the Company Brain, Starting with India-First HRMS | Orgofin
-**Meta description:** Orgofin is pre-launch. Our first product, an India-first HRMS, is in active development — the wedge for a single Company Brain that later expands into Finance, CRM, and more. Here's what we're building and what's on the roadmap.
-
-**Hero headline:** We're not shipping forty products. We're building one brain.
-**Hero sub-headline:** Orgofin is pre-launch. Our first product — an India-first HRMS — is in active development. Everything beyond it is the roadmap that same Company Brain unlocks, not a shelf of things you can buy today.
-
-**Suite one-liners** (badge HRMS **In development**; every other suite **On the roadmap** — per the 2026-07-22 correction above, replacing the earlier Available/Roadmap split):
-
-- **HR & People — Orgofin HRMS** _(In development)_: Hire to retire, fully automated — India compliance from day one.
-- **Finance & Operations — Orgofin Books** _(On the roadmap)_: GST-native accounting that never needs a manual reconciliation again.
-- **Sales & Revenue — Orgofin CRM** _(On the roadmap)_: WhatsApp-native CRM that already knows the customer's billing history.
-- **Support & CX — Orgofin CX** _(On the roadmap)_: Support that sees the invoice, the contract, and the ticket — together.
-- **Collaboration — Orgofin Workspace** _(On the roadmap)_: Mail and chat that already understand your business, not just your inbox.
-- **IT & Security — Orgofin IT Ops** _(On the roadmap)_: Identity, device, and access management with India data residency.
-- **Data, AI & Automation — Orgofin Intelligence** _(On the roadmap)_: Analytics and automation that read the same brain as everything else.
-- **Compliance & Admin — Orgofin Governance** _(On the roadmap)_: GST e-invoicing, audit trails, and DPDP-ready consent management.
-
-**CTA:** Join the Waitlist · Request a Demo
-
----
-
-## 4. Security & Compliance (`/security`) _(new page, per Strategy §5; **built 2026-07-20**)_
-
-**Built with:** hero + the three trust pillars below (verbatim), plus a "compliance surface" section whose items are **not** from this deck — they are documented business facts from [`company.md`](./company.md) moat #3 (GST e-invoicing via IRP API, PF/ESI challans, TDS/Form 16 & 24Q, Aadhaar e-KYC, DPDP consent), corroborated by [`../../.claude/knowledge/hrms.md`](../../.claude/knowledge/hrms.md). **No security certifications (SOC 2, ISO 27001) are claimed** — none exist in the source material. The §4 CTAs below ("Read our Privacy Policy", "Talk to our team") are **deferred** until `/privacy` and `/contact` exist; the page closes on the shared waitlist CTA instead.
-
-**SEO title:** Security & Compliance — Data Residency, DPDP, and GDPR-Ready | Orgofin
-**Meta description:** Orgofin is built for India-first compliance — DPDP Act, GST e-invoicing, and data residency in India, UK, and US — with the same rigor we sell, applied to how we handle your data.
-
-**Hero headline:** Compliance isn't a feature we sell. It's how we operate.
-**Hero sub-headline:** If we're asking you to trust us with your company's data, we should show you exactly how we handle it.
-
-**Section — Data Residency**
-**Headline:** Your data stays where your business operates.
-**Body:** Dedicated infrastructure across India, UK, and US — because "the cloud" isn't a good enough answer for a payroll system.
-
-**Section — Regulatory approach**
-**Headline:** Built for DPDP. Ready for GDPR and CCPA.
-**Body:** India's Digital Personal Data Protection Act shaped Company Brain's architecture from day one — not retrofitted after a legal review.
-
-**Section — Access & audit**
-**Headline:** Every access, logged. Every action, attributable.
-**Body:** Full audit trails on every approval, every agent action, every document — because "who approved this and why" should never require a Slack search.
-
-**CTA:** Read our Privacy Policy · Talk to our team about your compliance requirements →
-
----
+Everything in the first list must be checkable in this repository. Everything in the second is a commitment and says so. **No certification is claimed**, because none exists.
 
 ## 5. Vision (`/vision`)
 
-**SEO title:** Our Vision — The Operating System for Every Company | Orgofin
-**Meta description:** Orgofin's long-term vision: just as Windows became the OS for the PC, Orgofin is becoming the Operating System for the company itself — one brain, infinite agents.
-
-**Hero headline:** The Operating System for Every Company.
-**Hero sub-headline:** Windows was the operating system for personal computers. iOS was the operating system for mobile. This is the operating system for companies.
-
-**Body (narrative, not a table):**
-We start with HR — the most complete, AI-native hire-to-retire platform built for India first.
-Then we expand — Finance, CRM, Support, Collaboration — until Company Brain replaces the vendor stack entirely.
-Then agents take over the busywork — a marketplace of thousands, built by us and by others.
-Eventually, Company Brain becomes a platform other developers build on — the way iOS became a platform other apps ran on.
-And eventually, Orgofin becomes what every mid-market company runs on, by default.
-
-**Closing section — Our Enduring Promise**
-**Headline:** We are not building another SaaS tool.
-**Body:** We are building the last platform a company will ever need — a brain that grows smarter with every employee hired, every invoice raised, every customer served, every decision made. The fragmented SaaS era is ending. The Company Brain era is beginning.
-
-**CTA:** Join the Waitlist · Read our Investor Overview →
+**Headline:** Every company deserves a good memory.
+**Sections:** In this order · The whole drawer
 
 ---
 
 ## 6. Investors (`/investors`)
 
-**SEO title:** Investors — Orgofin | Category-Defining Enterprise AI, India-First
-**Meta description:** Orgofin is building the Company Brain and Agent-as-a-Service platform for a $500B+ market. See our thesis, market sizing, moats, and roadmap.
+**SEO title:** Investors: the case for one company record
+**Meta description:** Why now, how big the market is, who else is in it, and the order we plan to build in. Orgofin is pre-launch.
 
 **Hero headline:** We're not pitching a feature. We're pitching a category.
 **Hero sub-headline:** Company Brain plus Agent-as-a-Service — a $500B+ addressable market moving from fragmented tools to unified intelligence.
 
 **Section — Why Now**
 **Headline:** The timing isn't a slide. It's the whole argument.
-**Body:** AI has crossed the threshold for reliable multi-step business automation. India's GST, DPDP, and e-invoicing mandates are forcing 60M+ SMEs to replace legacy tools. The average mid-market company spends $3,500 per employee per year on fragmented SaaS. Foundation models made context-aware agents affordable for the first time. No India-born company has attempted this since Zoho.
+**Body:** AI has crossed the threshold for reliable multi-step business automation. India's GST, DPDP, and e-invoicing mandates are forcing 60M+ SMEs to replace legacy tools. Foundation models made context-aware agents affordable for the first time. No India-born company has attempted this since Zoho.
 
 **Section — Market**
 **Headline:** $500B+ today. Nearly $1T by 2030.
-**Body:** Our serviceable market across India, UK, and US SMB/mid-market — HRMS, Finance, and Collaboration — is roughly $1.73B over the next three years. We're targeting $2–5M ARR in Year 1, $20–40M by Year 3, $100–200M by Year 5.
+**Body:** Our serviceable market across India, UK, and US SMB/mid-market — HRMS, Finance, and Collaboration — is roughly $1.73B over the next three years.
 
 > ✅ **Resolved 2026-07-14 (founder decision):** the headline figures above ($500B+ → ~$1T, SAM ~$1.73B, ARR targets) are approved for publication — [`prd.md`](./prd.md) §3.3 marks them consistent across both source tables. The **per-category TAM breakdown remains unpublished** until the two conflicting tables ([`prd.md`](./prd.md) §19.1) are reconciled — do not add a category table to `/investors` before then.
 
 **Section — Why We Win**
 **Headline:** Every competitor connects tools. We started with the brain.
-**Body (condensed teardown):** Zoho — no unified graph, no real agent layer. Salesforce — 10x the cost, CRM-only AI. SAP/Oracle — ₹50L+ implementations, SMB-hostile. Rippling — no India compliance, US-only.
+**Body (condensed teardown):** Zoho — dozens of apps, with agents added on top. Salesforce — 10x the cost, CRM-only AI. SAP/Oracle — ₹50L+ implementations, SMB-hostile. _(Rippling removed 2026-12-29: it offers hiring and statutory compliance in India.)_
 
 **Section — The Six Moats**
 **Headline:** Why this gets harder to copy, not easier, over time.
@@ -283,18 +104,18 @@ And eventually, Orgofin becomes what every mid-market company runs on, by defaul
 3. India compliance depth competitors won't easily replicate.
 4. Lock-in earned through value, not contracts.
 5. Agents that learn from every task they execute.
-6. A 350,000-strong Chartered Accountant network as a distribution channel.
+6. India's 350,000 Chartered Accountants as a potential distribution channel.
 
-**Section — Roadmap & Targets**
+**Section — Roadmap**
 **Headline:** The path from HRMS wedge to Enterprise OS.
-**Body (horizons):** H1 HRMS Wedge (0–12mo, $2–5M ARR) → H2 Full-Stack SMB OS (12–36mo, $20–40M ARR) → H3 AGaaS Platform (36–60mo, $100–200M ARR) → H4 Company Brain as Platform (5–8yr, $500M+ ARR) → H5 Enterprise OS (8–12yr, $1B+ ARR)
+**Body (horizons):** H1 HRMS Wedge (0–12mo) → H2 Full-Stack SMB OS (12–36mo) → H3 AGaaS Platform (36–60mo) → H4 Company Brain as Platform (5–8yr) → H5 Enterprise OS (8–12yr)
 
-**Section — Unit Economics** _(added 2026-07-14; headline + sub-headline synthesized — no unit-economics copy existed in the source PDF; table figures verbatim from [`prd.md`](./prd.md) §3.4, founder-approved for publication)_
-**Headline:** Unit economics built to compound.
-**Sub-headline:** The projected trajectory from wedge to platform. Forward-looking targets, not audited results.
-**Body:** the PRD §3.4 trajectory table (ACV, Gross margin, Payback period, NRR, CAC, LTV, LTV:CAC × Year 1/3/5), published as-is.
+**Section — Investor access** _(2026-12-30, replaces Unit Economics)_
+**Headline:** Our numbers come with a conversation.
+**Body:** Revenue targets and unit economics are projections for a product still being built, so we don’t publish them. Ask for access and a founder will take you through them.
+**CTA:** Request investor access
 
-**CTA:** Access the Investor Data Room →
+> **Founder decision, 2026-12-30: company projections are not published.** This supersedes the 2026-07-14 approval for ARR targets and unit economics. Market-size figures stay. The projections remain in [`prd.md`](./prd.md) §3. **Before they are sent to anyone, reconcile the payback period:** the stated 18/12/8 months contradict the CAC, contract value and margin, which imply about 5/3/2.
 
 ---
 
@@ -305,11 +126,18 @@ And eventually, Orgofin becomes what every mid-market company runs on, by defaul
 > **Revised 2026-07-15 with the resolved E11.1.4 gating decision** (email-gated, instant unlock — see PRD §22.6 and the backlog). Two changes from the original draft: the sub-headline no longer promises a **financial model** (content discipline: diligence-grade material is shared 1:1 from a founder-controlled room, never from the website), and the success message reflects that documents unlock immediately rather than after founder approval. The founder-follow-up commitment is retained.
 
 **Headline:** Everything you need to evaluate Orgofin.
-**Sub-headline:** The deck and one-pager behind the numbers on this site — shared with investors, not published.
-**Form helper text:** Enter your email and firm name — we'll follow up personally, not with an autoresponder.
+**Sub-headline:** Our deck is here. The one-pager is on its way, and financial projections come from a founder, in person. _(Change when the one-pager is uploaded.)_
+**Form helper text:** Enter your email and firm name — a founder will follow up personally.
 **Form fields:** Full name · Work email · Firm / Fund · Check size _(optional)_
 **Button:** Request Access
 **Success message:** Request received — the room is open below. A founder will follow up within 48 hours.
+**With the email check on** (off today):
+
+- After submitting: Check your inbox. We sent a link to {address}. It works once, for 30 minutes. / Nothing there? Look in your spam folder, or go back and try again.
+- Arriving from the link: Your link is ready. **Button:** Open the data room
+- Email subject: Your link to the Orgofin data room
+
+**On-request documents** (projections): A founder will send this to you.
 **Pending-documents note** _(shown while founder-supplied files are still being prepared)_: The first documents are being finalized by the founding team. Your request is registered — a founder will follow up within 48 hours.
 **Link-expiry note** _(shown when downloads are live)_: Download links are valid for 15 minutes. Re-submit the form any time for fresh links.
 
@@ -360,31 +188,16 @@ And eventually, Orgofin becomes what every mid-market company runs on, by defaul
 
 ## 10. About (`/about`)
 
-**SEO title:** About Orgofin — Why We're Building the Company Brain
-**Meta description:** Orgofin exists because enterprise software stopped serving companies and started fragmenting them. Here's why we're building something different.
+**Headline:** We kept hearing the same story.
+**Sections:** So people became the connection · India first, because it is the hard one · We are not hiring yet (`#careers`)
 
-**Headline:** We got tired of watching good companies drown in bad software.
-**Body:** Every founder we talked to had the same story: Tally for accounting, Zoho for CRM, Keka for HR, Slack for everything else — and none of it connected. Decisions took days because data lived in five places. Good employees left, and took years of undocumented knowledge with them. We didn't think the answer was tool #46. We thought the answer was a different kind of company entirely — one built around a single brain, not a stack of apps.
-
-**Section — Where we're starting**
-**Body:** India first — because India's compliance requirements (GST, PF, ESI, DPDP) are exactly specific and exactly painful enough to prove this works before we take it anywhere else.
-
-**CTA:** Read our Vision · Meet the Team · Join the Waitlist
+Founder names, roles and photos are pending founder input. The page says nothing about them until they arrive.
 
 ---
 
-## 11. Careers (`/careers`) _(**built 2026-07-22**)_
+## 11. Careers
 
-**Built with:** a premium "not currently hiring" state kept deliberately live for credibility and future growth (founder brief). Three sections — `CareersHero` (the single `<h1>` + a "Not currently hiring" status badge), `CareersManifesto` (three "why it'll be worth joining" pillars, grounded strictly in documented mission facts — no invented perks, headcount, funding, or team claims), and `CareersInvite` (an editorial "who we'll come looking for" statement). The page closes on the shared waitlist `CTABand`, **reframed** as the honest "stay connected" channel and source-tagged `careers-waitlist`. The copy-deck "Register your interest" form below is **deliberately not built as a separate capture**: a talent-network table/API would be inventing backend, and no dedicated careers inbox email exists yet (pending founder fact) — so interested people follow the build via the existing waitlist, segmented by source. Revisit if a first-class talent-network signup is wanted.
-
-**SEO title:** Careers — We're Not Hiring Yet, But We're Building Something Worth Joining | Orgofin
-**Meta description:** Orgofin isn't hiring right now — we're early, and building the Company Brain deliberately. When roles open, the first people through the door will shape the company. Follow the build and hear it here first.
-
-**Headline (shipped):** We're not hiring today. We're building something worth joining.
-**Sub-headline (shipped):** Every company you admire had a moment before the world was watching. Orgofin is in that moment now — and the people who join first won't inherit a company. They'll shape the one everyone reads about later.
-**Body:** We're looking for engineers, designers, and operators who want to build real infrastructure — not another CRUD app with an AI feature bolted on.
-
-_Original deck copy (retained for reference):_ **Headline:** We're not hiring yet. We will be soon. · **Success message:** You're on the list. We'll reach out when roles open.
+Merged into §10 on 2026-12-29. `/careers` redirects to `/about#careers`.
 
 ---
 
@@ -440,11 +253,12 @@ _Original deck copy (retained for reference):_ **Headline:** We're not hiring ye
 
 ## 15. Waiting List Thank-You (`/waitlist/thank-you`)
 
-**Headline:** You're in.
-**Sub-headline:** You're now part of the first group who'll see Orgofin before anyone else does.
-**Body:** Watch your inbox for founder updates, beta invitations, and early access details.
-**Secondary CTAs:** Read our Vision · Share Orgofin with someone who's drowning in SaaS tools
-**Share microcopy:** Know a founder buried in Tally and Excel? Send them here.
+**Headline:** Got it. You only had to tell us once.
+**Body:** You’re on the list. We will write when there is something real to try.
+**Question (added 2026-12-31):** One question: what goes wrong on payday? Pick the closest and add a line or two. It opens an email to us, and it helps decide what we build first.
+**Answers:** Someone joined or left mid-month / The PF or ESI numbers don’t match / Attendance and leave arrive late / Everyone asks what a deduction is / Something else
+
+Each answer opens a pre-filled email, so nothing new is stored by the website. It keeps the promise made on `/hr-payroll`.
 
 ---
 
@@ -458,37 +272,29 @@ _(Kept verbatim from the founder's original handwritten PRD — already on-brand
 
 ## 17. 404 Page
 
-**Headline:** This page doesn't exist. Unlike your company's data, nothing is lost here — you're just in the wrong place.
-**CTA:** Back to Home
+**Headline:** We have no record of that page.
+**Body:** It may have moved, or the address has a typo. Someone probably retyped it.
+**CTA:** Back to home
 
 ---
 
 ## 18. Global Microcopy
 
-- **Nav CTA button:** Join the Waitlist
-- **Theme toggle (aria-label/tooltip):** "Switch to dark mode" / "Switch to light mode"
-- **Waitlist form fields:** Name*, Email*, Company*, Role, Country, Company Size, Products Interested In _(multi-select: HRMS, Finance, CRM, Support, Collaboration, IT, Compliance)_, Notes _(optional)_
-- **Waitlist submit button:** Join the Waitlist
+- **Nav CTA button:** Get early access
+- **Waitlist form field:** Work email. Nothing else is asked.
+- **Waitlist submit button:** Get early access
 - **Waitlist success message:** You're on the list. Welcome to the early group.
 - **Waitlist generic error message:** We couldn't add you to the waitlist. Please try again. _(and, when the backend is unreachable: "The waitlist isn't available right now. Please try again later.")_
   > **Corrected 2026-07-30.** This read "Something went wrong on our end — try again, or email us directly at [support email]" — text that was never built. The shipped strings are in [`lib/api/waitlist.ts`](../../src/lib/api/waitlist.ts) and distinguish two cases the single drafted line could not: the insert failed, versus the waitlist is not configured at all. The email invitation was dropped rather than filled in, because an error message is exactly where a mistyped address does the most damage and `/contact` already carries the real one.
 - **Newsletter (footer) helper text:** Founder updates, not spam. Unsubscribe anytime.
 - **Newsletter field/button:** Email → Subscribe
-- **Cookie consent banner headline:** We use cookies to understand how people experience Orgofin — nothing more. _(Shipped verbatim 2026-07-24 in `components/consent/ConsentBanner.tsx`.)_
-- **Cookie consent buttons:** Accept · Only Essential — link: Read our Privacy Policy _(Shipped verbatim. Both buttons are deliberately the same size and weight — declining is never made harder than accepting.)_
-- **Home hero scroll prompt:** Scroll to see why.
-- **Generic loading state:** Connecting the dots…
+- **Cookie consent banner:** May we use analytics cookies to see which pages people read?
+- **Cookie consent buttons:** Accept · Only Essential — link: Read our Privacy Policy _(Both buttons are deliberately the same size and weight — declining is never made harder than accepting.)_
 
 ---
 
 ## 19. Footer Text
 
-**Tagline under logo:** The Operating System for Every Company.
-**Column headers:** Platform · Company · Investors · Legal
-**Column links:**
-
-- Platform: Company Brain · AI Agents · Products · Security
-- Company: About · Team · Careers · Blog · Contact
-- Investors: Investors · Data Room · Partners
-- Legal: Privacy Policy · Terms
-  **Bottom bar:** © [Year] Orgofin. All rights reserved. · India → UK → USA · Privacy · Terms
+**Under the logo:** Connected software for Indian companies, starting with HR and payroll. In development.
+**Columns:** Product · Company · Legal
+**Bottom bar:** © [Year] Orgofin. All rights reserved. · India → UK → USA

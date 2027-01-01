@@ -1,70 +1,124 @@
 import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/molecules/SectionHeading";
+import { ThreadField } from "@/components/record/ThreadField";
 import { CTABand } from "@/components/sections/CTABand";
-import {
-  ComplianceDepth,
-  SecurityHero,
-  TrustPillars,
-} from "@/components/sections/security";
-import { Text } from "@/components/ui/Text";
+import { RedactedRecord } from "@/components/sections/exhibits/RedactedRecord";
+import { PageHero } from "@/components/sections/PageHero";
+import { RuledList, type RuledItem } from "@/components/sections/RuledList";
+import { StatusMark } from "@/components/ui/StatusMark";
+import { DATA_RETENTION_MONTHS } from "@/lib/legal/constants";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
-  title: "Security & Compliance — Data Residency, DPDP, and GDPR-Ready",
+  title: "Security: what is true today and what we are designing",
   description:
-    "Orgofin is built for India-first compliance — DPDP Act, GST e-invoicing, and data residency in India, UK, and US — with the same rigor we sell, applied to how we handle your data.",
+    "How this website handles your data today, and how the product is being designed to handle payroll data: residency, consent, audit trails and approvals.",
   path: "/security",
+  image: "/og/security.png",
 });
 
-/**
- * Security & Compliance (`docs/product/copy.md` §4, IA §3) — the canonical home
- * of the compliance-rigor narrative and the highest-leverage page for the
- * CFO/HR-Head persona. Three trust pillars (how we handle your data) plus the
- * documented India compliance surface (the moat, framed as trust). The single
- * `<h1>` lives in `SecurityHero`; the page closes on the shared waitlist
- * `CTABand`.
- *
- * Both of the copy deck's §4 CTAs are now live: "Read our Privacy Policy"
- * (shipped with `/privacy`, 2026-07-24) and "Talk to our team about your
- * compliance requirements" (wired 2026-07-25 when `/contact` shipped). Neither
- * was rendered until its target existed — the never-link-a-404 rule (IA §4)
- * applies to body links, not just navigation.
- *
- * The privacy line sits between the compliance surface and the waitlist band
- * rather than inside `CTABand`: that component is shared by every non-legal
- * page, and adding a secondary-link slot for a single caller would be an
- * abstraction serving one use case.
- */
+/** Facts about THIS website. Each is verifiable in the code; see
+ *  docs/legal/data-processing-inventory.md. */
+const TODAY: readonly RuledItem[] = [
+  {
+    term: "One field",
+    detail: "The early access form asks for your work email and nothing else.",
+  },
+  {
+    term: "Your choice",
+    detail:
+      "Analytics loads only if you accept it. Say no and no analytics script runs.",
+  },
+  {
+    term: `${DATA_RETENTION_MONTHS} months`,
+    detail:
+      "How long we keep a sign-up. After that it is deleted automatically.",
+  },
+  {
+    term: "Never sent on",
+    detail:
+      "What you type into a form is not passed to analytics. The code has no field for it.",
+  },
+];
+
+/** Design intent for the PRODUCT, which is not released. */
+const DESIGNED: readonly RuledItem[] = [
+  {
+    term: "Where it lives",
+    detail:
+      "We plan to keep customer data in the region the customer works in: India, the UK or the US.",
+  },
+  {
+    term: "Who did what",
+    detail:
+      "Every approval, document and agent action is meant to leave a record, with a name and a time.",
+  },
+  {
+    term: "Consent",
+    detail:
+      "Designed for the Digital Personal Data Protection Act from the start, including how consent is given and withdrawn.",
+  },
+  {
+    term: "Identity",
+    detail:
+      "Aadhaar e-KYC is planned as part of joining, so identity papers don’t travel by email.",
+  },
+  {
+    term: "Filing",
+    detail:
+      "GST e-invoices are planned to go straight to the government portal, not out through a spreadsheet.",
+  },
+];
+
+/** Split on purpose into what is true and what is intended (ADR 0002). */
 export default function SecurityPage() {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <SecurityHero />
-      <TrustPillars />
-      <ComplianceDepth />
-      <Section spacing="sm">
-        <Container size="readable" className="text-center">
-          <Text size="body-md" tone="muted">
-            This is how we build for your data. For what this website itself
-            collects and how long we keep it, read our{" "}
-            <Link
-              href="/privacy"
-              className="text-accent hover:text-accent-hover underline underline-offset-4"
-            >
-              Privacy Policy
+      <PageHero
+        title="Ask us hard questions about payroll data."
+        lead="Salaries, bank accounts, identity papers: few things a company holds are more private. So this page keeps two lists apart. What is true of this website now, and what we are designing into the product."
+      >
+        <RedactedRecord />
+      </PageHero>
+
+      <ThreadField className="bg-surface" aria-labelledby="today-title">
+        <Container className="grid grid-cols-1 gap-x-16 gap-y-10 py-20 md:py-32 lg:grid-cols-12">
+          <SectionHeading
+            id="today-title"
+            title="True of this website, today."
+            className="lg:col-span-4"
+          />
+          <div className="lg:col-span-8">
+            <RuledList items={TODAY} />
+            <Link href="/privacy" className="link mt-7 inline-block">
+              Read the privacy policy
             </Link>
-            . Got compliance requirements of your own?{" "}
-            <Link
-              href="/contact"
-              className="text-accent hover:text-accent-hover underline underline-offset-4"
-            >
-              Talk to our team
-            </Link>
-            .
-          </Text>
+          </div>
         </Container>
-      </Section>
+      </ThreadField>
+
+      <ThreadField className="field-ink" aria-labelledby="designed-title">
+        <Container className="grid grid-cols-1 gap-x-16 gap-y-10 py-20 md:py-32 lg:grid-cols-12">
+          <SectionHeading
+            id="designed-title"
+            title="Designed into the product."
+            subtitle="Orgofin is pre-launch, so these are commitments about how we are building, not claims about something you can inspect yet."
+            className="lg:col-span-4"
+          />
+          <div className="lg:col-span-8">
+            <RuledList items={DESIGNED} />
+            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <StatusMark status="building" />
+              <Link href="/contact" className="link">
+                Ask about a requirement of your own
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </ThreadField>
+
       <CTABand source="security-waitlist" />
     </main>
   );

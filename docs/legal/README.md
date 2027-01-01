@@ -79,7 +79,9 @@ Both confirmed 2026-07-24, and both matter to what the policy may claim:
 - [x] ~~**Engineering:** implement the 24-month expiry~~ — migration written 2026-07-24.
 - [x] ~~**Founder/infra:** **apply** the retention migration to both Supabase projects~~ — done 2026-07-25, schedule confirmed active on prod and non-prod.
 - [x] ~~**Engineering:** build the consent banner and gate GA4 on it~~ — done 2026-07-24. See the inventory §5.
-- [ ] **Counsel:** advise whether `/privacy` needs an explicit consent-withdrawal control. Today withdrawal means clearing site data or writing to us — honest, but less direct than a button.
+- [x] ~~**Counsel:** advise whether `/privacy` needs an explicit consent-withdrawal control~~: built anyway, 2026-12-30 (`/privacy` §10). The page promised withdrawal is as easy as consent, and it was not.
+- [x] **Engineering:** list Sentry as a processor on `/privacy`; it had been live and unlisted since 2026-07-28. Fixed 2026-12-30.
+- [ ] **Engineering:** when these pages are promoted, set `LEGAL_EFFECTIVE_DATE` to the day they go live.
 - [ ] **Engineering:** resolve the inventory §1.1 discrepancy — the copy deck specifies a fuller waitlist form than the email-only one that ships.
 
 ## References

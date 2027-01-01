@@ -28,12 +28,21 @@ const PENDING_DOCUMENTS = [
     title: "Pitch Deck",
     description: "The full investor narrative.",
     url: null,
+    onRequest: false,
   },
   {
     slug: "one-pager",
     title: "One-Pager",
     description: "The executive summary on a single page.",
     url: null,
+    onRequest: false,
+  },
+  {
+    slug: "projections",
+    title: "Financial Projections",
+    description: "Revenue targets and unit economics.",
+    url: null,
+    onRequest: true,
   },
 ];
 
@@ -70,6 +79,7 @@ describe("DataRoomGate", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Pitch Deck")).toBeInTheDocument();
     expect(screen.getAllByText("In preparation")).toHaveLength(2);
+    expect(screen.getByText("A founder will send this to you")).toBeVisible();
     expect(
       screen.getByText(/documents are being finalized/i),
     ).toBeInTheDocument();
@@ -109,7 +119,7 @@ describe("DataRoomGate", () => {
       screen.getByRole("button", { name: "Request Access" }),
     );
 
-    const link = await screen.findByRole("link", { name: "Download PDF" });
+    const link = await screen.findByRole("link", { name: "Download" });
     expect(link).toHaveAttribute(
       "href",
       "https://storage.example.com/signed/pitch-deck.pdf",
@@ -147,5 +157,73 @@ describe("DataRoomGate", () => {
         params: { status: "error" },
       }),
     );
+  });
+
+  describe("with the email check on", () => {
+    const TOKEN = "t".repeat(43);
+
+    afterEach(() => window.history.replaceState(null, "", "/"));
+
+    it("says to check the inbox and shows no documents", async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({
+          ok: true,
+          json: async () => ({ emailSent: true }),
+        }),
+      );
+      render(<DataRoomGate />);
+      await fillValidForm();
+      await userEvent.click(
+        screen.getByRole("button", { name: "Request Access" }),
+      );
+
+      expect(await screen.findByRole("status")).toHaveTextContent(
+        "Check your inbox. We sent a link to ada@fund.com. It works once, for 30 minutes.",
+      );
+      expect(screen.queryByText("Pitch Deck")).not.toBeInTheDocument();
+    });
+
+    it("opens the room from a link only when the button is pressed", async () => {
+      window.history.replaceState(null, "", `/#access=${TOKEN}`);
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ documents: PENDING_DOCUMENTS }),
+      });
+      vi.stubGlobal("fetch", fetchMock);
+
+      render(<DataRoomGate />);
+      const open = await screen.findByRole("button", {
+        name: "Open the data room",
+      });
+      expect(window.location.hash).toBe("");
+      expect(fetchMock).not.toHaveBeenCalled();
+
+      await userEvent.click(open);
+      expect(await screen.findByText("Pitch Deck")).toBeInTheDocument();
+      expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
+        "/api/data-room/verify",
+        expect.objectContaining({ body: JSON.stringify({ token: TOKEN }) }),
+      );
+    });
+
+    it("goes back to the form when the link is spent", async () => {
+      window.history.replaceState(null, "", `/#access=${TOKEN}`);
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({
+          ok: false,
+          status: 410,
+          json: async () => ({ error: "That link has expired." }),
+        }),
+      );
+      render(<DataRoomGate />);
+      await userEvent.click(
+        await screen.findByRole("button", { name: "Open the data room" }),
+      );
+
+      expect(await screen.findByText("That link has expired.")).toBeVisible();
+      expect(screen.getByLabelText("Work email")).toBeVisible();
+    });
   });
 });

@@ -10,35 +10,32 @@ afterEach(() => {
   cleanup();
 });
 
-// jsdom has no IntersectionObserver, which framer-motion's `whileInView`
-// (the shared Reveal/Stagger primitives) requires at mount. A no-op stub is
-// enough: tests assert rendered content, not scroll-triggered animation.
-class IntersectionObserverStub implements IntersectionObserver {
-  readonly root: Element | Document | null = null;
-  readonly rootMargin: string = "0px";
-  readonly thresholds: readonly number[] = [];
+// jsdom has no layout, so it is missing the browser APIs `ThreadField` measures
+// with. The stubs make it draw nothing: component tests are about what a page
+// says, the routing is unit-tested in record/route.test.ts, and the line itself
+// is checked in a real browser (e2e/thread.spec.ts).
+globalThis.ResizeObserver ??= class implements ResizeObserver {
   observe(): void {}
   unobserve(): void {}
   disconnect(): void {}
-  takeRecords(): IntersectionObserverEntry[] {
-    return [];
-  }
-}
+};
 
-if (typeof globalThis.IntersectionObserver === "undefined") {
-  globalThis.IntersectionObserver = IntersectionObserverStub;
-}
+globalThis.IntersectionObserver ??= class {
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {}
+} as unknown as typeof IntersectionObserver;
 
-// jsdom has no `matchMedia` either, which `ThemeProvider` and `useMediaQuery`
-// both call at mount. `matches: false` is a deliberate default, not an
-// arbitrary one: it resolves `prefers-color-scheme: dark` to light, so a test
-// that renders anything theme-aware gets the same result on every machine
-// regardless of the host OS appearance setting. A test that needs dark mode
-// overrides this per-case rather than relying on the ambient environment.
-if (typeof window !== "undefined" && typeof window.matchMedia !== "function") {
-  window.matchMedia = (query: string): MediaQueryList =>
+if (typeof window !== "undefined") {
+  Object.assign(SVGElement.prototype, {
+    getTotalLength: () => 0,
+    getPointAtLength: () => ({ x: 0, y: 0 }),
+  });
+
+  // Reduced motion, so nothing depends on animation timing.
+  window.matchMedia ??= (query: string): MediaQueryList =>
     ({
-      matches: false,
+      matches: query.includes("prefers-reduced-motion"),
       media: query,
       onchange: null,
       addEventListener: () => {},

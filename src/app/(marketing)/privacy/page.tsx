@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ConsentReset } from "@/components/consent";
 import {
   LegalDocument,
   LegalList,
@@ -58,10 +59,7 @@ const sections: LegalDocumentSection[] = [
           {LEGAL_REGISTERED_ADDRESS ??
             "We are early enough that our registered office is not yet settled, so we don't publish one here rather than publish one that changes next month."}{" "}
           The fastest way to reach a human about anything on this page is{" "}
-          <Link
-            href={mailto}
-            className="text-accent hover:text-accent-hover underline underline-offset-4"
-          >
+          <Link href={mailto} className="link">
             {LEGAL_CONTACT_EMAIL}
           </Link>
           .
@@ -122,18 +120,10 @@ const sections: LegalDocumentSection[] = [
           <strong className="text-fg">Analytics, if you allow it.</strong> On
           the live site we use Google Analytics to understand which pages people
           read &mdash; and only after you accept it. See{" "}
-          <a
-            href="#cookies-and-analytics"
-            className="text-accent hover:text-accent-hover underline underline-offset-4"
-          >
+          <a href="#cookies-and-analytics" className="link">
             cookies and analytics
           </a>{" "}
           below.
-        </LegalParagraph>
-        <LegalParagraph>
-          <strong className="text-fg">Your theme preference.</strong> If you
-          switch between light and dark mode, that choice is stored in your own
-          browser so the site remembers it. It never reaches us.
         </LegalParagraph>
       </>
     ),
@@ -212,7 +202,7 @@ const sections: LegalDocumentSection[] = [
       <>
         <LegalParagraph>
           We keep the list of third parties as short as we can. Today it is
-          three:
+          four:
         </LegalParagraph>
         <LegalList>
           <li>
@@ -226,6 +216,11 @@ const sections: LegalDocumentSection[] = [
           <li>
             <strong className="text-fg">Google</strong> — provides Analytics on
             the live site, and processes that data under its own terms.
+          </li>
+          <li>
+            <strong className="text-fg">Sentry</strong> — receives a technical
+            report when our server-side code fails, so we can fix it. We strip
+            IP addresses, cookies and form contents before it is sent.
           </li>
         </LegalList>
         <LegalParagraph>
@@ -279,10 +274,7 @@ const sections: LegalDocumentSection[] = [
           we discover a breach affecting your personal data, we will notify you
           and the Data Protection Board as the law requires. You can read more
           about our approach on our{" "}
-          <Link
-            href="/security"
-            className="text-accent hover:text-accent-hover underline underline-offset-4"
-          >
+          <Link href="/security" className="link">
             security page
           </Link>
           .
@@ -331,10 +323,7 @@ const sections: LegalDocumentSection[] = [
         </LegalList>
         <LegalParagraph>
           One address does all of it:{" "}
-          <Link
-            href={mailto}
-            className="text-accent hover:text-accent-hover underline underline-offset-4"
-          >
+          <Link href={mailto} className="link">
             {LEGAL_CONTACT_EMAIL}
           </Link>
           . Write to us and we will act on your request, and confirm when it is
@@ -365,15 +354,20 @@ const sections: LegalDocumentSection[] = [
           banner with two equally easy choices &mdash; accept, or essential
           only. Choose essential only and no analytics script runs and no Google
           cookie is ever set. We remember your choice in your own browser so we
-          don&rsquo;t ask again; clear your site data and we&rsquo;ll ask
-          afresh.
+          don&rsquo;t ask again. If you use the dark theme switch, that choice
+          is kept the same way. Neither is sent to us.
+        </LegalParagraph>
+        <LegalParagraph>
+          <strong className="text-fg">Change your mind any time.</strong>{" "}
+          <ConsentReset /> This forgets your choice, deletes the Google cookies
+          and asks you again.
         </LegalParagraph>
         <LegalParagraph>
           What we send to Analytics is a fixed, short list of events — a page
-          view, a button click, a form submission, a theme change. It is
-          enforced in code: there is no field in any of those events capable of
-          carrying your email address, your name, or anything you typed. Your
-          personal data does not reach Google through us.
+          view, a button click, a form submission. It is enforced in code: there
+          is no field in any of those events capable of carrying your email
+          address, your name, or anything you typed. Your personal data does not
+          reach Google through us.
         </LegalParagraph>
         <LegalParagraph>
           You can also block these cookies in your browser settings, or install
@@ -419,10 +413,7 @@ const sections: LegalDocumentSection[] = [
           all go to the same place:
         </LegalParagraph>
         <LegalParagraph>
-          <Link
-            href={mailto}
-            className="text-accent hover:text-accent-hover underline underline-offset-4"
-          >
+          <Link href={mailto} className="link">
             {LEGAL_CONTACT_EMAIL}
           </Link>
         </LegalParagraph>

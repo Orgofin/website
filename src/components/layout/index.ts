@@ -16,7 +16,6 @@ export { type Gap } from "@/components/layout/spacing";
 export {
   Navbar,
   type NavbarProps,
-  type NavItem,
   type NavLink,
 } from "@/components/layout/Navbar";
 export {

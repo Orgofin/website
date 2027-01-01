@@ -18,9 +18,9 @@ import { defineConfig, devices } from "@playwright/test";
  * reported green throughout. `chrome.spec.ts` asserts the computed
  * `backdrop-filter`, which makes that exact regression a hard failure here.
  *
- * WebKit is deliberately absent for now: it roughly doubles browser install
- * time and iOS Safari's real risks (viewport units, scroll behaviour) are not
- * what this suite currently covers. Tracked in testing.md.
+ * WebKit stands in for Safari, and runs in CI only: its Windows build does not
+ * start on every machine. It is Safari's engine, not Safari itself, so it does
+ * not replace a look on a real iPhone.
  */
 const PORT = 3000;
 const baseURL = `http://127.0.0.1:${PORT}`;
@@ -79,6 +79,16 @@ export default defineConfig({
       testMatch: /chrome\.spec\.ts/,
       use: { ...devices["Desktop Firefox"] },
     },
+    // An iPhone-sized page in Safari's engine: rendering, overflow, the thread.
+    ...(process.env.CI
+      ? [
+          {
+            name: "webkit",
+            testMatch: /(chrome|responsive|thread)\.spec\.ts/,
+            use: { ...devices["iPhone 15"] },
+          },
+        ]
+      : []),
   ],
 
   webServer: {

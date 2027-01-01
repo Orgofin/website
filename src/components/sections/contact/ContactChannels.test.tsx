@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ContactChannels } from "@/components/sections/contact/ContactChannels";
-import { ContactDirect } from "@/components/sections/contact/ContactDirect";
 import { CONTACT_EMAIL } from "@/lib/site/contact";
 
 describe("Contact page sections", () => {
@@ -15,7 +14,7 @@ describe("Contact page sections", () => {
     const links = screen.getAllByRole("link");
     expect(links.length).toBeGreaterThan(0);
 
-    const builtRoutes = ["/investors", "/careers", "/privacy"];
+    const builtRoutes = ["/investors", "/privacy"];
     for (const link of links) {
       const href = link.getAttribute("href") ?? "";
       if (href.startsWith("/")) {
@@ -38,13 +37,6 @@ describe("Contact page sections", () => {
     for (const href of mailtos) {
       expect(href).toContain("?subject=");
     }
-  });
-
-  it("publishes the founder-supplied address, not an invented one", () => {
-    render(<ContactDirect />);
-
-    const link = screen.getByRole("link", { name: CONTACT_EMAIL });
-    expect(link).toHaveAttribute("href", `mailto:${CONTACT_EMAIL}`);
   });
 
   it("promises no demo, since nothing is publicly available yet", () => {

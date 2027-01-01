@@ -32,9 +32,11 @@ export function Container({
       className={cn(
         "mx-auto w-full",
         sizeClass[size],
-        gutter && "px-4 sm:px-6 lg:px-8",
+        gutter && "px-5 sm:px-8 lg:px-12",
         className,
       )}
+      // ThreadField runs the thread down this gutter between sections.
+      data-gutter={gutter ? "" : undefined}
       {...rest}
     />
   );

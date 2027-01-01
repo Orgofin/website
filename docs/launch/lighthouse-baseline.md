@@ -6,13 +6,15 @@
 
 ---
 
+> **These numbers describe the August site, not the redesign.** `/platform` and `/products` no longer exist on `dev`. Record a new production baseline after the promotion. Lighthouse itself is also being upgraded, from 12 to 13, and the two versions score differently, so do not read a change across them as a change in the site.
+
 ## Responsibilities
 
-Owns the recorded Lighthouse numbers and their interpretation. Does not own the targets themselves ([`../product/prd.md`](../product/prd.md) §6), the CI gate that will eventually enforce them ([`../../.claude/context/deployment.md`](../../.claude/context/deployment.md), E1.2.4 — not yet built), or the CSP decision this report runs into ([`../security/security-headers-and-csp.md`](../security/security-headers-and-csp.md)).
+Owns the recorded Lighthouse numbers and their interpretation. Does not own the targets themselves ([`../product/prd.md`](../product/prd.md) §6), the CI gate that enforces them ([`../../.claude/context/deployment.md`](../../.claude/context/deployment.md), E1.2.4, live since 2026-08-02), or the CSP decision this report runs into ([`../security/security-headers-and-csp.md`](../security/security-headers-and-csp.md)).
 
 ## Why this exists
 
-The targets — **Performance 95+, Accessibility / SEO / Best Practices 100** — have been written down since the PRD and were never measured. The CI gate that would enforce them (E1.2.4) is still unbuilt, so "unverified" was the honest status and stayed that way through launch preparation. This is the first actual run.
+The targets — **Performance 95+, Accessibility / SEO / Best Practices 100** — have been written down since the PRD and were never measured. At the time of this run the CI gate (E1.2.4) was unbuilt, so "unverified" was the honest status and stayed that way through launch preparation. This is the first actual run.
 
 ## Method
 

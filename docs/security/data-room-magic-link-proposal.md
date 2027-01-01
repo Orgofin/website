@@ -1,9 +1,9 @@
 # Technical Proposal — Magic-Link Verification for the Investor Data Room
 
-> **Purpose:** A detailed technical proposal to upgrade the Data Room access flow from today's self-asserted gate to **magic-link email verification**, so the founders can decide whether to adopt it. **This is a proposal only — nothing here is implemented.**
+> **Purpose:** A detailed technical proposal to upgrade the Data Room access flow from today's self-asserted gate to **magic-link email verification**, so the founders can decide whether to adopt it. **See Status for what was built.**
 > **Applies to:** founders (decision) and engineering (if approved).
 > **Classification:** Internal.
-> **Status:** PROPOSED — awaiting founder decision. Addresses security audit finding **M-01**.
+> **Status:** BUILT 2026-12-30, off until provisioned ([how to turn it on](../deployment/data-room-storage.md)). Addresses security audit finding **M-01**. Kept as the design record. What was built differs in four ways: it covers every document rather than a tier; links last 30 minutes, not 15; a button press spends the link, not opening it, because mail filters open every link; and the token sits after a `#` so it never reaches a server log.
 
 ---
 
@@ -188,7 +188,7 @@ This directly resolves M-01 while respecting the E11.1.4 UX intent for the publi
 
 ## Current Status
 
-Proposed 2026-07-18, not implemented. Awaiting founder decision on (a) whether to adopt and (b) the tiered vs. all-documents scope. The current instant-unlock flow remains in place and is safe for the competitor-safe collateral it currently serves.
+Built 2026-12-30 behind `DATA_ROOM_VERIFY_EMAIL`. Until that is on, the instant-unlock flow stays in place, which is safe for the collateral it serves.
 
 ## Future Improvements
 
@@ -198,8 +198,8 @@ Proposed 2026-07-18, not implemented. Awaiting founder decision on (a) whether t
 
 ## TODO
 
-- [ ] Founder decision: adopt magic-link verification? Tiered or all documents?
-- [ ] If approved: schedule the ~2–4 day build behind a flag; provision email + DMARC.
+- [x] Founder decision and build: 2026-12-30, all documents.
+- [ ] **Founders:** provision email and turn it on ([runbook](../deployment/data-room-storage.md)).
 
 ## References
 
@@ -214,5 +214,5 @@ Proposed 2026-07-18, not implemented. Awaiting founder decision on (a) whether t
 
 ---
 
-**Last Updated:** 2026-07-18
+**Last Updated:** 2026-12-30
 **Owner:** Orgofin Engineering (proposal) · Orgofin Founders (decision)

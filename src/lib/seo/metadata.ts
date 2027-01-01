@@ -3,12 +3,13 @@ import { type Metadata } from "next";
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
 
 export type CreateMetadataInput = {
-  /** Page title WITHOUT the site suffix — the template adds "— Orgofin". */
+  /** Page title. The site name is added at the end unless it is already in it. */
   title?: string;
   description?: string;
   /** Canonical path for this page, e.g. "/vision". Defaults to "/". */
   path?: string;
-  /** Absolute URL or root-relative path to the share image. */
+  /** Share image, root-relative. Pages with their own are listed in
+   *  scripts/build-share-images.mjs; the rest use the default. */
   image?: string;
   /** Exclude from search indexing (e.g. gated pages). */
   noindex?: boolean;
@@ -32,13 +33,14 @@ export function createMetadata({
   type = "website",
 }: CreateMetadataInput = {}): Metadata {
   const url = absoluteUrl(path);
-  const resolvedTitle = title
-    ? `${title} — ${siteConfig.name}`
-    : siteConfig.title.default;
+  const named = title ?? siteConfig.title.default;
+  const resolvedTitle = named.includes(siteConfig.name)
+    ? named
+    : `${named} — ${siteConfig.name}`;
   const imageUrl = image.startsWith("http") ? image : absoluteUrl(image);
 
   return {
-    title: title ?? siteConfig.title.default,
+    title: { absolute: resolvedTitle },
     description,
     keywords: keywords ?? [...siteConfig.keywords],
     alternates: { canonical: url },
@@ -60,7 +62,6 @@ export function createMetadata({
       title: resolvedTitle,
       description,
       images: [imageUrl],
-      creator: siteConfig.twitterHandle,
     },
   };
 }

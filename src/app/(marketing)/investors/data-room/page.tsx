@@ -4,13 +4,12 @@ import { DataRoomGate } from "@/components/forms/DataRoomGate";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
-import { Reveal } from "@/components/motion/Reveal";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Investor Data Room",
   description:
-    "The deck and one-pager behind the numbers on this site — shared with investors, not published.",
+    "Our deck is here. The one-pager is on its way, and financial projections come from a founder, in person.",
   path: "/investors/data-room",
   noindex: true,
 });
@@ -28,26 +27,20 @@ export default function DataRoomPage() {
     <main id="main-content" className="flex flex-1 flex-col">
       <Section spacing="lg" aria-labelledby="data-room-title">
         <Container size="narrow" className="flex flex-col gap-10">
-          <Reveal className="flex flex-col gap-10">
+          <div className="flex flex-col gap-10">
             <SectionHeading
               level={1}
               size="display-xl"
-              title={
-                <span id="data-room-title">
-                  Everything you need to evaluate Orgofin.
-                </span>
-              }
-              subtitle="The deck and one-pager behind the numbers on this site — shared with investors, not published."
+              id="data-room-title"
+              title={<>Everything you need to evaluate Orgofin.</>}
+              subtitle="Our deck is here. The one-pager is on its way, and financial projections come from a founder, in person."
             />
             <DataRoomGate className="max-w-xl" />
-          </Reveal>
+          </div>
 
           <p className="text-body-sm text-fg-muted">
             Looking for the public thesis first? It&rsquo;s all on{" "}
-            <Link
-              href="/investors"
-              className="text-accent hover:text-accent-hover underline underline-offset-4"
-            >
+            <Link href="/investors" className="link">
               the Investors page
             </Link>
             .

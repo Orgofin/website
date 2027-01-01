@@ -1,6 +1,6 @@
 # Coding Standards
 
-> **Purpose:** Concrete, checkable engineering conventions for TypeScript, React, Next.js, Tailwind, and Framer Motion in this repository — so code style is never a per-PR debate.
+> **Purpose:** Concrete, checkable engineering conventions for TypeScript, React, Next.js, and Tailwind in this repository — so code style is never a per-PR debate.
 > **Applies to:** anyone (human or Claude) writing or reviewing code in this repository.
 
 ---
@@ -29,7 +29,7 @@ Owns: language/framework conventions, naming, imports, styling, error handling, 
 | What                                    | Convention                                                                       | Example                                                                                                          |
 | --------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Component files                         | PascalCase                                                                       | `WaitlistForm.tsx`                                                                                               |
-| Non-component files (hooks, utils, lib) | camelCase                                                                        | `useReducedMotion.ts`, `trackEvent.ts`                                                                           |
+| Non-component files (hooks, utils, lib) | camelCase                                                                        | `useConsent.ts`, `trackEvent.ts`                                                                                 |
 | Route folders (App Router)              | kebab-case                                                                       | `app/(marketing)/company-brain/`                                                                                 |
 | CSS/Tailwind — no custom class names    | n/a                                                                              | utility classes only, no bespoke `.hero-title { }`                                                               |
 | Design tokens                           | kebab-case, role-based (see `design-system.md` §11)                              | `color-accent`, `space-6`                                                                                        |

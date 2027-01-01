@@ -31,6 +31,9 @@ concurrency:
 env:
   # Keep CI logs clean and deterministic.
   NEXT_TELEMETRY_DISABLED: "1"
+  # Test what each branch will ship: the payroll calculator is on for `dev` and
+  # hidden on `uat` and `main` (src/lib/site/payroll-calculator.ts).
+  SHOW_PAYROLL_CALCULATOR: ${{ github.base_ref == 'dev' }}
 
 jobs:
   quality-gate:
@@ -93,11 +96,11 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
-      # `--with-deps` installs the host libraries Firefox needs. Without it
+      # `--with-deps` installs the host libraries Firefox and WebKit need. Without it
       # Firefox fails to launch with a missing-library error that looks like a
       # test failure (every spec failing in ~2ms) rather than a setup problem.
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: E2E + accessibility (Playwright + axe)
         run: npm run test:e2e

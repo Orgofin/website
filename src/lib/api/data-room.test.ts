@@ -62,6 +62,15 @@ describe("DATA_ROOM_DOCUMENTS catalog", () => {
       expect(doc.description).not.toBe("");
     }
   });
+
+  it("never serves an on-request document from the self-serve room", () => {
+    for (const doc of DATA_ROOM_DOCUMENTS) {
+      if (doc.onRequest) expect(doc.storagePath).toBeNull();
+    }
+    expect(
+      DATA_ROOM_DOCUMENTS.find((doc) => doc.slug === "projections")?.onRequest,
+    ).toBe(true);
+  });
 });
 
 describe("requestDataRoomAccess", () => {

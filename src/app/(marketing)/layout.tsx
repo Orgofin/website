@@ -6,7 +6,7 @@ import { PageShell } from "@/components/layout/PageShell";
 // The persistent marketing chrome (E4.3.3): sticky nav, the page content, the
 // footer, and the sub-320px lockout — all capped at the ultrawide content width
 // by PageShell so the layout never stretches edge-to-edge on large displays.
-const WAITLIST_CTA = { label: "Join the Waitlist", href: "/#waitlist" };
+const WAITLIST_CTA = { label: "Get early access", href: "/#waitlist" };
 
 export default function MarketingLayout({
   children,

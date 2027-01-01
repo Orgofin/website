@@ -4,7 +4,7 @@ export type StatCalloutAlign = "start" | "center";
 export type StatCalloutSize = "md" | "lg";
 
 export type StatCalloutProps = {
-  /** The figure itself, e.g. "$52K–$220K" or "$1.73B". Rendered in Geist Mono. */
+  /** The figure itself, e.g. "$52K–$220K" or "$1.73B". */
   value: React.ReactNode;
   /** Short label describing the figure. */
   label: React.ReactNode;
@@ -12,8 +12,6 @@ export type StatCalloutProps = {
   description?: React.ReactNode;
   align?: StatCalloutAlign;
   size?: StatCalloutSize;
-  /** Apply the brand gradient to the figure (hero stats only — use sparingly). */
-  gradient?: boolean;
   className?: string;
 };
 
@@ -28,9 +26,8 @@ const valueSizeClass: Record<StatCalloutSize, string> = {
 };
 
 /**
- * A single-number callout — TAM/ARR figures, the $52K–$220K cost stat, and the
- * like. The figure renders in Geist Mono with tabular figures so digits align
- * (`design-system.md` §1: mono for financial/compliance data). Content-agnostic:
+ * A single-number callout — market figures, the $52K–$220K cost stat, and the
+ * like. The figure is set like a headline, narrow and tabular. Content-agnostic:
  * value and label are props.
  */
 export function StatCallout({
@@ -39,16 +36,14 @@ export function StatCallout({
   description,
   align = "start",
   size = "lg",
-  gradient = false,
   className,
 }: StatCalloutProps) {
   return (
     <div className={cn("flex flex-col gap-2", alignClass[align], className)}>
       <span
         className={cn(
-          "font-mono font-semibold tabular-nums",
+          "width-poster text-fg tabular-nums",
           valueSizeClass[size],
-          gradient ? "text-gradient-brand" : "text-fg",
         )}
       >
         {value}

@@ -26,6 +26,10 @@ export const DATA_ROOM_BUCKET = "investor-data-room";
 /** How long a minted download link stays valid. */
 export const SIGNED_URL_TTL_SECONDS = 900; // 15 minutes
 
+/** How long an emailed one-time link works (lib/api/data-room-link.ts). Long
+ *  enough for a slow mail server, short enough to be useless later. */
+export const LINK_TTL_MINUTES = 30;
+
 export type DataRoomDocument = {
   slug: string;
   title: string;
@@ -36,6 +40,11 @@ export type DataRoomDocument = {
    * change needed to go live (runbook: docs/deployment/data-room-storage.md).
    */
   storagePath: string | null;
+  /**
+   * Too sensitive for a room that opens for any email address: a founder
+   * sends it personally instead. Never give one of these a `storagePath`.
+   */
+  onRequest?: true;
 };
 
 /**
@@ -65,6 +74,14 @@ export const DATA_ROOM_DOCUMENTS: readonly DataRoomDocument[] = [
     // TODO(E11.1.3 content): founder-supplied PDF pending — see above.
     storagePath: null,
   },
+  {
+    slug: "projections",
+    title: "Financial Projections",
+    description:
+      "Revenue targets and unit economics, with the assumptions behind them.",
+    storagePath: null,
+    onRequest: true,
+  },
 ];
 
 export type DataRoomDocumentAccess = {
@@ -73,6 +90,8 @@ export type DataRoomDocumentAccess = {
   description: string;
   /** Time-limited signed download URL — `null` while the file is pending. */
   url: string | null;
+  /** Sent personally by a founder rather than downloaded here. */
+  onRequest: boolean;
 };
 
 export type DataRoomAccessResult =
@@ -92,6 +111,19 @@ export type DataRoomAccessResult =
 export async function requestDataRoomAccess(
   input: DataRoomRequestInput,
 ): Promise<DataRoomAccessResult> {
+  const stored = await storeDataRoomRequest(input);
+  if (!stored.ok) return stored;
+  return { ok: true, documents: await signDocuments() };
+}
+
+/**
+ * Store the lead. `id` is chosen here only when a one-time link has to point at
+ * the row, because the public key can insert a request but never read it back.
+ */
+export async function storeDataRoomRequest(
+  input: DataRoomRequestInput,
+  id?: string,
+): Promise<{ ok: true; email: string } | { ok: false; error: string }> {
   const parsed = dataRoomRequestSchema.safeParse(input);
   if (!parsed.success) {
     return {
@@ -103,6 +135,7 @@ export async function requestDataRoomAccess(
   try {
     const supabase = createSupabaseServerClient();
     const { error } = await supabase.from("data_room_requests").insert({
+      ...(id ? { id } : {}),
       name: parsed.data.name,
       email: parsed.data.email,
       firm: parsed.data.firm,
@@ -110,24 +143,24 @@ export async function requestDataRoomAccess(
     });
 
     if (error) {
-      console.error("requestDataRoomAccess: insert failed", error);
+      console.error("storeDataRoomRequest: insert failed", error);
       return {
         ok: false,
         error: "We couldn't register your request. Please try again.",
       };
     }
   } catch (cause) {
-    console.error("requestDataRoomAccess: unexpected error", cause);
+    console.error("storeDataRoomRequest: unexpected error", cause);
     return {
       ok: false,
       error: "The data room isn't available right now. Please try again later.",
     };
   }
 
-  return { ok: true, documents: await signDocuments() };
+  return { ok: true, email: parsed.data.email };
 }
 
-async function signDocuments(): Promise<DataRoomDocumentAccess[]> {
+export async function signDocuments(): Promise<DataRoomDocumentAccess[]> {
   const uploaded = DATA_ROOM_DOCUMENTS.filter(
     (doc) => doc.storagePath !== null,
   );
@@ -143,7 +176,7 @@ async function signDocuments(): Promise<DataRoomDocumentAccess[]> {
           .createSignedUrl(doc.storagePath, SIGNED_URL_TTL_SECONDS);
         if (error || !data?.signedUrl) {
           console.error(
-            `requestDataRoomAccess: signing failed for "${doc.slug}"`,
+            `signDocuments: signing failed for "${doc.slug}"`,
             error,
           );
           continue;
@@ -153,7 +186,7 @@ async function signDocuments(): Promise<DataRoomDocumentAccess[]> {
     } catch (cause) {
       // Service key absent (local/preview) or storage unreachable — the lead
       // is already stored; degrade to the pending state rather than failing.
-      console.error("requestDataRoomAccess: signing unavailable", cause);
+      console.error("signDocuments: signing unavailable", cause);
     }
   }
 
@@ -162,5 +195,6 @@ async function signDocuments(): Promise<DataRoomDocumentAccess[]> {
     title: doc.title,
     description: doc.description,
     url: urls.get(doc.slug) ?? null,
+    onRequest: doc.onRequest ?? false,
   }));
 }
