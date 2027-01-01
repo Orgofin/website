@@ -15,22 +15,22 @@ Owns: the full route list, per-page section breakdown, header/footer nav structu
 
 ## 1. Sitemap
 
-| Route                  | Page                                  | Status                         |
-| ---------------------- | ------------------------------------- | ------------------------------ |
-| `/`                    | Home                                  | Live                           |
-| `/hr-payroll`          | HR & Payroll, then the planned CRM    | Live (new 2026-12-29)          |
-| `/payroll-calculator`  | PF, ESI and gratuity calculator       | Live on `dev` (new 2026-12-31) |
-| `/company-brain`       | Company Brain, and what agents may do | Live, absorbed `/platform`     |
-| `/security`            | Security                              | Live                           |
-| `/vision`              | Vision, with all eight products       | Live, absorbed `/products`     |
-| `/about`               | About, with `#careers`                | Live, absorbed `/careers`      |
-| `/contact`             | Contact                               | Live                           |
-| `/investors`           | Investor overview                     | Live                           |
-| `/investors/data-room` | Data room                             | Live, gated, `noindex`         |
-| `/waitlist/thank-you`  | Confirmation                          | Live, `noindex`                |
-| `/privacy`, `/terms`   | Legal                                 | Live                           |
-| `/team`                | Founders                              | Blocked on founder input       |
-| `/partners`, `/blog`   | Partner channel, compliance writing   | Planned                        |
+| Route                  | Page                                  | Status                                |
+| ---------------------- | ------------------------------------- | ------------------------------------- |
+| `/`                    | Home                                  | Live                                  |
+| `/hr-payroll`          | HR & Payroll, then the planned CRM    | Live (new 2026-12-29)                 |
+| `/payroll-calculator`  | PF, ESI and gratuity calculator       | `dev` only, hidden elsewhere (see §6) |
+| `/company-brain`       | Company Brain, and what agents may do | Live, absorbed `/platform`            |
+| `/security`            | Security                              | Live                                  |
+| `/vision`              | Vision, with all eight products       | Live, absorbed `/products`            |
+| `/about`               | About, with `#careers`                | Live, absorbed `/careers`             |
+| `/contact`             | Contact                               | Live                                  |
+| `/investors`           | Investor overview                     | Live                                  |
+| `/investors/data-room` | Data room                             | Live, gated, `noindex`                |
+| `/waitlist/thank-you`  | Confirmation                          | Live, `noindex`                       |
+| `/privacy`, `/terms`   | Legal                                 | Live                                  |
+| `/team`                | Founders                              | Blocked on founder input              |
+| `/partners`, `/blog`   | Partner channel, compliance writing   | Planned                               |
 
 **Redirects (308, in `next.config.ts`):** `/platform` → `/company-brain`, `/products` → `/hr-payroll`, `/careers` → `/about#careers`. Permanent: never reuse those paths for something else. `e2e/smoke.spec.ts` tests them.
 
@@ -74,7 +74,7 @@ Three columns: Product, Company, Legal. It links every indexable page, so nothin
 
 ## 6. Internal Linking
 
-- `/hr-payroll` and the footer link to `/payroll-calculator`. It stays out of the header: it is a door in from search, not a step in deciding.
+- `/hr-payroll` and the footer link to `/payroll-calculator`. It stays out of the header: it is a door in from search, not a step in deciding. It shows on `dev` only, until the accountant's check (founder input A11): on `uat` and `main` the page returns 404 and both links and the sitemap entry are gone. The switch is `src/lib/site/payroll-calculator.ts`.
 - Home links to `/company-brain`, `/hr-payroll` and `/vision` from the section that introduces each.
 - Every page except legal, contact and the data room ends on `CTABand`. The header button goes to `/#waitlist`.
 - `e2e/smoke.spec.ts` follows every internal link and anchor.

@@ -31,6 +31,9 @@ concurrency:
 env:
   # Keep CI logs clean and deterministic.
   NEXT_TELEMETRY_DISABLED: "1"
+  # Test what each branch will ship: the payroll calculator is on for `dev` and
+  # hidden on `uat` and `main` (src/lib/site/payroll-calculator.ts).
+  SHOW_PAYROLL_CALCULATOR: ${{ github.base_ref == 'dev' }}
 
 jobs:
   quality-gate:

@@ -5,6 +5,7 @@ import { Logo } from "@/components/layout/Logo";
 import { Text } from "@/components/ui/Text";
 import { LEGAL_ENTITY_NAME } from "@/lib/legal/constants";
 import { CONTACT_EMAIL } from "@/lib/site/contact";
+import { PAYROLL_CALCULATOR_ON } from "@/lib/site/payroll-calculator";
 import { cn } from "@/lib/utils";
 
 export type FooterColumn = {
@@ -28,7 +29,9 @@ const DEFAULT_COLUMNS: readonly FooterColumn[] = [
       { label: "HR & Payroll", href: "/hr-payroll" },
       { label: "Company Brain", href: "/company-brain" },
       { label: "Security", href: "/security" },
-      { label: "Payroll calculator", href: "/payroll-calculator" },
+      ...(PAYROLL_CALCULATOR_ON
+        ? [{ label: "Payroll calculator", href: "/payroll-calculator" }]
+        : []),
     ],
   },
   {
