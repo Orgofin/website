@@ -58,7 +58,9 @@ The advisory patches three lines (`2.4.4`, `3.1.5`, `4.1.2`), so 4.x is availabl
 
 **`next@16.5.3` (2026-12-29).** Upgraded with refreshed transitives to clear a new wave of high-severity advisories in the production tree (PR #232). Five moderate findings remain; the CI gate fails on high and above.
 
-**`@lhci/cli@0.18` (2026-12-30).** Clears the last high-severity findings in the full tree (`tmp`, `uuid`, `zod` via `chromium-bidi`, and others), all of which came from 0.15. What remains is five moderate findings from Sentry's build plugin. The two audit steps stay split anyway: a new advisory in a development tool should be visible, not able to block a release.
+**`@lhci/cli@0.18` (2026-12-30).** Clears the last high-severity findings in the full tree (`tmp`, `uuid`, `zod` via `chromium-bidi`, and others), all of which came from 0.15. That left five moderate findings from Sentry's build plugin, cleared by the `glob` override below. The two audit steps stay split anyway: a new advisory in a development tool should be visible, not able to block a release.
+
+**The `glob` override under `@sentry/bundler-plugins`, which deliberately crosses majors (2027-01-01).** The `glob` and `minimatch` advisories reached the production tree only through `@sentry/nextjs → @sentry/bundler-plugins → glob@13 → minimatch@10`. The fix for all of them starts at `glob@15.0.14`. Upgrading Sentry does not help: 10.x asks for `glob@^13` and 11.x for `^14`. This is an exception to the rule of staying inside a consumer's declared range, made because the plugin's only use is `glob(patterns, { absolute, nodir, ignore, root })`, which 15 still supports (it removed the streaming API), and because this site never runs the plugin (`withSentryConfig` is not used, see `src/instrumentation.ts`). Results through the plugin's own `globFiles` were identical on 13.0.7 and 15.0.21. The override is scoped to that one package so no other `glob` consumer is affected. **Remove it once Sentry asks for `glob` 15.0.14 or later. If `withSentryConfig` is ever adopted, test source-map upload first.** Both audits now report zero findings.
 
 **The `next@16.3.0` upgrade, and the production tree reaching zero (2026-08-06).** `postcss` GHSA-fxqj-rqcc-2cmp (moderate — attacker-controlled `sourceMappingURL` reads arbitrary `.map` files when `from` is unset) was the production tree's last remaining finding, and it was **not fixable by an override**: the advisory covers `<=8.5.22`, while `next@16.2.12` pins `postcss@8.4.31` exactly. `next@16.3.0` pins `postcss@8.5.23`, so upgrading both clears the advisory **and** satisfies the documented removal condition for the `overrides.next.postcss` entry, which is now deleted.
 
@@ -144,5 +146,5 @@ Wire the remaining pipeline steps (Playwright/axe, Lighthouse gate) into `ci.yml
 
 ---
 
-**Last Updated:** 2026-12-29 (`next@16.5.3`)
+**Last Updated:** 2027-01-01 (scoped `glob` override)
 **Owner:** Orgofin Engineering (TODO: assign a DRI)
