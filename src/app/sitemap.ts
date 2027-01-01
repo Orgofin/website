@@ -1,6 +1,7 @@
 import { type MetadataRoute } from "next";
 
 import { absoluteUrl, siteConfig } from "@/lib/seo/site";
+import { PAYROLL_CALCULATOR_ON } from "@/lib/site/payroll-calculator";
 
 /**
  * Programmatic sitemap. As pages ship, add them here with the priority tiers
@@ -24,12 +25,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
-    {
-      url: absoluteUrl("/payroll-calculator"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
+    ...(PAYROLL_CALCULATOR_ON
+      ? [
+          {
+            url: absoluteUrl("/payroll-calculator"),
+            lastModified,
+            changeFrequency: "monthly" as const,
+            priority: 0.8,
+          },
+        ]
+      : []),
     {
       url: absoluteUrl("/company-brain"),
       lastModified,

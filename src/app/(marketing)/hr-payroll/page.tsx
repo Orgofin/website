@@ -11,6 +11,7 @@ import { RuledList, type RuledItem } from "@/components/sections/RuledList";
 import { StageTable } from "@/components/sections/StageTable";
 import { StatusMark } from "@/components/ui/StatusMark";
 import { createMetadata } from "@/lib/seo/metadata";
+import { PAYROLL_CALCULATOR_ON } from "@/lib/site/payroll-calculator";
 
 export const metadata = createMetadata({
   title: "HR and payroll software for Indian companies, in development",
@@ -76,12 +77,14 @@ export default function HrPayrollPage() {
               title="The parts nobody wants to get wrong."
               subtitle="Indian payroll is mostly rules. We are designing for them from the first version, because adding them later is how spreadsheets survive."
             />
-            <Link
-              href="/payroll-calculator"
-              className="link text-body-lg mt-6 inline-block"
-            >
-              Try the PF, ESI and gratuity calculator
-            </Link>
+            {PAYROLL_CALCULATOR_ON && (
+              <Link
+                href="/payroll-calculator"
+                className="link text-body-lg mt-6 inline-block"
+              >
+                Try the PF, ESI and gratuity calculator
+              </Link>
+            )}
           </div>
           <RuledList items={COMPLIANCE} className="lg:col-span-8" />
         </Container>

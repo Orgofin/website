@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { ThreadField } from "@/components/record/ThreadField";
@@ -9,6 +11,7 @@ import { Text } from "@/components/ui/Text";
 import { RULES } from "@/lib/payroll/calculate";
 import { createMetadata } from "@/lib/seo/metadata";
 import { mailtoUrl } from "@/lib/site/contact";
+import { PAYROLL_CALCULATOR_ON } from "@/lib/site/payroll-calculator";
 
 export const metadata = createMetadata({
   title: "PF, ESI and gratuity calculator for India",
@@ -97,6 +100,8 @@ const SOURCES: readonly { label: string; href: string }[] = [
 
 /** A free tool that does what the product is meant to: explain its figures. */
 export default function PayrollCalculatorPage() {
+  if (!PAYROLL_CALCULATOR_ON) notFound();
+
   return (
     <main id="main-content" className="flex flex-1 flex-col">
       <ThreadField enter="start" aria-labelledby="page-title">
